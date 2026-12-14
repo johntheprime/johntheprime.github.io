@@ -1,0 +1,480 @@
+# Architecture
+
+- **Status:** Current state and target design
+- **Last updated:** 2026-12-14
+- **Audience:** Maintainers and AI agents
+- **Related:** [Feature spec](features/website-redesign-and-seo.md) · [AGENTS.md](../AGENTS.md)
+
+## 1. Purpose
+
+This document explains:
+
+- How `johntheprime.github.io` works today.
+- How it will work after the redesign.
+- Why the target design was chosen.
+- What should be improved in the repository, in priority order.
+
+It is based on a direct review of the current source tree, dependencies, build configuration, and deployment workflow.
+
+## 2. Context and constraints
+
+- **Hosting:** GitHub Pages, static files only. No server runtime.
+- **Deployment branch:** `gh-pages`.
+- **Source stack:** React 19 + Vite 7 + React Router 7.
+- **Audience:** recruiters, developers, and users of the published tools.
+- **Search engines:** Google, Bing, and other crawlers must be able to read page content and links without executing JavaScript.
+- **Privacy:** all tools must run locally in the browser. No uploads, accounts, or backend.
+- **Content policy:** only original repositories created by `johntheprime` may be showcased. Forks are excluded.
+- **Maintenance:** free to host, small dependency surface, simple to update.
+- **Process:** one commit per feature and a repository-organization review for every feature.
+
+## 3. Current architecture (as-is)
+
+### 3.1 Stack
+
+| Layer | Current choice |
+|---|---|
+| UI | React 19.1.1 |
+| Routing | `react-router-dom` 7.9.4 with `HashRouter` |
+| Build | Vite 7 via `rolldown-vite` 7.1.14 |
+| Markdown | `react-markdown` 10.1.0 |
+| Styling | Plain CSS |
+| Linting | ESLint 9 with React Hooks and React Refresh plugins |
+| Tests | None |
+| Hosting | GitHub Pages |
+| Deployment | GitHub Actions + `peaceiris/actions-gh-pages` |
+
+### 3.2 Runtime flow
+
+```mermaid
+flowchart LR
+  U[User or crawler] --> GH[GitHub Pages]
+  GH --> HTML[index.html]
+  HTML --> JS[React bundle]
+  JS --> HR[HashRouter]
+  HR --> P[Home / Blogs / Tools / About]
+  P --> MD[Markdown imports for blog posts]
+```
+
+The server returns the same `index.html` for every path. Routing happens entirely in the browser after JavaScript loads.
+
+### 3.3 Current route map
+
+| URL | Page |
+|---|---|
+| `/#/` | Home |
+| `/#/blogs` | Blog list |
+| `/#/blogs#<date>` | Blog post |
+| `/#/tools` | Tools placeholder |
+| `/#/about` | About |
+
+### 3.4 Current source layout
+
+```text
+src/
+  App.jsx
+  main.jsx
+  index.css
+  components/
+    Header.jsx
+    Footer.jsx
+    Hero.jsx
+    Highlights.jsx
+  pages/
+    Home.jsx
+    About.jsx
+    Blogs.jsx
+    Blogs.css
+    Tools.jsx
+  blogs/
+    2025-10-24-First-Thoughts.md
+    2025-10-25-Deep-Learning-Links.md
+    2025-10-27-Markdown-Resume.md
+```
+
+### 3.5 Current build and release
+
+```mermaid
+flowchart LR
+  Main[Push to main] --> Actions[GitHub Actions]
+  Actions --> CI[npm ci]
+  CI --> Build[npm run build]
+  Build --> Dist[dist/]
+  Dist --> GH[peaceiris/actions-gh-pages]
+  GH --> Pages[gh-pages branch]
+  Pages --> Live[GitHub Pages]
+```
+
+The workflow currently runs only `npm ci` and `npm run build`. It does not run linting, tests, prerender checks, or link checks.
+
+### 3.6 Current observations
+
+Strengths:
+
+- Small, understandable codebase.
+- Modern React, React Router, and Vite versions.
+- ESLint is configured.
+- `.gitignore` already excludes `dist`, `dist-ssr`, `node_modules`, and `.DS_Store`.
+- No build artifacts, secrets, or editor files are tracked.
+- Deployment works.
+
+Problems:
+
+- `src/App.jsx:1` uses `HashRouter`. Hash URLs are poorly crawled and share the same document path.
+- `index.html:6` has only a generic title. There is no description, canonical, robots meta, Open Graph, Twitter card, structured data, favicon, or theme color.
+- Every route returns an empty `<div id="root"></div>` until JavaScript runs.
+- There is no `robots.txt`, `sitemap.xml`, `.nojekyll`, or meaningful 404 page.
+- `src/pages/About.jsx:33` calls `useState` inside a `.map()` callback. That violates the Rules of Hooks and is fragile.
+- `src/index.css` duplicates `.card` and `nav a.active` rule blocks.
+- `src/pages/Blogs.jsx:38` parses posts with `window.location.hash.split("#")[2]`, which is brittle.
+- `src/pages/Tools.jsx` is only a “coming soon” placeholder.
+- The blog stack and `react-markdown` are no longer needed at this stage.
+- `.github/workflows/deploy.yml:18` uses Node 20 without an `engines` field or version file in the repo.
+- The workflow does not lint or test before deploying.
+- `README.md` is a Vite creation log and GitHub profile template, not project documentation.
+- `package.json` lacks `description`, `homepage`, `repository`, `license`, and `engines`.
+- There are no tests for routing, SEO output, or tools.
+- There is no error boundary, 404 route, scroll restoration, or mobile navigation.
+- GitHub's public repository count includes forks, so it must not be used as site copy.
+
+## 4. Target architecture (to-be)
+
+### 4.1 Principles
+
+- **Static-first:** every indexable page is available as complete HTML.
+- **No backend:** all interactions run in the browser.
+- **Data-driven content:** projects, tools, and releases come from data files.
+- **Privacy by default:** no tracking, uploads, or runtime GitHub API calls.
+- **Original-only showcase:** forks are excluded by policy and validation.
+- **One feature per commit:** history stays reviewable and bisectable.
+- **Continuous refactoring:** every feature includes an organization review and leaves the repository better structured. Refactors are proportional, tested, and committed with the feature unless they are large and independent.
+- **Accessible and fast:** semantic HTML, minimal JavaScript, strong Core Web Vitals.
+
+### 4.2 Target stack
+
+| Layer | Target choice |
+|---|---|
+| UI | React 19 |
+| Routing | React Router 7 with `BrowserRouter` |
+| Rendering | Build-time pre-render using `renderToString` and `StaticRouter` |
+| Build | Vite 7 |
+| QR generation | `qrcode.react` |
+| Password generation | Web Crypto API |
+| Styling | Plain CSS with custom properties |
+| Content | `src/data/*.js`, `src/data/releases.json` |
+| Tests | Vitest + Testing Library; optional Playwright smoke tests |
+| Hosting | GitHub Pages |
+| Deployment | GitHub Actions |
+
+### 4.3 Target route map
+
+| URL | Page |
+|---|---|
+| `/` | Home |
+| `/projects/` | Projects index |
+| `/projects/<slug>/` | Project detail |
+| `/tools/` | Tools and downloads hub |
+| `/tools/qr-generator/` | QR generator |
+| `/tools/password-generator/` | Password generator |
+| `/about/` | About |
+| `/404.html` | Not found |
+
+Legacy hash URLs redirect to the clean equivalents.
+
+### 4.4 Runtime flow
+
+```mermaid
+flowchart LR
+  Req[Request] --> Pages[GitHub Pages static HTML]
+  Pages --> CSS[CSS + JS assets]
+  CSS --> Hydrate[React hydration]
+  Hydrate --> Nav[Client-side navigation]
+  Pages --> Crawler[Search crawler sees full HTML]
+```
+
+The first response already contains the page’s primary content, metadata, and links. JavaScript only adds interactivity.
+
+### 4.5 Build flow
+
+```mermaid
+flowchart TD
+  Src[Source + data] --> Vite[Vite client build]
+  Vite --> Pre[Prerender script]
+  Pre --> HTML[Nested index.html per route]
+  Pre --> Sitemap[sitemap.xml]
+  Pre --> NotFound[404.html]
+  HTML --> Dist[dist/]
+  Sitemap --> Dist
+  NotFound --> Dist
+  Dist --> Actions[GitHub Actions]
+  Actions --> GH[gh-pages]
+  GH --> Live[GitHub Pages]
+```
+
+### 4.6 Data layer
+
+```text
+src/data/site.js        Site identity, navigation, social links
+src/data/projects.js    Curated original projects
+src/data/tools.js       Tool catalog
+src/data/releases.json  Generated GitHub Release metadata
+```
+
+Rules:
+
+- Projects must be original (`fork: false`).
+- Descriptions are written for the site; do not paste entire READMEs.
+- Release data is generated, committed, and read at build time.
+- No runtime GitHub API calls.
+
+### 4.7 SEO layer
+
+```text
+src/lib/seo.js             Route metadata and canonical URLs
+src/lib/structured-data.js JSON-LD builders
+scripts/prerender.mjs      Head injection, nested HTML, sitemap, 404
+```
+
+Every route gets:
+
+- Unique title and description.
+- Canonical URL with trailing slash.
+- Robots meta.
+- Open Graph and Twitter tags.
+- JSON-LD.
+- Full primary content in HTML.
+- Sitemap entry.
+- Internal links.
+
+### 4.8 Tools layer
+
+```mermaid
+flowchart LR
+  Input[User input] --> State[React state]
+  State --> Local[Local library or Web Crypto]
+  Local --> Preview[Preview / download]
+  Local -. no network .-> Nothing[No server]
+```
+
+- QR code generation uses a local library and never uploads input.
+- Password generation uses `crypto.getRandomValues`.
+- Tools initialize browser-dependent state in effects to avoid hydration mismatches.
+
+### 4.9 Release data flow
+
+```mermaid
+flowchart LR
+  API[GitHub Releases API] --> Sync[scripts/sync-releases.mjs]
+  Sync --> JSON[src/data/releases.json]
+  JSON --> Build[Vite + prerender]
+  Build --> Cards[Static download cards]
+```
+
+- Prefer the newest stable release.
+- Fall back to the newest pre-release and label it.
+- Never use `/releases/latest` alone because it excludes pre-releases.
+- Keep the committed JSON as a fallback if the API fails.
+
+### 4.10 Target directory layout
+
+```text
+src/
+  data/
+    site.js
+    projects.js
+    tools.js
+    releases.json
+  lib/
+    seo.js
+    structured-data.js
+    password.js
+    qr.js
+    releases.js
+  components/
+    Header.jsx
+    Footer.jsx
+    ProjectCard.jsx
+    ToolCard.jsx
+    ReleaseCard.jsx
+    ScrollToTop.jsx
+  pages/
+    Home.jsx
+    Projects.jsx
+    ProjectDetail.jsx
+    About.jsx
+    NotFound.jsx
+    tools/
+      Tools.jsx
+      QRGenerator.jsx
+      PasswordGenerator.jsx
+  styles/
+    tokens.css
+    base.css
+    layout.css
+    components.css
+    pages.css
+  entry-server.jsx
+  main.jsx
+  App.jsx
+scripts/
+  prerender.mjs
+  sync-releases.mjs
+public/
+  robots.txt
+  favicon.svg
+  manifest.webmanifest
+  .nojekyll
+docs/
+  architecture.md
+  features/
+    website-redesign-and-seo.md
+  archive/
+    blogs/
+AGENTS.md
+```
+
+## 5. Key decisions
+
+| Decision | Alternative | Rationale | Consequence |
+|---|---|---|---|
+| Keep React + Vite and add pre-rendering | Rewrite with Astro or another SSG | Preserves the existing stack and workflow; smaller migration | Custom prerender script must be maintained |
+| `BrowserRouter` + static files | Keep `HashRouter` | Clean, crawlable URLs | Every route needs a generated HTML file |
+| Build-time release metadata | Runtime GitHub API | Reliable, fast, SEO-friendly, avoids rate limits | Run sync after each release |
+| Curated project data | Auto-list all GitHub repos | Quality control and original-only policy | Manual updates |
+| Plain CSS with custom properties | Tailwind or CSS-in-JS | Small scope, no extra dependency | More discipline needed to avoid duplication |
+| GitHub Pages | Vercel, Netlify, Cloudflare Pages | Free, already configured | Limited control over headers and redirects |
+| One commit per feature | Free-form history | Reviewable, bisectable history | Requires feature branches and squash merges |
+| English-first content | Full i18n | Smaller scope; existing content is mostly English | Chinese-language projects need clear labels |
+
+## 6. Security and privacy
+
+- No backend, database, authentication, or user accounts.
+- Password generation uses `crypto.getRandomValues`, never `Math.random`.
+- Generated passwords are never stored, logged, or transmitted.
+- QR input never leaves the browser.
+- No analytics or third-party scripts by default.
+- JSON-LD is escaped before injection.
+- User content is not rendered with `dangerouslySetInnerHTML`.
+- External links use `rel="noopener noreferrer"`.
+- GitHub Pages cannot set custom response headers. If stronger CSP or security headers are required, use a custom domain behind Cloudflare or another proxy.
+
+## 7. Performance and accessibility
+
+Performance:
+
+- Pre-rendered HTML improves first contentful paint and crawlability.
+- Remove `react-markdown` with the blog.
+- Keep dependencies minimal.
+- Self-host fonts or use system fonts; avoid blocking third-party requests.
+- Use hashed, immutable assets from Vite.
+- Add responsive images only when real screenshots are introduced.
+- Target Lighthouse Performance 90+ on mobile.
+
+Accessibility:
+
+- One `h1` per page.
+- Semantic landmarks: `header`, `nav`, `main`, `section`, `article`, `footer`.
+- Skip link.
+- Visible focus states.
+- Keyboard-operable navigation and tools.
+- WCAG 2.2 AA contrast.
+- `prefers-reduced-motion` support.
+- `aria-live` feedback for copy and generation actions.
+- Labels and helper text for all inputs.
+
+## 8. Repository review and improvement plan
+
+### 8.1 Positive findings
+
+- The repository is small and easy to reason about.
+- Dependencies are modern.
+- Deployment already works.
+- `.gitignore` is sensible.
+- No secrets or build output are tracked.
+- The code is plain React and CSS, so pre-rendering is feasible without a rewrite.
+
+### 8.2 P0 — before or during the redesign
+
+| Finding | Evidence | Recommendation |
+|---|---|---|
+| Hash routing blocks crawlers | `src/App.jsx:1` | Switch to `BrowserRouter` and pre-render every route |
+| One generic document for all pages | `index.html:6` | Add per-route title, description, canonical, OG, Twitter, JSON-LD |
+| No crawl files | No `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` | Generate them during the build |
+| Invalid hook usage | `src/pages/About.jsx:33` | Extract a `SkillCard` component and call `useState` at component level |
+| Blog stack is unused at this stage | `src/pages/Blogs.jsx`, `src/blogs/`, `react-markdown` | Hide the blog route and archive its source files |
+| Tools are a placeholder | `src/pages/Tools.jsx` | Implement QR and password generators |
+| No release downloads | No release data layer | Add `sync-releases.mjs`, `releases.json`, and download cards |
+| Forked repositories could leak into the showcase | No data validation | Enforce `fork: false` and original-owner checks |
+| No CI validation | `.github/workflows/deploy.yml` | Run lint, test, build, and prerender assertions before deploy |
+
+### 8.3 P1 — next
+
+| Finding | Evidence | Recommendation |
+|---|---|---|
+| No tests | No test setup | Add Vitest + Testing Library for tools, SEO helpers, and release selection |
+| Deploy has no quality gate | Workflow runs only `npm ci` and `npm run build` | Add a separate CI workflow for pull requests |
+| README is a creation log | `README.md` | Rewrite as project documentation with architecture links |
+| Node version is implicit | Workflow uses Node 20; no `engines` or `.nvmrc` | Pin Node 20.19+/22.12+ and document it |
+| Duplicate CSS | `src/index.css:37-40`, `60-66`, `76-79`, `81-92` | Split into tokens, base, components, and pages; remove duplicates |
+| No error or not-found handling | No 404 route or error boundary | Add `NotFound` and an error boundary |
+| No scroll restoration | Client-side navigation keeps scroll position | Add `ScrollToTop` |
+| Desktop-only navigation assumptions | `Header.jsx` | Add accessible mobile navigation |
+| No favicon or social image | `public/` is empty | Add favicon, theme color, manifest, and optional OG image |
+| Manual release metadata | No sync script | Add scheduled/manual release sync and document it |
+| No dependency automation | No Dependabot config | Enable Dependabot for npm and Actions |
+| No formatting standard | ESLint only | Add Prettier and a format check |
+| No branch protection | Deploy runs directly on `main` | Require CI and use squash merges to enforce one commit per feature |
+
+### 8.4 P2 — later
+
+| Finding | Recommendation |
+|---|---|
+| JavaScript-only codebase | Migrate gradually to TypeScript, or enable `checkJs` with JSDoc |
+| `force_orphan` deployment loses history | Consider official GitHub Pages actions with artifacts and environments |
+| No deployment concurrency control | Add workflow `concurrency` to cancel or queue overlapping deploys |
+| No custom domain | Add a custom domain and TLS if branding requires it |
+| No analytics | Add privacy-friendly analytics only after explicit approval |
+| No screenshots or media | Add optimized WebP/AVIF screenshots with dimensions and `srcset` |
+| English-only content | Add i18n if Chinese-language project pages are desired |
+| No site versioning | Add `site-v*` tags or a changelog if release history becomes useful |
+
+### 8.5 Suggested delivery order
+
+For every item:
+
+1. Review the current structure.
+2. Refactor only what the change requires.
+3. Implement the feature.
+4. Delete replaced code.
+5. Update routes, sitemap, tests, and docs.
+6. Verify with lint and build.
+7. Commit once per feature.
+
+1. Add `docs/architecture.md`, the feature spec, and the updated `AGENTS.md`.
+2. Hide and archive the blog section.
+3. Redesign the site shell and home page.
+4. Add the original projects showcase.
+5. Add the tools hub and QR generator.
+6. Add the password generator.
+7. Add release sync and download cards.
+8. Add pre-rendering, metadata, sitemap, robots, and 404.
+9. Add tests and CI checks.
+10. Update the README and package metadata.
+11. Deploy and submit sitemaps.
+
+## 9. Open questions
+
+- Is there a visual reference for “more modern”?
+- Should the site expose an email address, or link only to GitHub?
+- Should a custom domain replace `johntheprime.github.io`?
+- Should privacy-friendly analytics be added?
+- Should a custom 1200×630 Open Graph image be generated?
+- Should FFmpeg Shared Libs appear under Tools downloads, or only under Projects?
+
+## 10. References
+
+- [Feature spec](features/website-redesign-and-seo.md)
+- [AGENTS.md](../AGENTS.md)
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+- [Schema.org](https://schema.org/)
+- [GitHub Pages documentation](https://docs.github.com/pages)

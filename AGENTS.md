@@ -1,0 +1,559 @@
+# AGENTS.md
+
+Instructions for AI coding agents and human contributors working on this repository.
+
+> **Standing engineering rule:** every feature request includes a repository-organization review.
+> A feature is not complete until the code, data, routes, styles, tests, and docs are in the right place.
+> Refactoring is proportional to the feature, but the review itself is mandatory.
+> See **§4 Repository organization and continuous refactoring**.
+
+## 1. Project introduction
+
+This repository contains the personal website and portfolio of **John (`johntheprime`)**, a software engineer.
+
+- Live site: `https://johntheprime.github.io/`
+- GitHub: `https://github.com/johntheprime`
+
+The site exists to:
+
+- Introduce John and his engineering interests.
+- Showcase original open-source projects.
+- Provide free, privacy-friendly browser tools.
+- Offer direct downloads for installable tools.
+- Be discoverable by Google, Bing, and other search engines.
+
+The site is intentionally not a blog at this stage. The previous blog section is hidden and its source content is archived under `docs/archive/blogs/`.
+
+## 2. Quick facts
+
+- **Stack:** React 19, Vite 7 (`rolldown-vite`), React Router 7.
+- **Rendering:** static pre-rendering at build time plus client hydration.
+- **Hosting:** GitHub Pages, deployed from the `gh-pages` branch.
+- **Package manager:** npm.
+- **Primary content:** `src/data/projects.js` and `src/data/tools.js`.
+- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/about/`.
+- **No backend.** All tools run locally in the browser.
+- **Architecture:** see [`docs/architecture.md`](docs/architecture.md).
+- **Feature spec:** see [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md).
+
+## 3. Repository content policy
+
+The website showcases **only original repositories created and owned by John (`johntheprime`)**.
+
+Hard rules:
+
+- Include a repository only when GitHub reports `fork: false` and `owner.login === "johntheprime"`.
+- Never list, link, name, or count forked repositories anywhere on the site.
+- Do not display GitHub's `public_repos` count. That number includes forks.
+- If a count is needed, compute it from original repos only and label it “original projects”.
+- Exclude this website repository from the project showcase.
+- Curate the list. Do not mirror every original repository.
+- Re-check fork status whenever a project is added or updated.
+- Chinese-language or bilingual original projects are allowed; mark the language clearly.
+
+## 4. Repository organization and continuous refactoring
+
+This is a permanent rule. Every future feature request MUST include a deliberate review of repository and code organization.
+
+Do not bolt new code onto an outdated structure without checking whether the structure still fits.
+
+These rules follow pragmatic-programmer principles:
+
+- DRY: one authoritative source for data, metadata, and logic.
+- Orthogonality: pages, data, pure logic, build scripts, and static files stay separate.
+- Reversibility: avoid coupling that makes future changes expensive.
+- Tracer bullets: ship a small end-to-end slice, then improve it.
+- Broken windows: never leave dead code, duplication, stale docs, or inconsistent naming behind.
+- Refactor early, in small verified steps.
+- Good enough software: improve the structure the feature needs, not an imaginary future system.
+
+### 4.1 The two deliverables of every feature
+
+Every feature has two deliverables:
+
+1. The user-visible behavior.
+2. The repository left at least as well organized as before, usually better.
+
+The organization review is mandatory. The refactor is proportional.
+
+“No structural change needed” is a valid outcome only after checking:
+
+- Is the code in the correct layer?
+- Is existing code duplicated?
+- Can something be deleted?
+- Are data, metadata, and routes still in sync?
+- Do the docs still describe reality?
+
+### 4.2 Pragmatic scope
+
+- Refactor what the feature touches or what blocks the feature.
+- Structural changes required by the feature belong in that feature's single commit.
+- Large, independent refactors are their own feature and their own commit.
+- Do not mix unrelated refactors into a feature commit.
+- Do not perform drive-by rewrites, mass reformatting, or speculative abstractions.
+- Prefer deleting code over adding code.
+- Keep behavior stable; verify with tests, lint, and build.
+- Choose the simplest structure that makes the next change easy.
+
+### 4.3 Before implementing a feature
+
+1. Read the relevant pages, components, data, styles, scripts, routes, and docs.
+2. Identify the correct layer for each change using the placement contract below.
+3. Search for existing helpers, patterns, and data sources before creating new ones.
+4. Decide the smallest coherent end-to-end change.
+5. If the current structure makes the feature awkward, improve the structure first as part of the feature.
+6. If the structural fix is large and independent, ship it first as its own feature commit.
+
+### 4.4 Placement contract
+
+| Change | Belongs in |
+|---|---|
+| Page composition and layout | `src/pages/` |
+| Reusable UI | `src/components/` |
+| Site, project, tool, and release data | `src/data/` |
+| Metadata, canonical URLs, JSON-LD | `src/lib/` |
+| Build-time generation and sync | `scripts/` |
+| Static crawlable files | `public/` |
+| Route definitions | `src/App.jsx` |
+| Global tokens and layout styles | `src/styles/` |
+| Page-specific styles | `src/styles/pages.css` or a colocated CSS file |
+| Tests | Colocated with the tested module or under `tests/` |
+| Documentation | `docs/` |
+| Agent instructions | `AGENTS.md` |
+
+Do not put these directly inside page components:
+
+- Release fetching or selection.
+- QR encoding logic.
+- Password generation logic.
+- SEO metadata construction.
+- Sitemap generation.
+- Large static data arrays.
+
+### 4.5 During implementation
+
+- Extract a component when markup or behavior is reused, or when a page becomes hard to read.
+- Move pure logic into `src/lib/` so it can be tested.
+- Keep data out of JSX.
+- Keep route metadata in one authoritative place.
+- Keep release selection in the sync script, not in components.
+- Remove the code replaced by the feature in the same commit.
+- Update every affected index: navigation, routes, sitemap generation, docs, and tests.
+- Follow existing naming, file layout, and CSS conventions.
+- Improve conventions only when the feature justifies it.
+- Do not introduce a dependency when a small local implementation is clearer and safer.
+
+### 4.6 After implementation
+
+Complete this checklist before committing:
+
+- [ ] New code is in the correct layer.
+- [ ] Replaced code, routes, styles, and dependencies are deleted.
+- [ ] No duplicated logic or CSS was introduced.
+- [ ] No new dependency was added without justification.
+- [ ] Navigation, routes, sitemap, and metadata are in sync.
+- [ ] Tests cover the new behavior.
+- [ ] `docs/architecture.md` is updated if structure, data flow, routes, dependencies, or build steps changed.
+- [ ] `AGENTS.md` is updated if rules, commands, or workflows changed.
+- [ ] `npm run lint` and `npm run build` pass.
+- [ ] The feature is one commit on `main`.
+
+### 4.7 Examples
+
+Adding a tool:
+
+1. Add metadata to `src/data/tools.js`.
+2. Add the page under `src/pages/tools/`.
+3. Extract testable logic to `src/lib/`.
+4. Add the route, navigation, metadata, JSON-LD, and sitemap entry.
+5. Add tests and update docs.
+6. Commit once: `tools: add <name>`.
+
+Adding a project:
+
+1. Verify the repository is original (`fork: false`).
+2. Add it to `src/data/projects.js`.
+3. Add the detail page and metadata.
+4. Add the sitemap entry and internal links.
+5. Reuse `ProjectCard`; do not duplicate card markup.
+6. Commit once: `projects: add <name>`.
+
+Adding a feature that reveals a structural problem:
+
+- If the fix is required or low-risk, include it in the feature commit.
+- If the refactor is large and independent, ship it first as its own feature commit.
+- Never hide an unrelated refactor inside a feature commit.
+
+### 4.8 What “better organized” means
+
+A change is better organized when it:
+
+- Removes a source of duplication.
+- Puts logic closer to its domain.
+- Reduces the number of places that must change for one edit.
+- Makes a future feature smaller.
+- Deletes more than it adds.
+- Leaves no stale docs or dead code.
+- Keeps the build, routes, sitemap, and metadata consistent.
+
+It is not better organized merely because it:
+
+- Uses a new pattern.
+- Adds an abstraction for one use case.
+- Renames files without improving boundaries.
+- Reformats unrelated code.
+- Moves code around without deleting duplication.
+
+## 5. How the project is developed
+
+### 5.1 Content-driven React
+
+Pages are ordinary React components. Metadata and project/tool content come from data files rather than hard-coded JSX where possible.
+
+- `src/data/site.js` — name, role, URL, social links, navigation.
+- `src/data/projects.js` — curated original repositories.
+- `src/data/tools.js` — tool catalog and descriptions.
+- `src/data/releases.json` — generated release metadata.
+- `src/lib/seo.js` — per-route titles, descriptions, canonicals, and JSON-LD.
+- `src/lib/structured-data.js` — schema.org helpers.
+
+### 5.2 Build-time pre-rendering
+
+Search engine visibility depends on complete HTML being present before JavaScript runs.
+
+`npm run build` must:
+
+1. Run `vite build`.
+2. Run `node scripts/prerender.mjs`.
+3. Produce nested `dist/<route>/index.html` files.
+4. Generate `dist/sitemap.xml`.
+5. Generate `dist/404.html`.
+6. Copy `robots.txt`, `favicon.svg`, and `.nojekyll` from `public/`.
+
+Do not revert to `HashRouter`. Do not rely on client-side rendering for primary page copy.
+
+### 5.3 Hydration
+
+`src/main.jsx` hydrates existing markup:
+
+- Use `hydrateRoot` when `#root` has children.
+- Use `createRoot` in development when it is empty.
+- Never read `window`, `document`, `localStorage`, or `crypto` during render.
+- Browser-only values (generated passwords, stored theme, clipboard state) belong in `useEffect` or event handlers.
+
+### 5.4 Styling
+
+- Plain CSS with custom properties.
+- Style files live in `src/styles/`.
+- No CSS framework.
+- Light and dark themes.
+- Responsive from 320px upward.
+- Respect `prefers-reduced-motion`.
+- Maintain WCAG 2.2 AA contrast.
+
+### 5.5 SEO contract
+
+Every route must have:
+
+- A unique `<title>`.
+- A unique meta description.
+- A canonical URL with a trailing slash.
+- Correct `robots` meta.
+- Open Graph and Twitter tags.
+- JSON-LD.
+- An entry in `sitemap.xml`.
+- Full primary content in the pre-rendered HTML.
+
+When adding a route:
+
+1. Add the page component.
+2. Add the route in `App.jsx`.
+3. Add its metadata in `src/lib/seo.js`.
+4. Add its URL to the route list used by the prerender script.
+5. Add internal links so it is reachable within two clicks.
+6. Run `npm run build` and confirm the generated HTML contains the content.
+
+### 5.6 Release data
+
+The Tools page and project pages show the latest GitHub Release.
+
+- Run `npm run sync:releases` manually or during CI.
+- The script queries GitHub Releases and writes `src/data/releases.json`.
+- Use `GITHUB_TOKEN` in CI to avoid low rate limits.
+- Prefer the newest non-prerelease; fall back to the newest pre-release and label it.
+- Do not use `/releases/latest` alone because it excludes pre-releases.
+- Never call the GitHub API from the browser.
+- If the API fails, keep the committed data and continue the build.
+
+## 6. How the project is released
+
+### 6.1 Website deployment
+
+1. Push to `main`.
+2. GitHub Actions runs `.github/workflows/deploy.yml`.
+3. The workflow runs `npm ci` and `npm run build`.
+4. `peaceiris/actions-gh-pages` publishes `dist` to `gh-pages`.
+5. GitHub Pages serves `https://johntheprime.github.io/`.
+6. `force_orphan: true` keeps the deploy branch clean.
+
+`public/.nojekyll` must exist so GitHub Pages does not run Jekyll and does not ignore generated files.
+
+### 6.2 Latest release links
+
+App and extension releases are published from their own repositories, not this one:
+
+- `johntheprime/pocket_weibo`
+- `johntheprime/youtube-comments`
+- `johntheprime/juejin-comments`
+- `johntheprime/ffmpeg_shared_libs`
+
+This site only links to them.
+
+After a new app/extension release:
+
+1. Run `npm run sync:releases`.
+2. Review `src/data/releases.json`.
+3. Commit the updated data.
+4. Deploy.
+
+Release cards must show version, date, file size, channel, primary asset, secondary assets, and a release-notes link. Never render a button for a missing asset.
+
+### 6.3 Search engine submission
+
+After deployment:
+
+1. Open Google Search Console.
+2. Submit `https://johntheprime.github.io/sitemap.xml`.
+3. Open Bing Webmaster Tools and submit the same sitemap.
+4. Use URL Inspection to request indexing for new pages.
+5. Keep the GitHub profile website field pointed at the site.
+
+## 7. Git and commit rules
+
+### 7.1 One commit per feature
+
+This repository follows a strict **one commit per feature** rule.
+
+A feature is a coherent, reviewable, shippable change, for example:
+
+- Add the password generator.
+- Add the QR generator.
+- Add project detail pages.
+- Add build-time SEO pre-rendering.
+- Add latest-release download sync.
+- Fix mobile navigation accessibility.
+- Add architecture documentation.
+
+Rules:
+
+- `main` must receive exactly one commit per feature.
+- Use a feature branch and squash-merge it.
+- Do not mix unrelated refactors, formatting, content changes, or dependency updates in one commit.
+- Include the feature's documentation and tests in the same commit.
+- Keep generated release-data refreshes separate: `releases: refresh latest download data`.
+- Never commit `dist/`, `node_modules/`, secrets, local `.env` files, or editor files.
+- Run `npm run lint` and `npm run build` before committing.
+
+Commit message format:
+
+```text
+<area>: <imperative summary>
+```
+
+Examples:
+
+```text
+seo: prerender routes and generate sitemap
+projects: add PocketWeibo detail page
+tools: add password generator
+tools: add QR code generator with SVG and PNG export
+releases: sync latest GitHub release assets
+a11y: add skip link and mobile navigation
+docs: add architecture and agent guide
+```
+
+### 7.2 Refactoring and commits
+
+- Refactoring required by a feature belongs in that feature's single commit.
+- An independent, large refactor is its own feature and its own commit.
+- Do not mix unrelated refactors, formatting, or dependency updates into a feature commit.
+- A feature commit is not complete until the organization checklist in §4.6 is satisfied.
+
+## 8. Repository map
+
+```text
+.github/workflows/deploy.yml   Build and GitHub Pages deployment
+docs/architecture.md           Current and target architecture
+docs/features/                 Feature documents
+docs/archive/blogs/            Archived blog posts, not linked from the site
+public/                        robots.txt, favicon.svg, .nojekyll
+scripts/prerender.mjs          Static route generation
+scripts/sync-releases.mjs      GitHub Releases metadata sync
+src/data/                      Site, project, tool, and release data
+src/lib/                       SEO, structured-data, and pure logic helpers
+src/components/                Shared UI
+src/pages/                     Route components
+src/styles/                    CSS tokens, layout, components, pages
+src/entry-server.jsx           Server render entry
+src/main.jsx                   Client hydration entry
+src/App.jsx                    Route definitions
+AGENTS.md                      This file
+```
+
+## 9. Commands
+
+```bash
+npm install            # Install dependencies
+npm run dev            # Start Vite dev server
+npm run lint           # Run ESLint
+npm run test           # Run unit tests
+npm run build          # Build and pre-render all routes
+npm run preview        # Preview the production build
+npm run sync:releases  # Refresh GitHub Release metadata
+```
+
+Requirements:
+
+- Node.js 20.19+ or 22.12+.
+- npm.
+
+## 10. Content workflows
+
+### 10.1 Add a project
+
+Before adding a project, verify:
+
+```bash
+curl -s https://api.github.com/repos/johntheprime/<repo> | grep '"fork"'
+```
+
+The result must be `"fork": false`.
+
+Then:
+
+1. Add an entry to `src/data/projects.js`.
+2. Include slug, name, repo, tagline, description, category, language, stack, highlights, and dates.
+3. Add metadata and `SoftwareSourceCode` JSON-LD in `src/lib/seo.js`.
+4. Add the project to the sitemap route list.
+5. Link it from `/projects/` and, if featured, from home.
+6. Run `npm run lint` and `npm run build`.
+7. Confirm `dist/projects/<slug>/index.html` contains the description.
+
+### 10.2 Add a tool
+
+1. Add the page component under `src/pages/tools/`.
+2. Add the tool to `src/data/tools.js`.
+3. Add the route and navigation entry.
+4. Add unique metadata, `WebApplication` JSON-LD, and optional `FAQPage` JSON-LD.
+5. Add static explanatory content around the widget.
+6. Ensure the widget works without sending data to a server.
+7. Add the tool card to `/tools/`.
+8. Add the URL to the sitemap.
+
+### 10.3 Add a route
+
+Every new route needs all of the following:
+
+- Page component.
+- Route in `App.jsx`.
+- Metadata in `src/lib/seo.js`.
+- Prerender entry.
+- Sitemap entry.
+- Internal link.
+
+### 10.4 Hide or archive content
+
+- Remove the route and navigation entry.
+- Remove unused code and dependencies.
+- Move reusable source content to `docs/archive/`.
+- Do not leave dead imports or unreachable pages in `src/`.
+
+## 11. SEO rules
+
+- Use clean URLs, not hash URLs.
+- Pre-render every indexable route.
+- One `h1` per page.
+- Descriptive link text.
+- Unique title and description per page.
+- Canonical URL with trailing slash.
+- `robots.txt` allows crawling; 404 uses `noindex`.
+- Sitemap uses absolute URLs.
+- Project and tool content must be present in raw HTML.
+- Use semantic elements: `header`, `nav`, `main`, `section`, `article`, `footer`, `time`.
+- Add `BreadcrumbList` JSON-LD on subpages.
+- Keep internal linking strong.
+- Do not add text that only appears after hydration if it is important for search.
+
+## 12. Design rules
+
+- Modern bento/editorial layout.
+- Warm light theme and near-black dark theme.
+- One accent color; avoid rainbow palettes.
+- Rounded corners, thin borders, restrained shadows.
+- Large, tight headings; readable body text.
+- Sticky header with mobile navigation.
+- Visible focus states.
+- Skip-to-content link.
+- Reduced-motion support.
+- No external tracking or third-party scripts.
+
+## 13. Quality gates
+
+Before committing:
+
+```bash
+npm run lint
+npm run test
+npm run build
+npm run preview
+```
+
+Verify:
+
+- Every route returns 200 in `dist`.
+- `/404.html` exists and contains `noindex`.
+- Raw HTML contains project and tool text.
+- Titles and descriptions are unique.
+- Sitemap URLs correspond to generated pages.
+- JSON-LD parses.
+- QR generator downloads work.
+- Password generator uses `crypto.getRandomValues`.
+- No console errors.
+- Mobile layout and keyboard navigation work.
+- Theme toggle persists.
+- The repository-organization checklist in §4.6 is complete.
+- `docs/architecture.md` reflects the current structure.
+- `AGENTS.md` reflects the current rules and commands.
+- No dead code, duplicate CSS, or orphaned routes were left behind.
+- No forked repository appears in project data, page copy, counts, or links.
+- `main` contains one commit per feature.
+
+## 14. Security and privacy
+
+- Password generation must use `crypto.getRandomValues`, never `Math.random`.
+- Never store, log, or transmit generated passwords.
+- QR generation must happen locally; do not send input to an API.
+- Escape all JSON-LD serialization.
+- Do not use `dangerouslySetInnerHTML` for user content.
+- External links use `rel="noopener noreferrer"`.
+- Avoid unnecessary third-party dependencies.
+- Do not add analytics or tracking without explicit approval.
+
+## 15. Gotchas
+
+- `react-router` v7 exports `StaticRouter`; use it for pre-rendering.
+- `HashRouter` breaks crawlable URLs; do not reintroduce it.
+- GitHub Pages does not run a server; every route must have a static file.
+- GitHub Pages needs `.nojekyll`.
+- `/releases/latest` ignores pre-releases; query the releases list.
+- Release asset names are versioned; refresh `releases.json` after each release.
+- Avoid reading browser APIs during render to prevent hydration mismatches.
+- Keep canonical and internal links consistent about trailing slashes.
+- Do not commit `dist`.
+- Do not remove the 404 page or sitemap generation.
+- Do not reintroduce blogs unless a new content and SEO plan is approved.
+
+## 16. Related docs
+
+- [`docs/architecture.md`](docs/architecture.md)
+- [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md)
