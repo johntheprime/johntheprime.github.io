@@ -3,7 +3,6 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Tools from "./pages/Tools";
-import Blog from "./pages/Blogs";
 import About from "./pages/About";
 import "./index.css";
 
@@ -13,7 +12,6 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/blogs" element={<Blog />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/about" element={<About />} />
       </Routes>
