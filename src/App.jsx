@@ -1,21 +1,31 @@
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
-import Header from "./components/Header";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
-import Home from "./pages/Home";
-import Tools from "./pages/Tools";
+import Header from "./components/Header";
+import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+import Tools from "./pages/Tools";
 import "./index.css";
 
 export default function App() {
   return (
-    <Router>
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/tools" element={<Tools />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
-      <Footer />
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <a className="skip-link" href="#main">Skip to content</a>
+        <ScrollToTop />
+        <Header />
+        <main id="main" className="site-main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/tools" element={<Tools />} />
+            <Route path="/about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </Router>
+    </ErrorBoundary>
   );
 }

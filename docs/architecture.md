@@ -1,6 +1,6 @@
 # Architecture
 
-- **Status:** Current state and target design
+- **Status:** Migration in progress. §3 records the pre-redesign baseline; §4 is the target design.
 - **Last updated:** 2026-12-14
 - **Audience:** Maintainers and AI agents
 - **Related:** [Feature spec](features/website-redesign-and-seo.md) · [AGENTS.md](../AGENTS.md)
