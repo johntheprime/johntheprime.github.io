@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
+import ProjectCard from "../components/ProjectCard";
+import { projects } from "../data/projects";
 import { site } from "../data/site";
+
+const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 
 export default function Home() {
   return (
@@ -18,8 +22,8 @@ export default function Home() {
             needs.
           </p>
           <div className="hero__actions">
-            <Link className="button button--primary" to="/tools/">
-              Explore the tools
+            <Link className="button button--primary" to="/projects/">
+              Explore projects
             </Link>
             <a
               className="button button--ghost"
@@ -108,6 +112,31 @@ export default function Home() {
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="container section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2>Projects with a point of view.</h2>
+            <p>
+              A few original projects that show how I think about privacy,
+              tooling, and maintainable systems.
+            </p>
+          </div>
+          <Link
+            className="button button--ghost section-head__action"
+            to="/projects/"
+          >
+            All projects
+          </Link>
+        </div>
+
+        <div className="project-grid">
+          {featuredProjects.map((project) => (
+            <ProjectCard project={project} key={project.slug} />
           ))}
         </div>
       </section>

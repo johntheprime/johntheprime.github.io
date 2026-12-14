@@ -6,6 +6,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import About from "./pages/About";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import ProjectDetail from "./pages/ProjectDetail";
+import Projects from "./pages/Projects";
 import Tools from "./pages/Tools";
 import "./index.css";
 
@@ -19,6 +21,8 @@ export default function App() {
         <main id="main" className="site-main">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/tools" element={<Tools />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

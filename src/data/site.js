@@ -11,6 +11,7 @@ export const site = {
   lastUpdated: "2026-12-14",
   nav: [
     { label: "Home", to: "/" },
+    { label: "Projects", to: "/projects/" },
     { label: "Tools", to: "/tools/" },
     { label: "About", to: "/about/" },
   ],
