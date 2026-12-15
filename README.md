@@ -1,27 +1,92 @@
-## Hi there 👋
+# johntheprime.github.io
 
-# Creation of this site
+Personal website and portfolio of **John (`johntheprime`)** — a software engineer building local-first apps, browser tools, and developer utilities.
 
-- create basic src files using below command
+Live site: **https://johntheprime.github.io/**
 
+## What is here
+
+- A curated showcase of original open-source projects.
+- Privacy-friendly browser tools that run entirely on the device:
+  - QR code generator with SVG and PNG export.
+  - Password generator backed by `crypto.getRandomValues`.
+- Direct download cards for the latest GitHub Release of each app, extension, and build artifact.
+- Pre-rendered HTML, per-route metadata, structured data, and a sitemap for search engines.
+
+## Stack
+
+- React 19 and React Router 7
+- Vite 7 (`rolldown-vite`)
+- Plain CSS with custom properties and light/dark themes
+- Build-time pre-rendering with `renderToString` and `StaticRouter`
+- Vitest for unit tests
+- GitHub Pages for hosting
+
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home |
+| `/projects/` | Project index |
+| `/projects/<slug>/` | Project detail |
+| `/tools/` | Tools and downloads hub |
+| `/tools/qr-generator/` | QR code generator |
+| `/tools/password-generator/` | Password generator |
+| `/about/` | About |
+| `/404.html` | Not found |
+
+## Commands
+
+```bash
+npm install            # Install dependencies
+npm run dev            # Start the Vite dev server
+npm run lint           # Run ESLint
+npm run test           # Run Vitest
+npm run build          # Build the client, SSR bundle, and all routes
+npm run check:dist     # Verify prerendered HTML, sitemap, 404, and assets
+npm run preview        # Preview the production build
+npm run sync:releases  # Refresh GitHub Release metadata
 ```
-npm create vite@latest site-name -- --template react
+
+Requirements: Node.js 20.19+ (Node 22 recommended) and npm.
+
+## Build pipeline
+
+`npm run build` runs three steps:
+
+1. `vite build` builds the client bundle and copies `public/` into `dist/`.
+2. `vite build --ssr src/entry-server.jsx` builds the server render entry into `dist-ssr/`.
+3. `scripts/prerender.mjs` renders every route into nested `index.html` files, injects metadata and JSON-LD, and writes `sitemap.xml` and `404.html`.
+
+Search engines receive complete HTML. The client hydrates that markup and adds interactivity.
+
+## Release data
+
+`src/data/releases.json` is generated from the GitHub Releases API:
+
+```bash
+npm run sync:releases
 ```
 
-- write the github action yaml
+- The script queries `/releases?per_page=10` for every project with a `releaseRepo`.
+- It prefers the newest stable release and falls back to the newest pre-release.
+- If the API fails, the committed JSON is kept and the build continues.
+- The browser never calls the GitHub API.
 
+CI runs the sync before building, so deployed download links stay current.
 
-<!--
-**johntheprime/Johntheprime** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## Content policy
 
-Here are some ideas to get you started:
+- Only original repositories owned by `johntheprime` are listed. Forks are excluded.
+- Do not use GitHub's public repository count on the site; it includes forks.
+- Project copy is written for the site; READMEs are not pasted wholesale.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Documentation
+
+- [`AGENTS.md`](AGENTS.md) — repository rules, workflows, and quality gates
+- [`docs/architecture.md`](docs/architecture.md) — architecture and improvement plan
+- [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md) — feature specification
+
+## Deployment
+
+Push to `main`. GitHub Actions runs lint, tests, release sync, build, and the dist check, then publishes `dist/` to the `gh-pages` branch. `public/.nojekyll` keeps GitHub Pages from running Jekyll.
