@@ -110,7 +110,7 @@ h3 {
 :lang(zh) .brand__text,
 :lang(zh) .focus-card__tag,
 :lang(zh) .project-card__status,
-:lang(zh) .language-switcher select {
+:lang(zh) .language-menu__item {
   word-break: keep-all;
   line-break: strict;
   overflow-wrap: anywhere;

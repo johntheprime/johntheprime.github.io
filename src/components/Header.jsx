@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { site } from "../data/site";
 import { useLocale } from "../i18n/locale-context";
@@ -63,26 +63,98 @@ function MenuIcon({ open }) {
   );
 }
 
+function LanguageIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12.5l4.5 4.5L19 6.5" />
+    </svg>
+  );
+}
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { locale, content, path, switchPath } = useLocale();
+  const langRef = useRef(null);
+  const langPanelRef = useRef(null);
 
   useEffect(() => {
     setMenuOpen(false);
+    setLangOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (!menuOpen && !langOpen) return undefined;
 
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        if (langOpen) {
+          setLangOpen(false);
+          langRef.current?.querySelector("button")?.focus();
+        }
+        setMenuOpen(false);
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+  }, [menuOpen, langOpen]);
+
+  useEffect(() => {
+    if (!langOpen) return undefined;
+
+    const onPointerDown = (event) => {
+      if (langRef.current && !langRef.current.contains(event.target)) {
+        setLangOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [langOpen]);
+
+  useEffect(() => {
+    if (!langOpen) return;
+    const panel = langPanelRef.current;
+    if (!panel) return;
+    const current = panel.querySelector("[data-current='true']");
+    const first = panel.querySelector("button");
+    (current ?? first)?.focus();
+  }, [langOpen]);
+
+  const selectLanguage = (code) => {
+    setLangOpen(false);
+    if (code !== locale.code) {
+      navigate(switchPath(code));
+    }
+  };
 
   const toggleTheme = () => {
     const root = document.documentElement;
@@ -120,20 +192,52 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
-          <label className="language-switcher">
-            <span className="sr-only">{content.ui.changeLanguage}</span>
-            <select
-              value={locale.code}
-              onChange={(event) => navigate(switchPath(event.target.value))}
+          <div className="language-menu" ref={langRef}>
+            <button
+              type="button"
+              className="icon-button"
+              onClick={() => {
+                setMenuOpen(false);
+                setLangOpen((open) => !open);
+              }}
+              aria-expanded={langOpen}
+              aria-controls="language-menu"
               aria-label={content.ui.changeLanguage}
+              title={content.ui.changeLanguage}
             >
-              {locales.map((option) => (
-                <option key={option.code} value={option.code} lang={option.htmlLang}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
+              <LanguageIcon />
+              <span className="sr-only">{locale.label}</span>
+            </button>
+
+            {langOpen && (
+              <div
+                id="language-menu"
+                className="language-menu__panel"
+                ref={langPanelRef}
+                role="group"
+                aria-label={content.ui.changeLanguage}
+              >
+                {locales.map((option) => {
+                  const isCurrent = option.code === locale.code;
+
+                  return (
+                    <button
+                      key={option.code}
+                      type="button"
+                      className={`language-menu__item${isCurrent ? " is-current" : ""}`}
+                      lang={option.htmlLang}
+                      aria-current={isCurrent ? "true" : undefined}
+                      data-current={isCurrent}
+                      onClick={() => selectLanguage(option.code)}
+                    >
+                      <span>{option.label}</span>
+                      {isCurrent && <CheckIcon />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           <a
             className="icon-button icon-button--github"
@@ -155,7 +259,10 @@ export default function Header() {
           <button
             type="button"
             className="menu-button"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setLangOpen(false);
+              setMenuOpen((open) => !open);
+            }}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? content.ui.closeMenu : content.ui.openMenu}
