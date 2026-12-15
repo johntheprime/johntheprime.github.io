@@ -350,6 +350,7 @@ Implemented:
 - Deploy workflow that runs lint, tests, release sync, build, and the dist check.
 - A pull-request CI workflow with the same verification gates.
 - README, `package.json` metadata, and a pinned Node version.
+- Lighthouse verification: 100 performance, accessibility, and SEO on sampled routes.
 
 Still open:
 

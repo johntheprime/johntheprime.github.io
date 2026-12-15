@@ -1,8 +1,8 @@
 # Website Redesign, Project Showcase, Tools, and Search Engine Discoverability
 
-- **Status:** In progress
+- **Status:** Implemented
 - **Owner:** John (`johntheprime`)
-- **Last updated:** 2026-12-14
+- **Last updated:** 2026-12-15
 - **Related:** [`docs/architecture.md`](../architecture.md) · [`AGENTS.md`](../../AGENTS.md)
 
 ## 1. Summary
@@ -517,26 +517,28 @@ Release sync:
 
 ## 11. Acceptance criteria
 
-- [ ] Blog route and navigation entry are hidden; source posts are archived.
-- [ ] Home, Projects, seven project details, Tools, two tool pages, About, and 404 exist.
-- [ ] All routes use clean URLs and pre-rendered HTML.
-- [ ] Raw HTML contains project and tool content, not just an empty root.
-- [ ] Every route has a unique title, description, canonical, and correct robots meta.
-- [ ] Open Graph and Twitter tags are present.
-- [ ] JSON-LD validates for Person, WebSite, projects, tools, and breadcrumbs.
-- [ ] `robots.txt` and `sitemap.xml` are deployed.
-- [ ] Unknown paths serve a real 404 page with `noindex`.
-- [ ] Downloads show the latest stable or pre-release asset with version, size, and release link.
-- [ ] No download button points to a missing asset.
-- [ ] QR generator works offline and supports SVG/PNG download.
-- [ ] Password generator uses `crypto.getRandomValues` and never stores or transmits output.
-- [ ] Light/dark themes work and persist.
-- [ ] Mobile navigation and all interactions are keyboard accessible.
-- [ ] Repository organization was reviewed as part of the feature.
-- [ ] Replaced code, routes, styles, and dependencies were removed.
-- [ ] `docs/architecture.md` and `AGENTS.md` reflect any structural changes.
-- [ ] `npm run lint` and `npm run build` pass.
-- [ ] Lighthouse target: SEO 100, Accessibility 95+, Performance 90+.
+- [x] Blog route and navigation entry are hidden; source posts are archived.
+- [x] Home, Projects, seven project details, Tools, two tool pages, About, and 404 exist.
+- [x] All routes use clean URLs and pre-rendered HTML.
+- [x] Raw HTML contains project and tool content, not just an empty root.
+- [x] Every route has a unique title, description, canonical, and correct robots meta.
+- [x] Open Graph and Twitter tags are present.
+- [x] JSON-LD validates for Person, WebSite, projects, tools, and breadcrumbs.
+- [x] `robots.txt` and `sitemap.xml` are deployed.
+- [x] Unknown paths serve a real 404 page with `noindex`.
+- [x] Downloads show the latest stable or pre-release asset with version, size, and release link.
+- [x] No download button points to a missing asset.
+- [x] QR generator works offline and supports SVG/PNG download.
+- [x] Password generator uses `crypto.getRandomValues` and never stores or transmits output.
+- [x] Light/dark themes work and persist.
+- [x] Mobile navigation and all interactions are keyboard accessible.
+- [x] Repository organization was reviewed as part of the feature.
+- [x] Replaced code, routes, styles, and dependencies were removed.
+- [x] `docs/architecture.md` and `AGENTS.md` reflect any structural changes.
+- [x] `npm run lint` and `npm run build` pass.
+- [x] Lighthouse target: SEO 100, Accessibility 95+, Performance 90+.
+
+Verified on 2026-12-15 with `npm run lint`, `npm run test`, `npm run build`, `npm run check:dist`, and Lighthouse. Home, the QR generator, and a project detail page each scored 100 for performance, accessibility, and SEO.
 
 ## 12. Risks and mitigations
 
