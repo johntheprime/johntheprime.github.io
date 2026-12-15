@@ -6,6 +6,15 @@
   padding-block: clamp(3.5rem, 9vw, 7rem) clamp(2.5rem, 6vw, 5rem);
 }
 
+.hero > *,
+.about-hero > *,
+.project-detail__grid > *,
+.tool-layout > *,
+.about-grid > *,
+.cta-panel > * {
+  min-width: 0;
+}
+
 .hero__badge {
   display: inline-flex;
   align-items: center;
@@ -67,6 +76,8 @@
 
 .hero__visual {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .hero__visual::before {
@@ -83,6 +94,7 @@
 .terminal-card {
   position: relative;
   overflow: hidden;
+  max-width: 100%;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -128,7 +140,9 @@
 .terminal-card__body {
   display: grid;
   gap: 0.55rem;
+  min-width: 0;
   padding: 1.2rem;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.7;
@@ -138,6 +152,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .terminal-prompt {
