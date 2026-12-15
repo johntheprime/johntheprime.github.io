@@ -94,7 +94,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="brand" aria-label={`${site.name} home`}>
+        <Link to="/" className="brand">
           <span className="brand__mark" aria-hidden="true">J</span>
           <span className="brand__text">
             <strong>{site.name}</strong>

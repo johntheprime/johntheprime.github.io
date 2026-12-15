@@ -26,7 +26,7 @@ export default function ProjectCard({ project }) {
 
       <div className="project-card__footer">
         <Link className="link-arrow" to={`/projects/${project.slug}/`}>
-          Read more
+          More about {project.name}
         </Link>
         <a
           href={`https://github.com/${project.repo}`}
