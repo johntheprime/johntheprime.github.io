@@ -3,6 +3,7 @@ export const tools = [
     slug: "qr-generator",
     name: "QR Code Generator",
     path: "/tools/qr-generator/",
+    seoTitle: "QR Code Generator — Free, Private, No Upload | John",
     icon: "qr",
     tagline: "Turn a URL or short text into a static QR code.",
     description:
@@ -41,6 +42,7 @@ export const tools = [
     slug: "password-generator",
     name: "Password Generator",
     path: "/tools/password-generator/",
+    seoTitle: "Password Generator — Secure, Local, Cryptographically Random | John",
     icon: "password",
     tagline: "Generate strong, random passwords without sending them anywhere.",
     description:

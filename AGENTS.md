@@ -223,12 +223,13 @@ Search engine visibility depends on complete HTML being present before JavaScrip
 
 `npm run build` must:
 
-1. Run `vite build`.
-2. Run `node scripts/prerender.mjs`.
-3. Produce nested `dist/<route>/index.html` files.
-4. Generate `dist/sitemap.xml`.
-5. Generate `dist/404.html`.
-6. Copy `robots.txt`, `favicon.svg`, and `.nojekyll` from `public/`.
+1. Run `vite build` for the client bundle.
+2. Run `vite build --ssr src/entry-server.jsx` into `dist-ssr/`.
+3. Run `node scripts/prerender.mjs`.
+4. Produce nested `dist/<route>/index.html` files.
+5. Generate `dist/sitemap.xml`.
+6. Generate `dist/404.html`.
+7. Copy `robots.txt`, `favicon.svg`, `manifest.webmanifest`, and `.nojekyll` from `public/`.
 
 Do not revert to `HashRouter`. Do not rely on client-side rendering for primary page copy.
 
@@ -386,7 +387,7 @@ docs: add architecture and agent guide
 docs/architecture.md           Current and target architecture
 docs/features/                 Feature documents
 docs/archive/blogs/            Archived blog posts, not linked from the site
-public/                        robots.txt, favicon.svg, .nojekyll
+public/                        robots.txt, favicon.svg, manifest, .nojekyll
 scripts/prerender.mjs          Static route generation
 scripts/sync-releases.mjs      GitHub Releases metadata sync
 src/data/                      Site, project, tool, and release data

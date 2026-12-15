@@ -1,7 +1,7 @@
 # Architecture
 
-- **Status:** Migration in progress. §3 records the pre-redesign baseline; §4 is the target design.
-- **Last updated:** 2026-12-14
+- **Status:** Target design implemented through pre-rendering. Remaining P1 work is tracked in §8.3.
+- **Last updated:** 2026-12-15
 - **Audience:** Maintainers and AI agents
 - **Related:** [Feature spec](features/website-redesign-and-seo.md) · [AGENTS.md](../AGENTS.md)
 
@@ -333,6 +333,26 @@ docs/
     blogs/
 AGENTS.md
 ```
+
+### 4.11 Implementation status
+
+Implemented:
+
+- Clean `BrowserRouter` routes with pre-rendered HTML for every page.
+- Project showcase and seven original project detail pages.
+- Tools hub, QR generator, and password generator.
+- Build-time release sync and download cards.
+- Per-route title, description, canonical, robots meta, Open Graph, Twitter, and JSON-LD.
+- `sitemap.xml`, `robots.txt`, real `404.html`, favicon, manifest, and `.nojekyll`.
+- Hydration of pre-rendered markup and legacy hash redirects.
+
+Still open:
+
+- Automated Vitest coverage for SEO output, release selection, and tool logic.
+- A pull-request CI workflow with lint, tests, and an SEO smoke check.
+- README and `package.json` metadata rewrite.
+- Node version pinning via `engines` and `.nvmrc`.
+- Dependabot and optional formatting.
 
 ## 5. Key decisions
 

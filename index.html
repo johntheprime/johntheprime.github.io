@@ -10,15 +10,43 @@
       name="description"
       content="Software engineer building local-first apps, browser extensions, and developer tools."
     />
+    <link rel="canonical" href="https://johntheprime.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!--seo-->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
           document.documentElement.dataset.theme = theme;
         } catch (error) {
           document.documentElement.dataset.theme = "light";
         }
+      })();
+
+      (function () {
+        var hash = window.location.hash;
+        if (!hash || hash.indexOf("#/") !== 0) return;
+
+        var path = hash.slice(1);
+        var routes = {
+          "/": "/",
+          "/tools": "/tools/",
+          "/tools/": "/tools/",
+          "/about": "/about/",
+          "/about/": "/about/",
+          "/projects": "/projects/",
+          "/projects/": "/projects/",
+        };
+        var target =
+          path.indexOf("/blogs") === 0 ? "/projects/" : routes[path];
+
+        if (target) window.location.replace(target);
       })();
     </script>
   </head>
