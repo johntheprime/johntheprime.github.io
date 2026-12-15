@@ -224,6 +224,15 @@ button {
   font-family: var(--font-mono);
 }
 
+code {
+  padding: 0.15em 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
 .prose p + p {
   margin-top: 1rem;
 }

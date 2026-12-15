@@ -10,6 +10,7 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Projects from "./pages/Projects";
 import Tools from "./pages/tools/Tools";
 import QRGenerator from "./pages/tools/QRGenerator";
+import PasswordGenerator from "./pages/tools/PasswordGenerator";
 import "./index.css";
 
 export default function App() {
@@ -26,6 +27,10 @@ export default function App() {
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/tools" element={<Tools />} />
             <Route path="/tools/qr-generator" element={<QRGenerator />} />
+            <Route
+              path="/tools/password-generator"
+              element={<PasswordGenerator />}
+            />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
