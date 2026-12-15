@@ -259,6 +259,11 @@ Do not revert to `HashRouter`. Do not rely on client-side rendering for primary 
 - Responsive from 320px upward.
 - Respect `prefers-reduced-motion`.
 - Maintain WCAG 2.2 AA contrast.
+- Localize typography, not just words:
+  - Chinese text must not split words mid-line. Use `word-break: keep-all` and `line-break: strict` on headings, labels, and short UI text so phrases such as 尊重 stay together; allow `overflow-wrap: anywhere` as a last-resort break.
+  - French copy uses non-breaking spaces (`\u00A0`) before `: ; ! ? %` and inside « guillemets », so punctuation never starts a line.
+  - German running text may use `hyphens: auto` for long compounds.
+  - Re-check line breaks in the actual locale, not only in English. A layout that reads well in English can break a Chinese word or strand French punctuation.
 
 ### 5.5 SEO contract
 
@@ -570,6 +575,7 @@ Verify:
 - No console errors.
 - Mobile layout and keyboard navigation work, including the language switcher.
 - Theme toggle persists.
+- Localized typography is correct: no Chinese words split mid-line, French punctuation never starts a line, and headings do not overflow in any locale.
 - The repository-organization checklist in §4.6 is complete.
 - `docs/architecture.md` reflects the current structure.
 - `AGENTS.md` reflects the current rules and commands.

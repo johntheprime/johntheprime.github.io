@@ -468,6 +468,13 @@ Accessibility:
 - `aria-live` feedback for copy and generation actions.
 - Labels and helper text for all inputs.
 
+Localized typography:
+
+- Chinese: `word-break: keep-all` and `line-break: strict` keep words such as 尊重 together and stop closing punctuation from starting a line.
+- French: non-breaking spaces before high punctuation and inside guillemets.
+- German: optional hyphenation of long compounds in running text.
+- Layouts are checked in each locale, because line lengths and word boundaries differ from English.
+
 ## 8. Repository review and improvement plan
 
 ### 8.1 Positive findings

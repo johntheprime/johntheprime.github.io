@@ -66,6 +66,7 @@ h4 {
   line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
@@ -80,6 +81,55 @@ h2 {
 h3 {
   font-size: 1.2rem;
   letter-spacing: -0.02em;
+}
+
+/*
+ * Locale-aware typography.
+ *
+ * Chinese: keep words together and break only when a line cannot fit, so
+ * phrases such as 尊重 are never split. Strict line breaking also stops
+ * closing punctuation from starting a line.
+ *
+ * German: hyphenate long compounds in running text.
+ *
+ * French high punctuation is handled in the copy with non-breaking spaces.
+ */
+:lang(zh) {
+  line-break: strict;
+}
+
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh) h4,
+:lang(zh) .button,
+:lang(zh) .badge,
+:lang(zh) .pill,
+:lang(zh) .nav-link,
+:lang(zh) .eyebrow,
+:lang(zh) .brand__text,
+:lang(zh) .focus-card__tag,
+:lang(zh) .project-card__status,
+:lang(zh) .language-switcher select {
+  word-break: keep-all;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* Chinese glyphs are wider; keep headings and the hero title balanced. */
+:lang(zh) h1 {
+  font-size: clamp(2.3rem, 6vw, 4.6rem);
+  letter-spacing: -0.04em;
+}
+
+:lang(zh) .hero__title {
+  max-width: 12em;
+}
+
+:lang(de) p,
+:lang(de) li {
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 p {
