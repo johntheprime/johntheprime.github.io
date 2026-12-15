@@ -278,6 +278,15 @@ a.card:hover {
   font-size: 1.2rem;
 }
 
+.tool-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tool-card h3 a:hover {
+  color: var(--accent);
+}
+
 .tool-card p {
   color: var(--muted);
   font-size: 0.9rem;
