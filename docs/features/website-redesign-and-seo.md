@@ -440,6 +440,7 @@ src/
     structured-data.js
     password.js
     qr.js
+    release-assets.js
     releases.js
   components/
     Header.jsx

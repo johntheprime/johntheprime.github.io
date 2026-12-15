@@ -274,6 +274,12 @@
   gap: 1rem;
 }
 
+.release-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .category-section + .category-section {
   margin-top: 3.5rem;
 }
@@ -673,6 +679,10 @@
   .principles,
   .project-grid,
   .tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .release-grid {
     grid-template-columns: 1fr;
   }
 

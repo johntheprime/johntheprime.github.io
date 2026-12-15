@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import ReleaseCard from "../components/ReleaseCard";
 import {
   getProjectBySlug,
   getRelatedProjects,
@@ -127,6 +128,24 @@ export default function ProjectDetail() {
           )}
         </aside>
       </div>
+
+      {project.releaseKind && (
+        <section className="section">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Download</p>
+              <h2>Latest release</h2>
+              <p>
+                Assets are pulled from the repository&apos;s GitHub Release
+                data at build time.
+              </p>
+            </div>
+          </div>
+          <div className="release-grid">
+            <ReleaseCard project={project} />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

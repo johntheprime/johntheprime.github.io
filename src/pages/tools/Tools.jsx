@@ -1,6 +1,15 @@
 import ToolCard from "../../components/ToolCard";
+import ReleaseCard from "../../components/ReleaseCard";
+import { projects } from "../../data/projects";
 import { tools } from "../../data/tools";
+import {
+  getDeveloperDownloads,
+  getDownloadTools,
+} from "../../lib/releases";
 import { Link } from "react-router-dom";
+
+const installableTools = getDownloadTools(projects);
+const developerDownloads = getDeveloperDownloads(projects);
 
 export default function Tools() {
   return (
@@ -25,6 +34,44 @@ export default function Tools() {
         <div className="tool-grid">
           {tools.map((tool) => (
             <ToolCard tool={tool} key={tool.slug} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Downloads</p>
+            <h2>Installable tools.</h2>
+            <p>
+              Direct links to the latest GitHub Release for each app and
+              extension, with the primary asset and checksums where available.
+            </p>
+          </div>
+        </div>
+
+        <div className="release-grid">
+          {installableTools.map((project) => (
+            <ReleaseCard project={project} key={project.slug} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Developer downloads</p>
+            <h2>Build artifacts for native projects.</h2>
+            <p>
+              Prebuilt libraries and toolchains that are meant to be linked
+              into other projects, not installed as an app.
+            </p>
+          </div>
+        </div>
+
+        <div className="release-grid">
+          {developerDownloads.map((project) => (
+            <ReleaseCard project={project} key={project.slug} />
           ))}
         </div>
       </section>

@@ -1,0 +1,68 @@
+{
+  "johntheprime/pocket_weibo": {
+    "repo": "johntheprime/pocket_weibo",
+    "tag": "v3.79.0",
+    "name": "PocketWeibo v3.79.0 (231)",
+    "url": "https://github.com/johntheprime/pocket_weibo/releases/tag/v3.79.0",
+    "publishedAt": "2026-11-27T16:48:48Z",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "pocket-weibo-release-v3.79.0-231-r46-1.apk",
+        "url": "https://github.com/johntheprime/pocket_weibo/releases/download/v3.79.0/pocket-weibo-release-v3.79.0-231-r46-1.apk",
+        "size": 2959015,
+        "kind": "apk"
+      },
+      {
+        "name": "pocket-weibo-v3.79.0-231-source-721846d12ddf8cb98900aaf8d95a4998dea66bf2.tar.gz",
+        "url": "https://github.com/johntheprime/pocket_weibo/releases/download/v3.79.0/pocket-weibo-v3.79.0-231-source-721846d12ddf8cb98900aaf8d95a4998dea66bf2.tar.gz",
+        "size": 1737617,
+        "kind": "tarball"
+      }
+    ]
+  },
+  "johntheprime/youtube-comments": {
+    "repo": "johntheprime/youtube-comments",
+    "tag": "v1.6.0-build.1",
+    "name": "YouTube Comments Downloader v1.6.0-build.1",
+    "url": "https://github.com/johntheprime/youtube-comments/releases/tag/v1.6.0-build.1",
+    "publishedAt": "2026-11-29T09:12:08Z",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "SHA256SUMS.txt",
+        "url": "https://github.com/johntheprime/youtube-comments/releases/download/v1.6.0-build.1/SHA256SUMS.txt",
+        "size": 186,
+        "kind": "checksum"
+      },
+      {
+        "name": "youtube-comments-1.6.0.crx",
+        "url": "https://github.com/johntheprime/youtube-comments/releases/download/v1.6.0-build.1/youtube-comments-1.6.0.crx",
+        "size": 19198,
+        "kind": "crx"
+      },
+      {
+        "name": "youtube-comments-1.6.0.zip",
+        "url": "https://github.com/johntheprime/youtube-comments/releases/download/v1.6.0-build.1/youtube-comments-1.6.0.zip",
+        "size": 18605,
+        "kind": "zip"
+      }
+    ]
+  },
+  "johntheprime/ffmpeg_shared_libs": {
+    "repo": "johntheprime/ffmpeg_shared_libs",
+    "tag": "main",
+    "name": "main",
+    "url": "https://github.com/johntheprime/ffmpeg_shared_libs/releases/tag/main",
+    "publishedAt": "2024-08-18T01:26:45Z",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "ffmpeg_android_shared_libs-v6.1.2.tar.bz2",
+        "url": "https://github.com/johntheprime/ffmpeg_shared_libs/releases/download/main/ffmpeg_android_shared_libs-v6.1.2.tar.bz2",
+        "size": 38378504,
+        "kind": "tarball"
+      }
+    ]
+  }
+}
