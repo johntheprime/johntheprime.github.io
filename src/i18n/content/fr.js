@@ -218,9 +218,9 @@ const fr = {
     elsewhere: "Ailleurs",
     workTitle: "Ce sur quoi je travaille",
     workParagraphs: [
-      "Je développe à tous les niveaux : des applications Android qui gardent les données sur l'appareil, des extensions qui exportent des informations déjà détenues par les utilisateurs, des services Python au fonctionnement lisible et des expérimentations qui rendent les concepts de programmation concrets.",
-      "Ma stack habituelle : Python, React, FastAPI, Django et MySQL, avec Docker pour le déploiement. J'utilise aussi Kotlin, Rust et Zig selon les besoins. Je consacre davantage de temps ces derniers mois aux outils autour des LLM, à la recherche d'information et aux workflows d'agents.",
-      "Le fil conducteur n'est ni un langage ni un framework : c'est le goût d'un logiciel honnête sur ce qu'il fait, qui laisse les données sous le contrôle de l'utilisateur et garde une trace claire pour la personne qui devra le maintenir.",
+      "Je développe à tous les niveaux\u00A0: des applications Android qui gardent les données sur l'appareil, des extensions qui exportent des informations déjà détenues par les utilisateurs, des services Python au fonctionnement lisible et des expérimentations qui rendent les concepts de programmation concrets.",
+      "Ma stack habituelle\u00A0: Python, React, FastAPI, Django et MySQL, avec Docker pour le déploiement. J'utilise aussi Kotlin, Rust et Zig selon les besoins. Je consacre davantage de temps ces derniers mois aux outils autour des LLM, à la recherche d'information et aux workflows d'agents.",
+      "Le fil conducteur n'est ni un langage ni un framework\u00A0: c'est le goût d'un logiciel honnête sur ce qu'il fait, qui laisse les données sous le contrôle de l'utilisateur et garde une trace claire pour la personne qui devra le maintenir.",
     ],
     principlesEyebrow: "Principes",
     principlesTitle: "Ma façon de développer.",
@@ -254,7 +254,7 @@ const fr = {
     byte: "octet",
     bytes: "octets",
     levelLabel: "Correction d'erreur",
-    sizeLabel: "Taille : {size} px",
+    sizeLabel: "Taille\u00A0: {size} px",
     sizeHint: "Une taille plus grande facilite l'impression et le scan.",
     validation: {
       empty: "Saisissez une URL ou un texte à encoder.",
@@ -262,10 +262,10 @@ const fr = {
         "Le texte fait {bytes} octets, ce qui dépasse la capacité du niveau de correction {level} ({max} octets max). Raccourcissez le texte ou choisissez un niveau inférieur.",
     },
     levels: {
-      L: "Faible (7 %)",
-      M: "Moyen (15 %)",
-      Q: "Élevé (25 %)",
-      H: "Très élevé (30 %)",
+      L: "Faible (7\u00A0%)",
+      M: "Moyen (15\u00A0%)",
+      Q: "Élevé (25\u00A0%)",
+      H: "Très élevé (30\u00A0%)",
     },
     previewTitle: "QR code du texte saisi",
     emptyPreview:
@@ -278,10 +278,10 @@ const fr = {
       "Impossible d'exporter un PNG dans ce navigateur. Essayez le téléchargement SVG.",
     howTitle: "Comment ça marche",
     howBody:
-      "Cette page utilise un encodeur QR en JavaScript, exécuté localement. Votre texte n'est jamais envoyé, journalisé ni transmis à un service tiers. Le code est statique : les données sont inscrites dans le motif et ne dépendent pas de la disponibilité de ce site.",
+      "Cette page utilise un encodeur QR en JavaScript, exécuté localement. Votre texte n'est jamais envoyé, journalisé ni transmis à un service tiers. Le code est statique\u00A0: les données sont inscrites dans le motif et ne dépendent pas de la disponibilité de ce site.",
     levelTitle: "Choisir le niveau de correction",
     levelBody:
-      "Plus le niveau est élevé, plus le code reste lisible lorsqu'il est partiellement masqué, sale ou imprimé petit, mais moins il peut contenir de texte. Le niveau moyen convient à la plupart des usages ; le niveau élevé est utile sur un emballage ou dans des conditions difficiles.",
+      "Plus le niveau est élevé, plus le code reste lisible lorsqu'il est partiellement masqué, sale ou imprimé petit, mais moins il peut contenir de texte. Le niveau moyen convient à la plupart des usages\u00A0; le niveau élevé est utile sur un emballage ou dans des conditions difficiles.",
     printTitle: "Conseils d'impression",
     printItems: [
       "Laissez une marge blanche suffisante autour du code.",
@@ -310,7 +310,7 @@ const fr = {
       strong: "Fort",
       veryStrong: "Très fort",
     },
-    lengthLabel: "Longueur : {length}",
+    lengthLabel: "Longueur\u00A0: {length}",
     lengthHint:
       "Plus un mot de passe est long, plus il est difficile à deviner. 16 à 24 caractères constituent une bonne base.",
     toggles: {
@@ -326,7 +326,7 @@ const fr = {
       "Les caractères sont tirés avec crypto.getRandomValues, et non Math.random. Le générateur garantit au moins un caractère de chaque jeu sélectionné, puis mélange le résultat. Le mot de passe ne quitte jamais cet onglet et disparaît au rechargement.",
     strengthTitle: "Que signifie la jauge de robustesse",
     strengthBody:
-      "L'estimation repose sur le nombre de caractères possibles élevé à la puissance de la longueur, exprimé en bits. C'est un repère, pas une garantie : un mot de passe réutilisé ou exposé lors d'une fuite reste faible, quelle que soit sa longueur.",
+      "L'estimation repose sur le nombre de caractères possibles élevé à la puissance de la longueur, exprimé en bits. C'est un repère, pas une garantie\u00A0: un mot de passe réutilisé ou exposé lors d'une fuite reste faible, quelle que soit sa longueur.",
     managerTitle: "Utilisez un gestionnaire de mots de passe",
     managerBody:
       "Le plus sûr est de générer un mot de passe unique par compte et de laisser un gestionnaire s'en souvenir. Réutiliser un mot de passe, c'est risquer qu'une seule fuite en ouvre plusieurs.",
@@ -339,7 +339,7 @@ const fr = {
       summary:
         "Rédigez des publications sous différentes identités historiques, joignez des images, commentez par texte ou par voix, programmez des rappels et consultez le tout hors ligne. Sans compte, sans serveur et sans API réseau.",
       description: [
-        "PocketWeibo est une application de notes privée pour Android qui emprunte la forme d'un fil social sans passer par le réseau. Tout reste sur l'appareil : pas de compte, pas de backend, pas d'API.",
+        "PocketWeibo est une application de notes privée pour Android qui emprunte la forme d'un fil social sans passer par le réseau. Tout reste sur l'appareil\u00A0: pas de compte, pas de backend, pas d'API.",
         "Vous pouvez publier sous plusieurs identités historiques, changer d'identité selon un calendrier, joindre jusqu'à neuf images et commenter par texte ou par voix. Les brouillons sont conservés, les publications peuvent être épinglées et l'interface existe en anglais, en chinois simplifié et en chinois traditionnel.",
       ],
       highlights: [
@@ -357,7 +357,7 @@ const fr = {
         "Une extension Chrome et Edge Manifest V3 qui parcourt les commentaires d'une vidéo, y compris les fils de réponses profonds, et exporte un CSV ainsi qu'un rapport HTML prêt à imprimer.",
       description: [
         "YouTube Comments Downloader est une extension de navigateur qui exporte les commentaires et réponses d'une page vidéo YouTube. Elle identifie l'identifiant de la vidéo dans l'URL, lit le nombre de commentaires affiché et suit sa progression pendant le parcours.",
-        "L'extension bascule sur le tri « plus récents » pour ne pas manquer les commentaires masqués par l'ordre « les plus pertinents ». Elle gère l'ancien schéma de commentaires comme les données ViewModel actuelles, convertit les horodatages relatifs en dates absolues et enregistre l'heure de l'instantané dans les deux formats.",
+        "L'extension bascule sur le tri «\u00A0plus récents\u00A0» pour ne pas manquer les commentaires masqués par l'ordre «\u00A0les plus pertinents\u00A0». Elle gère l'ancien schéma de commentaires comme les données ViewModel actuelles, convertit les horodatages relatifs en dates absolues et enregistre l'heure de l'instantané dans les deux formats.",
       ],
       highlights: [
         "Commentaires de premier niveau et réponses à plusieurs niveaux",
@@ -391,7 +391,7 @@ const fr = {
         "Une lecture guidée du code de FastAPI 0.65.1, avec annotations en chinois, conseils de lecture et notes sur la manière dont Starlette et Pydantic s'articulent.",
       description: [
         "FastAPI Notes est une édition annotée de FastAPI 0.65.1. Le dépôt conserve le code d'origine et ajoute des annotations en chinois qui expliquent les rouages du framework, du routage à l'injection de dépendances, en passant par la validation des requêtes et la génération OpenAPI.",
-        "Le README sert d'index : il décrit l'organisation du projet, recommande un ordre de lecture et signale les parties de Starlette et Pydantic utiles pour comprendre FastAPI. Il s'adresse aux développeurs qui apprennent en suivant du vrai code.",
+        "Le README sert d'index\u00A0: il décrit l'organisation du projet, recommande un ordre de lecture et signale les parties de Starlette et Pydantic utiles pour comprendre FastAPI. Il s'adresse aux développeurs qui apprennent en suivant du vrai code.",
       ],
       highlights: [
         "Annotations en chinois ligne par ligne",
@@ -407,7 +407,7 @@ const fr = {
       summary:
         "Un crawler Rust et un serveur axum adossés à MySQL, complétés par une interface Vue 3 et Element Plus pour parcourir les appels d'offres collectés.",
       description: [
-        "Tender Crawler est un projet de données de bout en bout : un crawler Rust alimente une table MySQL, un serveur axum expose des points de contrôle de santé et des appels d'offres paginés, et une interface Vue 3 les présente dans un tableau de bord.",
+        "Tender Crawler est un projet de données de bout en bout\u00A0: un crawler Rust alimente une table MySQL, un serveur axum expose des points de contrôle de santé et des appels d'offres paginés, et une interface Vue 3 les présente dans un tableau de bord.",
         "Le crawler accepte une plage de pages, ce qui permet des imports par petits lots. Le backend et le frontend partagent le même schéma, et le serveur de développement redirige les requêtes API vers le service Rust.",
       ],
       highlights: [
@@ -423,7 +423,7 @@ const fr = {
       summary:
         "Un interpréteur pédagogique qui transforme du code Python en jetons, en AST puis en une machine virtuelle à parcours d'arbre, avec un REPL et une feuille de route vers les fonctions, les collections et les classes.",
       description: [
-        "zpython est un interpréteur Python construit de zéro en Zig. Le pipeline est volontairement explicite : le code devient des jetons, les jetons un AST alloué par arena, et une machine virtuelle à parcours d'arbre évalue le résultat.",
+        "zpython est un interpréteur Python construit de zéro en Zig. Le pipeline est volontairement explicite\u00A0: le code devient des jetons, les jetons un AST alloué par arena, et une machine virtuelle à parcours d'arbre évalue le résultat.",
         "L'implémentation actuelle couvre l'arithmétique entière, les variables, l'affectation et print, avec un exécuteur de fichiers et un REPL. La feuille de route ajoute progressivement le contrôle de flux, les fonctions et fermetures, les chaînes et collections, les classes, les exceptions, les générateurs et les imports.",
       ],
       highlights: [
@@ -466,23 +466,23 @@ const fr = {
       ],
       faqs: [
         {
-          question: "Les QR codes expirent-ils ?",
+          question: "Les QR codes expirent-ils\u00A0?",
           answer:
             "Non. Cet outil crée un QR code statique qui contient directement votre texte. Il ne passe pas par un service de redirection et reste donc valable tant que le contenu encodé l'est.",
         },
         {
-          question: "Mes QR codes sont-ils envoyés quelque part ?",
+          question: "Mes QR codes sont-ils envoyés quelque part\u00A0?",
           answer:
             "Non. Le QR code est généré dans votre navigateur en JavaScript. Le texte saisi n'est jamais transmis à ce site ni à une API tierce.",
         },
         {
           question:
-            "Puis-je imprimer ou utiliser le QR code à des fins commerciales ?",
+            "Puis-je imprimer ou utiliser le QR code à des fins commerciales\u00A0?",
           answer:
-            "Oui. Le SVG ou le PNG téléchargé peut servir dans un projet personnel ou commercial. Le code encode votre contenu : vous restez responsable de celui-ci et des éventuelles contraintes de marque ou de licence.",
+            "Oui. Le SVG ou le PNG téléchargé peut servir dans un projet personnel ou commercial. Le code encode votre contenu\u00A0: vous restez responsable de celui-ci et des éventuelles contraintes de marque ou de licence.",
         },
         {
-          question: "Pourquoi un message long échoue-t-il ?",
+          question: "Pourquoi un message long échoue-t-il\u00A0?",
           answer:
             "La capacité d'un QR code est limitée et dépend du niveau de correction. Un niveau élevé résiste mieux aux dégradations mais contient moins de texte. Raccourcissez le message ou choisissez un niveau inférieur.",
         },
@@ -505,22 +505,22 @@ const fr = {
       ],
       faqs: [
         {
-          question: "Ce générateur est-il sûr ?",
+          question: "Ce générateur est-il sûr\u00A0?",
           answer:
             "Oui. Il utilise l'API Web Crypto du navigateur et fonctionne entièrement sur votre appareil. Les mots de passe ne sont jamais stockés, journalisés ni transmis. Recharger la page efface le mot de passe affiché.",
         },
         {
-          question: "Comment les mots de passe sont-ils générés ?",
+          question: "Comment les mots de passe sont-ils générés\u00A0?",
           answer:
             "Les caractères sont tirés avec crypto.getRandomValues, conçu pour un usage cryptographique. Le générateur garantit au moins un caractère de chaque jeu sélectionné, puis mélange le résultat.",
         },
         {
-          question: "Quelle longueur choisir ?",
+          question: "Quelle longueur choisir\u00A0?",
           answer:
             "Pour la plupart des comptes, 16 caractères ou plus avec un mélange de types est une bonne base. Utilisez un gestionnaire de mots de passe pour ne pas avoir à les mémoriser.",
         },
         {
-          question: "Faut-il réutiliser les mots de passe ?",
+          question: "Faut-il réutiliser les mots de passe\u00A0?",
           answer:
             "Non. Un mot de passe unique par compte limite les dégâts en cas de fuite d'un service. Conservez-les dans un gestionnaire de confiance.",
         },
@@ -537,13 +537,13 @@ const fr = {
       title:
         "Projets — applications open source et outils pour développeurs | John",
       description:
-        "Une sélection de projets open source originaux : applications Android, extensions de navigateur, services web et expérimentations systèmes.",
+        "Une sélection de projets open source originaux\u00A0: applications Android, extensions de navigateur, services web et expérimentations systèmes.",
     },
     tools: {
       title:
         "Outils et téléchargements — QR code, mots de passe, extensions | John",
       description:
-        "Outils gratuits dans le navigateur et téléchargements directs : générateur de QR code, générateur de mots de passe, applications Android et extensions Chrome. Tout fonctionne en local.",
+        "Outils gratuits dans le navigateur et téléchargements directs\u00A0: générateur de QR code, générateur de mots de passe, applications Android et extensions Chrome. Tout fonctionne en local.",
     },
     about: {
       title: "À propos de John — Ingénieur logiciel | John",
