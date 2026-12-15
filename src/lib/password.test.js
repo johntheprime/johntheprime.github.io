@@ -88,10 +88,10 @@ describe("entropy and strength", () => {
   });
 
   it("labels stronger passwords with a higher score", () => {
-    expect(getStrength(20).label).toBe("Weak");
-    expect(getStrength(50).label).toBe("Fair");
-    expect(getStrength(70).label).toBe("Strong");
-    expect(getStrength(120).label).toBe("Very strong");
+    expect(getStrength(20).key).toBe("weak");
+    expect(getStrength(50).key).toBe("fair");
+    expect(getStrength(70).key).toBe("strong");
+    expect(getStrength(120).key).toBe("veryStrong");
     expect(getStrength(120).percent).toBe(94);
   });
 });

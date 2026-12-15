@@ -11,7 +11,9 @@ const SET_KEYS = Object.keys(CHARACTER_SETS);
 
 function defaultRandom() {
   if (typeof crypto === "undefined" || !crypto.getRandomValues) {
-    throw new Error("Secure randomness is unavailable in this browser.");
+    const error = new Error("Secure randomness is unavailable in this browser.");
+    error.code = "noCrypto";
+    throw error;
   }
   return crypto.getRandomValues(new Uint32Array(1))[0];
 }
@@ -50,7 +52,9 @@ export function generatePassword(options, random = defaultRandom) {
   const pool = sets.join("");
 
   if (sets.length === 0) {
-    throw new Error("Select at least one character set.");
+    const error = new Error("Select at least one character set.");
+    error.code = "noCharacterSet";
+    throw error;
   }
 
   const characters = sets.map(
@@ -80,10 +84,10 @@ export function estimateEntropy(options) {
 }
 
 const STRENGTH_LEVELS = [
-  { min: 0, label: "Weak", score: 1 },
-  { min: 40, label: "Fair", score: 2 },
-  { min: 60, label: "Strong", score: 3 },
-  { min: 90, label: "Very strong", score: 4 },
+  { min: 0, key: "weak", score: 1 },
+  { min: 40, key: "fair", score: 2 },
+  { min: 60, key: "strong", score: 3 },
+  { min: 90, key: "veryStrong", score: 4 },
 ];
 
 export function getStrength(bits) {

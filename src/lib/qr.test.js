@@ -8,7 +8,7 @@ describe("QR validation", () => {
   });
 
   it("requires non-empty input", () => {
-    expect(validateQrInput("   ")).toMatch(/enter a url/i);
+    expect(validateQrInput("   ")).toEqual({ code: "empty" });
   });
 
   it("accepts input within the selected capacity", () => {
@@ -16,8 +16,9 @@ describe("QR validation", () => {
   });
 
   it("rejects input beyond the selected capacity", () => {
-    const message = validateQrInput("a".repeat(2000), "H");
-    expect(message).toMatch(/too long/i);
-    expect(message).toContain("2000 bytes");
+    const error = validateQrInput("a".repeat(2000), "H");
+
+    expect(error.code).toBe("tooLong");
+    expect(error.params).toEqual({ bytes: 2000, level: "H", max: 1273 });
   });
 });

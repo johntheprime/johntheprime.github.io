@@ -1,12 +1,3 @@
-export const ASSET_LABELS = {
-  apk: "Android APK",
-  zip: "Extension ZIP",
-  crx: "Chrome package",
-  checksum: "SHA-256 checksums",
-  tarball: "Source tarball",
-  other: "Download",
-};
-
 export function getAssetKind(name) {
   const lower = name.toLowerCase();
 

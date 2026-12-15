@@ -1,11 +1,14 @@
-const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
-export function formatDate(value) {
+/** Formats an ISO date (`YYYY-MM-DD`) for the given Intl locale. */
+export function formatDate(value, intl = "en-US") {
   const [year, month, day] = value.split("-").map(Number);
-  return `${MONTHS[month - 1]} ${day}, ${year}`;
+  const date = new Date(Date.UTC(year, month - 1, day));
+
+  return new Intl.DateTimeFormat(intl, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(date);
 }
 
 export function formatBytes(bytes) {
