@@ -31,13 +31,21 @@ function headTags(metadata) {
     `<meta name="robots" content="${escapeHtml(metadata.robots)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="John" />`,
-    `<meta property="og:locale" content="en_US" />`,
+    `<meta property="og:locale" content="${escapeHtml(metadata.ogLocale)}" />`,
+    ...metadata.ogLocaleAlternates.map(
+      (ogLocale) =>
+        `<meta property="og:locale:alternate" content="${escapeHtml(ogLocale)}" />`,
+    ),
     `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(metadata.url)}" />`,
     `<meta name="twitter:card" content="summary" />`,
     `<meta name="twitter:title" content="${escapeHtml(metadata.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(metadata.description)}" />`,
+    ...metadata.alternates.map(
+      (alternate) =>
+        `<link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(alternate.href)}" />`,
+    ),
   ];
 
   if (metadata.jsonLd) {
@@ -51,6 +59,7 @@ function headTags(metadata) {
 
 function buildDocument(metadata, body) {
   return template
+    .replace(/<html lang="[^"]*"/, `<html lang="${metadata.htmlLang}"`)
     .replace(
       /<title>[\s\S]*?<\/title>/,
       `<title>${escapeHtml(metadata.title)}</title>`,
@@ -81,6 +90,17 @@ async function writeRoute(path, html) {
   await writeFile(target, html);
 }
 
+function sitemapEntry(metadata) {
+  const alternates = metadata.alternates
+    .map(
+      (alternate) =>
+        `    <xhtml:link rel="alternate" hreflang="${escapeHtml(alternate.hreflang)}" href="${escapeHtml(alternate.href)}" />`,
+    )
+    .join("\n");
+
+  return `  <url>\n    <loc>${metadata.url}</loc>\n    <lastmod>${metadata.lastmod}</lastmod>\n    <priority>${metadata.priority.toFixed(1)}</priority>\n${alternates}\n  </url>`;
+}
+
 const routes = getPrerenderRoutes();
 
 for (const metadata of routes) {
@@ -98,17 +118,12 @@ await writeFile(
   buildDocument(notFound, notFoundBody),
 );
 
-const sitemapUrls = routes
-  .map(
-    (metadata) =>
-      `  <url>\n    <loc>${metadata.url}</loc>\n    <lastmod>${metadata.lastmod}</lastmod>\n    <priority>${metadata.priority.toFixed(1)}</priority>\n  </url>`,
-  )
-  .join("\n");
+const sitemapUrls = routes.map(sitemapEntry).join("\n");
 
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls}\n</urlset>\n`;
 
 await writeFile(join(distDir, "sitemap.xml"), sitemap);
 
 console.log(
-  `prerendered ${routes.length} routes, 404.html, and sitemap.xml`,
+  `prerendered ${routes.length} routes, 404.html, and localized sitemap.xml`,
 );

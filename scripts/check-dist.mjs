@@ -1,9 +1,16 @@
 import { readFile, stat } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  getLocale,
+  getLocaleFromPath,
+  locales,
+} from "../src/i18n/locales.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
+const expectedPages = 13 * locales.length;
+const expectedAlternates = locales.length + 1;
 
 function fail(message) {
   throw new Error(`dist check failed: ${message}`);
@@ -24,8 +31,18 @@ const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => match[1],
 );
 
-if (locations.length !== 13) {
-  fail(`expected 13 sitemap URLs, found ${locations.length}`);
+if (locations.length !== expectedPages) {
+  fail(`expected ${expectedPages} sitemap URLs, found ${locations.length}`);
+}
+
+const sitemapAlternates = [
+  ...sitemap.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)"/g),
+];
+
+if (sitemapAlternates.length !== expectedPages * expectedAlternates) {
+  fail(
+    `expected ${expectedPages * expectedAlternates} sitemap alternates, found ${sitemapAlternates.length}`,
+  );
 }
 
 const titles = new Map();
@@ -55,6 +72,7 @@ for (const location of locations) {
     "canonical",
     relative,
   );
+  const htmlLang = extract(html, /<html lang="([^"]*)"/, "html lang", relative);
   const rootContent = extract(
     html,
     /<div id="root">([\s\S]*?)<\/div>\s*<\/body>/,
@@ -62,8 +80,28 @@ for (const location of locations) {
     relative,
   );
 
+  const expectedLang = getLocale(getLocaleFromPath(pathname)).htmlLang;
+
+  if (htmlLang !== expectedLang) {
+    fail(`${relative} lang ${htmlLang} does not match ${expectedLang}`);
+  }
+
   if (canonical !== location) {
     fail(`${relative} canonical ${canonical} does not match ${location}`);
+  }
+
+  const alternateCount = (
+    html.match(/<link rel="alternate" hreflang="/g) ?? []
+  ).length;
+
+  if (alternateCount !== expectedAlternates) {
+    fail(
+      `${relative} has ${alternateCount} hreflang links, expected ${expectedAlternates}`,
+    );
+  }
+
+  if (!html.includes('hreflang="x-default"')) {
+    fail(`${relative} is missing the x-default hreflang link`);
   }
 
   if (rootContent.trim().length < 500) {
@@ -106,5 +144,5 @@ for (const required of ["favicon.svg", "manifest.webmanifest", ".nojekyll"]) {
 }
 
 console.log(
-  `checked ${locations.length} prerendered pages, 404.html, sitemap, robots, and static assets`,
+  `checked ${locations.length} prerendered pages across ${locales.length} locales, 404.html, sitemap, robots, and static assets`,
 );

@@ -1,6 +1,17 @@
 import { projects } from "../data/projects";
 import { site } from "../data/site";
 import { tools } from "../data/tools";
+import { getContent, localizeProject, localizeTool } from "../i18n";
+import {
+  DEFAULT_LOCALE,
+  getAlternateLinks,
+  getLocale,
+  getLocaleFromPath,
+  localizePath,
+  locales,
+  normalizePath,
+  stripLocalePrefix,
+} from "../i18n/locales";
 import {
   breadcrumbNode,
   buildGraph,
@@ -13,15 +24,9 @@ import {
   websiteNode,
 } from "./structured-data";
 
+export { normalizePath };
+
 export const SITE_URL = site.url;
-
-export function normalizePath(pathname = "/") {
-  const clean = pathname.split("?")[0].split("#")[0] || "/";
-  const leading = clean.startsWith("/") ? clean : `/${clean}`;
-
-  if (leading === "/") return "/";
-  return leading.endsWith("/") ? leading : `${leading}/`;
-}
 
 export function absoluteUrl(path) {
   return `${SITE_URL}${normalizePath(path)}`;
@@ -32,11 +37,23 @@ function truncate(text, max = 158) {
   const slice = text.slice(0, max);
   const lastSpace = slice.lastIndexOf(" ");
   const cut = lastSpace > 0 ? slice.slice(0, lastSpace) : slice;
-  return `${cut.replace(/[.,;:]$/, "")}…`;
+  return `${cut.replace(/[.,;:。，；：]$/, "")}…`;
+}
+
+function stripFinalPunctuation(text) {
+  return text.replace(/[.。．!！?？]+$/u, "");
+}
+
+function alternatesFor(basePath) {
+  return getAlternateLinks(basePath).map((link) => ({
+    hreflang: link.hreflang,
+    href: absoluteUrl(link.href),
+  }));
 }
 
 function pageMetadata({
-  path,
+  locale,
+  basePath,
   title,
   description,
   priority = 0.6,
@@ -44,9 +61,19 @@ function pageMetadata({
   jsonLd = null,
   robots = "index,follow",
 }) {
+  const path = localizePath(basePath, locale.code);
+
   return {
-    path: normalizePath(path),
+    path,
+    basePath,
     url: absoluteUrl(path),
+    locale: locale.code,
+    htmlLang: locale.htmlLang,
+    ogLocale: locale.ogLocale,
+    ogLocaleAlternates: locales
+      .filter((candidate) => candidate.code !== locale.code)
+      .map((candidate) => candidate.ogLocale),
+    alternates: alternatesFor(basePath),
     title,
     description,
     robots,
@@ -56,165 +83,202 @@ function pageMetadata({
   };
 }
 
-const baseNodes = [personNode(), websiteNode()];
+function buildLocaleRoutes(locale) {
+  const content = getContent(locale.code);
+  const p = (path) => localizePath(path, locale.code);
+  const baseNodes = [personNode(content, locale), websiteNode(content, locale)];
 
-const homeMetadata = pageMetadata({
-  path: "/",
-  title: "John — Software Engineer, Open-Source Tools & Projects",
-  description: site.description,
-  priority: 1,
-  jsonLd: buildGraph(baseNodes),
-});
+  const home = pageMetadata({
+    locale,
+    basePath: "/",
+    title: content.seo.home.title,
+    description: content.seo.home.description,
+    priority: 1,
+    jsonLd: buildGraph(baseNodes),
+  });
 
-const projectsMetadata = pageMetadata({
-  path: "/projects/",
-  title: "Projects — Open-Source Apps & Developer Tools | John",
-  description:
-    "A curated showcase of original open-source projects: Android apps, browser extensions, web services, and systems experiments.",
-  priority: 0.9,
-  jsonLd: buildGraph([
-    ...baseNodes,
-    collectionPageNode(
-      "/projects/",
-      "Projects",
-      "Original open-source apps, browser tools, web services, and systems projects.",
-      projects.map((project) => ({
-        name: project.name,
-        path: `/projects/${project.slug}/`,
-      })),
-    ),
-    breadcrumbNode(`${SITE_URL}/projects/`, [
-      { name: "Home", path: "/" },
-      { name: "Projects", path: "/projects/" },
-    ]),
-  ]),
-});
-
-const toolsMetadata = pageMetadata({
-  path: "/tools/",
-  title: "Tools & Downloads — QR, Password, Browser Extensions | John",
-  description:
-    "Free browser tools and direct downloads: QR code generator, password generator, Android apps, and Chrome extensions. Everything runs locally.",
-  priority: 0.9,
-  jsonLd: buildGraph([
-    ...baseNodes,
-    collectionPageNode(
-      "/tools/",
-      "Tools and downloads",
-      "Privacy-friendly browser tools plus direct links to the latest app and extension releases.",
-      tools.map((tool) => ({ name: tool.name, path: tool.path })),
-    ),
-    breadcrumbNode(`${SITE_URL}/tools/`, [
-      { name: "Home", path: "/" },
-      { name: "Tools", path: "/tools/" },
-    ]),
-  ]),
-});
-
-const aboutMetadata = pageMetadata({
-  path: "/about/",
-  title: "About John — Software Engineer | John",
-  description:
-    "John is a software engineer building local-first apps, browser extensions, and developer tools with Python, React, Kotlin, Rust, and Zig.",
-  priority: 0.6,
-  jsonLd: buildGraph([
-    ...baseNodes,
-    profilePageNode(
-      "/about/",
-      `About ${site.name}`,
-      "Background, stack, and working principles of a software engineer focused on local-first tools.",
-    ),
-    breadcrumbNode(`${SITE_URL}/about/`, [
-      { name: "Home", path: "/" },
-      { name: "About", path: "/about/" },
-    ]),
-  ]),
-});
-
-const projectMetadata = projects.map((project) => {
-  const path = `/projects/${project.slug}/`;
-  const url = `${SITE_URL}${path}`;
-
-  return pageMetadata({
-    path,
-    title: `${project.name} — ${project.tagline.replace(/\.$/, "")} | John`,
-    description: truncate(project.summary),
-    priority: project.featured ? 0.8 : 0.7,
-    lastmod: project.updated,
+  const projectsPath = p("/projects/");
+  const projectsRoute = pageMetadata({
+    locale,
+    basePath: "/projects/",
+    title: content.seo.projects.title,
+    description: content.seo.projects.description,
+    priority: 0.9,
     jsonLd: buildGraph([
       ...baseNodes,
-      softwareNode(project, path),
-      breadcrumbNode(url, [
-        { name: "Home", path: "/" },
-        { name: "Projects", path: "/projects/" },
-        { name: project.name, path },
+      collectionPageNode(
+        projectsPath,
+        content.projectsPage.eyebrow,
+        content.projectsPage.lede,
+        projects.map((project) => ({
+          name: project.name,
+          path: p(`/projects/${project.slug}/`),
+        })),
+      ),
+      breadcrumbNode(absoluteUrl(projectsPath), [
+        { name: content.nav.home, path: p("/") },
+        { name: content.nav.projects, path: projectsPath },
       ]),
     ]),
   });
-});
 
-const toolMetadata = tools.map((tool) => {
-  const path = normalizePath(tool.path);
-  const url = `${SITE_URL}${path}`;
+  const projectRoutes = projects.map((project) => {
+    const copy = content.projects[project.slug];
+    const localized = localizeProject(project, content);
+    const basePath = `/projects/${project.slug}/`;
+    const path = p(basePath);
 
-  return pageMetadata({
-    path,
-    title:
-      tool.seoTitle,
-    description: tool.description,
-    priority: 0.7,
+    return pageMetadata({
+      locale,
+      basePath,
+      title: `${project.name} — ${stripFinalPunctuation(copy.tagline)} | ${site.name}`,
+      description: truncate(copy.summary),
+      priority: project.featured ? 0.8 : 0.7,
+      lastmod: project.updated,
+      jsonLd: buildGraph([
+        ...baseNodes,
+        softwareNode(localized, path),
+        breadcrumbNode(absoluteUrl(path), [
+          { name: content.nav.home, path: p("/") },
+          { name: content.nav.projects, path: projectsPath },
+          { name: project.name, path },
+        ]),
+      ]),
+    });
+  });
+
+  const toolsPath = p("/tools/");
+  const toolsRoute = pageMetadata({
+    locale,
+    basePath: "/tools/",
+    title: content.seo.tools.title,
+    description: content.seo.tools.description,
+    priority: 0.9,
     jsonLd: buildGraph([
       ...baseNodes,
-      webApplicationNode(tool, path),
-      faqPageNode(tool, path),
-      breadcrumbNode(url, [
-        { name: "Home", path: "/" },
-        { name: "Tools", path: "/tools/" },
-        { name: tool.name, path },
+      collectionPageNode(
+        toolsPath,
+        content.toolsPage.eyebrow,
+        content.toolsPage.lede,
+        tools.map((tool) => ({
+          name: content.tools[tool.slug].name,
+          path: p(tool.path),
+        })),
+      ),
+      breadcrumbNode(absoluteUrl(toolsPath), [
+        { name: content.nav.home, path: p("/") },
+        { name: content.nav.tools, path: toolsPath },
       ]),
     ]),
   });
-});
 
-const notFoundMetadata = pageMetadata({
-  path: "/404.html",
-  title: "Page not found | John",
-  description: "This page does not exist. Browse the project showcase or the free browser tools instead.",
-  priority: 0,
-  robots: "noindex,follow",
-});
+  const toolRoutes = tools.map((tool) => {
+    const localized = localizeTool(tool, content);
+    const basePath = normalizePath(tool.path);
+    const path = p(basePath);
 
-const staticRoutes = [
-  homeMetadata,
-  projectsMetadata,
-  toolsMetadata,
-  aboutMetadata,
-];
+    return pageMetadata({
+      locale,
+      basePath,
+      title: localized.seoTitle,
+      description: localized.description,
+      priority: 0.7,
+      jsonLd: buildGraph([
+        ...baseNodes,
+        webApplicationNode(localized, path),
+        faqPageNode(localized, path),
+        breadcrumbNode(absoluteUrl(path), [
+          { name: content.nav.home, path: p("/") },
+          { name: content.nav.tools, path: toolsPath },
+          { name: localized.name, path },
+        ]),
+      ]),
+    });
+  });
+
+  const aboutPath = p("/about/");
+  const aboutRoute = pageMetadata({
+    locale,
+    basePath: "/about/",
+    title: content.seo.about.title,
+    description: content.seo.about.description,
+    priority: 0.6,
+    jsonLd: buildGraph([
+      ...baseNodes,
+      profilePageNode(
+        aboutPath,
+        content.ui.aboutJohn,
+        content.aboutPage.lede,
+      ),
+      breadcrumbNode(absoluteUrl(aboutPath), [
+        { name: content.nav.home, path: p("/") },
+        { name: content.nav.about, path: aboutPath },
+      ]),
+    ]),
+  });
+
+  return [
+    home,
+    projectsRoute,
+    ...projectRoutes,
+    toolsRoute,
+    ...toolRoutes,
+    aboutRoute,
+  ];
+}
+
+function buildNotFoundMetadata(localeCode = DEFAULT_LOCALE, pathname) {
+  const locale = getLocale(localeCode);
+  const content = getContent(locale.code);
+  const path = pathname ? normalizePath(pathname) : "/404.html";
+
+  return {
+    path,
+    basePath: null,
+    url: pathname ? absoluteUrl(path) : `${SITE_URL}/404.html`,
+    locale: locale.code,
+    htmlLang: locale.htmlLang,
+    ogLocale: locale.ogLocale,
+    ogLocaleAlternates: [],
+    alternates: [],
+    title: content.seo.notFound.title,
+    description: content.seo.notFound.description,
+    robots: "noindex,follow",
+    priority: 0,
+    lastmod: site.lastUpdated,
+    jsonLd: null,
+  };
+}
+
+const routeMap = new Map();
+
+for (const locale of locales) {
+  for (const route of buildLocaleRoutes(locale)) {
+    routeMap.set(route.path, route);
+  }
+}
+
+const prerenderRoutes = [...routeMap.values()];
 
 export function getPageMetadata(pathname) {
   const path = normalizePath(pathname);
 
   return (
-    staticRoutes.find((metadata) => metadata.path === path) ??
-    projectMetadata.find((metadata) => metadata.path === path) ??
-    toolMetadata.find((metadata) => metadata.path === path) ??
-    notFoundMetadata
+    routeMap.get(path) ??
+    buildNotFoundMetadata(getLocaleFromPath(path), path)
   );
 }
 
-export function getNotFoundMetadata() {
-  return notFoundMetadata;
+export function getNotFoundMetadata(localeCode = DEFAULT_LOCALE) {
+  return buildNotFoundMetadata(localeCode);
 }
 
 export function getPrerenderRoutes() {
-  return [
-    homeMetadata,
-    projectsMetadata,
-    ...projectMetadata,
-    toolsMetadata,
-    ...toolMetadata,
-    aboutMetadata,
-  ];
+  return prerenderRoutes;
+}
+
+export function getStaticPaths() {
+  return [...new Set(prerenderRoutes.map((route) => stripLocalePrefix(route.path)))];
 }
 
 function setMeta(doc, key, value, attribute = "name") {
@@ -229,20 +293,51 @@ function setMeta(doc, key, value, attribute = "name") {
   element.setAttribute("content", value);
 }
 
+function removeMeta(doc, key, attribute = "name") {
+  doc.head
+    .querySelectorAll(`meta[${attribute}="${key}"]`)
+    .forEach((element) => element.remove());
+}
+
+function syncAlternateLinks(doc, metadata) {
+  doc.head
+    .querySelectorAll('link[rel="alternate"][hreflang]')
+    .forEach((element) => element.remove());
+
+  for (const alternate of metadata.alternates) {
+    const link = doc.createElement("link");
+    link.rel = "alternate";
+    link.hreflang = alternate.hreflang;
+    link.href = alternate.href;
+    doc.head.appendChild(link);
+  }
+}
+
 export function applyMetadata(metadata, doc = document) {
+  doc.documentElement.lang = metadata.htmlLang;
   doc.title = metadata.title;
 
   setMeta(doc, "description", metadata.description);
   setMeta(doc, "robots", metadata.robots);
   setMeta(doc, "og:type", "website", "property");
   setMeta(doc, "og:site_name", site.name, "property");
-  setMeta(doc, "og:locale", "en_US", "property");
+  setMeta(doc, "og:locale", metadata.ogLocale, "property");
   setMeta(doc, "og:title", metadata.title, "property");
   setMeta(doc, "og:description", metadata.description, "property");
   setMeta(doc, "og:url", metadata.url, "property");
   setMeta(doc, "twitter:card", "summary");
   setMeta(doc, "twitter:title", metadata.title);
   setMeta(doc, "twitter:description", metadata.description);
+
+  removeMeta(doc, "og:locale:alternate", "property");
+  for (const ogLocale of metadata.ogLocaleAlternates) {
+    const element = doc.createElement("meta");
+    element.setAttribute("property", "og:locale:alternate");
+    element.setAttribute("content", ogLocale);
+    doc.head.appendChild(element);
+  }
+
+  syncAlternateLinks(doc, metadata);
 
   let canonical = doc.head.querySelector('link[rel="canonical"]');
 
