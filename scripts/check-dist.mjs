@@ -1,0 +1,110 @@
+import { readFile, stat } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const distDir = join(root, "dist");
+
+function fail(message) {
+  throw new Error(`dist check failed: ${message}`);
+}
+
+function read(relativePath) {
+  return readFile(join(distDir, relativePath), "utf8");
+}
+
+function extract(html, pattern, label, file) {
+  const match = html.match(pattern);
+  if (!match) fail(`${file} is missing ${label}`);
+  return match[1];
+}
+
+const sitemap = await read("sitemap.xml");
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  (match) => match[1],
+);
+
+if (locations.length !== 13) {
+  fail(`expected 13 sitemap URLs, found ${locations.length}`);
+}
+
+const titles = new Map();
+const descriptions = new Map();
+
+for (const location of locations) {
+  const { pathname } = new URL(location);
+  const relative = pathname === "/" ? "index.html" : `${pathname.slice(1)}index.html`;
+
+  let html;
+  try {
+    html = await read(relative);
+  } catch {
+    fail(`no HTML file for ${pathname}`);
+  }
+
+  const title = extract(html, /<title>([^<]*)<\/title>/, "title", relative);
+  const description = extract(
+    html,
+    /<meta name="description" content="([^"]*)"/,
+    "description",
+    relative,
+  );
+  const canonical = extract(
+    html,
+    /<link rel="canonical" href="([^"]*)"/,
+    "canonical",
+    relative,
+  );
+  const rootContent = extract(
+    html,
+    /<div id="root">([\s\S]*?)<\/div>\s*<\/body>/,
+    "pre-rendered root content",
+    relative,
+  );
+
+  if (canonical !== location) {
+    fail(`${relative} canonical ${canonical} does not match ${location}`);
+  }
+
+  if (rootContent.trim().length < 500) {
+    fail(`${relative} has too little pre-rendered content`);
+  }
+
+  if (titles.has(title)) fail(`duplicate title in ${relative} and ${titles.get(title)}`);
+  if (descriptions.has(description)) {
+    fail(`duplicate description in ${relative} and ${descriptions.get(description)}`);
+  }
+  titles.set(title, relative);
+  descriptions.set(description, relative);
+
+  const jsonLd = html.match(
+    /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/,
+  );
+  if (!jsonLd) fail(`${relative} is missing JSON-LD`);
+  JSON.parse(jsonLd[1]);
+}
+
+const notFound = await read("404.html");
+if (!/<meta name="robots" content="noindex/.test(notFound)) {
+  fail("404.html must be noindex");
+}
+if (!/This page does not exist\./.test(notFound)) {
+  fail("404.html is missing the not-found message");
+}
+
+const robots = await read("robots.txt");
+if (!/Sitemap: https:\/\/johntheprime\.github\.io\/sitemap\.xml/.test(robots)) {
+  fail("robots.txt must reference the sitemap");
+}
+
+for (const required of ["favicon.svg", "manifest.webmanifest", ".nojekyll"]) {
+  try {
+    await stat(join(distDir, required));
+  } catch {
+    fail(`missing ${required}`);
+  }
+}
+
+console.log(
+  `checked ${locations.length} prerendered pages, 404.html, sitemap, robots, and static assets`,
+);

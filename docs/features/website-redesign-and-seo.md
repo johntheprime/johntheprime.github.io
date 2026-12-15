@@ -421,6 +421,7 @@ Build pipeline:
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
+    "check:dist": "node scripts/check-dist.mjs",
     "sync:releases": "node scripts/sync-releases.mjs"
   }
 }

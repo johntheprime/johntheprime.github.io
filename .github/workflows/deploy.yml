@@ -22,10 +22,12 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run lint
+      - run: npm run test
       - run: npm run sync:releases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
+      - run: npm run check:dist
       - uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

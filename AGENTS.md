@@ -408,6 +408,7 @@ npm install            # Install dependencies
 npm run dev            # Start Vite dev server
 npm run lint           # Run ESLint
 npm run test           # Run unit tests
+npm run check:dist     # Verify prerendered HTML, sitemap, 404, and assets
 npm run build          # Build and pre-render all routes
 npm run preview        # Preview the production build
 npm run sync:releases  # Refresh GitHub Release metadata

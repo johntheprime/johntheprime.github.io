@@ -162,7 +162,7 @@ Problems:
 | Password generation | Web Crypto API |
 | Styling | Plain CSS with custom properties |
 | Content | `src/data/*.js`, `src/data/releases.json` |
-| Tests | Vitest + Testing Library; optional Playwright smoke tests |
+| Tests | Vitest for pure logic, release selection, and SEO metadata |
 | Hosting | GitHub Pages |
 | Deployment | GitHub Actions |
 
@@ -345,11 +345,13 @@ Implemented:
 - Per-route title, description, canonical, robots meta, Open Graph, Twitter, and JSON-LD.
 - `sitemap.xml`, `robots.txt`, real `404.html`, favicon, manifest, and `.nojekyll`.
 - Hydration of pre-rendered markup and legacy hash redirects.
+- Vitest coverage for password generation, QR validation, release selection, and SEO metadata.
+- A `check:dist` smoke check for prerendered pages, sitemap, 404, and static assets.
+- Deploy workflow that runs lint, tests, release sync, build, and the dist check.
 
 Still open:
 
-- Automated Vitest coverage for SEO output, release selection, and tool logic.
-- A pull-request CI workflow with lint, tests, and an SEO smoke check.
+- A pull-request CI workflow separate from deployment.
 - README and `package.json` metadata rewrite.
 - Node version pinning via `engines` and `.nvmrc`.
 - Dependabot and optional formatting.
