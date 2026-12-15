@@ -2,6 +2,8 @@ import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { QRCodeSVG } from "qrcode.react";
 import { getToolBySlug } from "../../data/tools";
+import { interpolate, localizeTool } from "../../i18n";
+import { useLocale } from "../../i18n/locale-context";
 import { downloadBlob } from "../../lib/download";
 import { QR_LEVELS, getQrByteLength, validateQrInput } from "../../lib/qr";
 
@@ -42,12 +44,29 @@ async function rasterizeSvg(svg, size) {
   }
 }
 
+function formatValidation(error, copy) {
+  if (!error) return "";
+  if (error.code === "empty") return copy.validation.empty;
+
+  if (error.code === "tooLong") {
+    return interpolate(copy.validation.tooLong, {
+      bytes: error.params.bytes,
+      level: copy.levels[error.params.level],
+      max: error.params.max,
+    });
+  }
+
+  return "";
+}
+
 export default function QRGenerator() {
-  const tool = getToolBySlug("qr-generator");
+  const { content, path } = useLocale();
+  const copy = content.qr;
+  const tool = localizeTool(getToolBySlug("qr-generator"), content);
   const [value, setValue] = useState(DEFAULT_VALUE);
   const [level, setLevel] = useState("M");
   const [size, setSize] = useState(DEFAULT_SIZE);
-  const [error, setError] = useState(null);
+  const [exportError, setExportError] = useState("");
   const [status, setStatus] = useState("");
   const svgRef = useRef(null);
   const textareaId = useId();
@@ -55,7 +74,10 @@ export default function QRGenerator() {
   const sizeId = useId();
 
   const byteLength = getQrByteLength(value);
-  const validationError = validateQrInput(value, level);
+  const validationError = formatValidation(
+    validateQrInput(value, level),
+    copy,
+  );
   const canRender = !validationError;
 
   const handleDownloadSvg = () => {
@@ -65,8 +87,8 @@ export default function QRGenerator() {
       new Blob([svg], { type: "image/svg+xml;charset=utf-8" }),
       "qr-code.svg",
     );
-    setError(null);
-    setStatus("SVG downloaded.");
+    setExportError("");
+    setStatus(copy.statusSvg);
   };
 
   const handleDownloadPng = async () => {
@@ -74,49 +96,44 @@ export default function QRGenerator() {
     try {
       const png = await rasterizeSvg(svgRef.current, size * 2);
       if (!png) {
-        setError("Could not export a PNG in this browser. Try the SVG download.");
+        setExportError(copy.exportError);
         return;
       }
       downloadBlob(png, "qr-code.png");
-      setError(null);
-      setStatus("PNG downloaded.");
+      setExportError("");
+      setStatus(copy.statusPng);
     } catch {
-      setError("Could not export a PNG in this browser. Try the SVG download.");
+      setExportError(copy.exportError);
     }
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    setError(validationError);
   };
 
   return (
     <div className="container tool-page">
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link to="/">Home</Link>
+      <nav className="breadcrumbs" aria-label={content.ui.breadcrumb}>
+        <Link to={path("/")}>{content.nav.home}</Link>
         <span aria-hidden="true">/</span>
-        <Link to="/tools/">Tools</Link>
+        <Link to={path("/tools/")}>{content.nav.tools}</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">QR Code Generator</span>
+        <span aria-current="page">{tool.name}</span>
       </nav>
 
       <header className="page-intro">
-        <p className="eyebrow">Web tool</p>
-        <h1>QR Code Generator</h1>
-        <p>
-          Encode a URL or short message into a static QR code. Everything is
-          generated in this browser tab, and you can download the result as an
-          SVG or PNG.
-        </p>
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h1>{tool.name}</h1>
+        <p>{copy.lede}</p>
       </header>
 
       <div className="tool-layout">
         <section className="card tool-widget" aria-labelledby="qr-widget-title">
-          <h2 id="qr-widget-title">Create a QR code</h2>
+          <h2 id="qr-widget-title">{copy.widgetTitle}</h2>
 
           <form className="form-grid" onSubmit={handleSubmit} noValidate>
             <div className="field">
-              <label htmlFor={textareaId}>Text or URL</label>
+              <label htmlFor={textareaId}>{copy.textLabel}</label>
               <textarea
                 id={textareaId}
                 className="textarea"
@@ -130,14 +147,16 @@ export default function QRGenerator() {
                 aria-describedby={`${textareaId}-hint`}
               />
               <span className="field__hint" id={`${textareaId}-hint`}>
-                {byteLength} {byteLength === 1 ? "byte" : "bytes"} used. A
-                static QR code keeps working without a redirect service.
+                {interpolate(copy.bytesUsed, {
+                  count: byteLength,
+                  unit: byteLength === 1 ? copy.byte : copy.bytes,
+                })}
               </span>
             </div>
 
             <div className="options-grid">
               <div className="field">
-                <label htmlFor={levelId}>Error correction</label>
+                <label htmlFor={levelId}>{copy.levelLabel}</label>
                 <select
                   id={levelId}
                   className="select"
@@ -145,15 +164,17 @@ export default function QRGenerator() {
                   onChange={(event) => setLevel(event.target.value)}
                 >
                   {QR_LEVELS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
+                    <option key={option} value={option}>
+                      {copy.levels[option]}
                     </option>
                   ))}
                 </select>
               </div>
 
               <div className="field">
-                <label htmlFor={sizeId}>Size: {size}px</label>
+                <label htmlFor={sizeId}>
+                  {interpolate(copy.sizeLabel, { size })}
+                </label>
                 <input
                   id={sizeId}
                   type="range"
@@ -163,9 +184,7 @@ export default function QRGenerator() {
                   value={size}
                   onChange={(event) => setSize(Number(event.target.value))}
                 />
-                <span className="field__hint">
-                  Larger sizes are easier to print and scan.
-                </span>
+                <span className="field__hint">{copy.sizeHint}</span>
               </div>
             </div>
 
@@ -186,12 +205,11 @@ export default function QRGenerator() {
                 bgColor="#ffffff"
                 fgColor="#101413"
                 marginSize={2}
-                title="QR code for the entered text"
+                title={copy.previewTitle}
               />
             ) : (
               <p className="empty-state" style={{ margin: 0 }}>
-                Enter text that fits the selected error-correction level to see
-                a preview.
+                {copy.emptyPreview}
               </p>
             )}
           </div>
@@ -203,7 +221,7 @@ export default function QRGenerator() {
               onClick={handleDownloadSvg}
               disabled={!canRender}
             >
-              Download SVG
+              {copy.downloadSvg}
             </button>
             <button
               type="button"
@@ -211,42 +229,38 @@ export default function QRGenerator() {
               onClick={handleDownloadPng}
               disabled={!canRender}
             >
-              Download PNG
+              {copy.downloadPng}
             </button>
           </div>
 
           <p className="sr-only" role="status" aria-live="polite">
-            {error ?? status}
+            {exportError || status}
           </p>
-          {status && <p className="notice" style={{ marginTop: "0.9rem" }}>{status}</p>}
+          {status && !exportError && (
+            <p className="notice" style={{ marginTop: "0.9rem" }}>{status}</p>
+          )}
+          {exportError && (
+            <p className="form-error" style={{ marginTop: "0.9rem" }}>
+              {exportError}
+            </p>
+          )}
         </section>
 
         <div className="tool-copy">
-          <h2>How this works</h2>
-          <p>
-            This page uses a local JavaScript QR encoder. Your text is never
-            uploaded, logged, or sent to a third-party service. The generated
-            code is static: the data is stored directly in the pattern, so it
-            does not depend on this site staying online.
-          </p>
+          <h2>{copy.howTitle}</h2>
+          <p>{copy.howBody}</p>
 
-          <h2>Choosing an error-correction level</h2>
-          <p>
-            Higher levels keep the code readable when it is partially covered,
-            dirty, or printed small, but they reduce how much text fits. Medium
-            is a good default; high suits codes printed on packaging or used in
-            less controlled conditions.
-          </p>
+          <h2>{copy.levelTitle}</h2>
+          <p>{copy.levelBody}</p>
 
-          <h2>Tips for printing</h2>
+          <h2>{copy.printTitle}</h2>
           <ul>
-            <li>Keep a clear quiet zone around the code.</li>
-            <li>Prefer dark modules on a light background.</li>
-            <li>Download the SVG when you need scalable print quality.</li>
-            <li>Test the printed code with the phone you expect to use.</li>
+            {copy.printItems.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
 
-          <h2>Questions</h2>
+          <h2>{copy.questionsTitle}</h2>
           <div className="faq">
             {tool.faqs.map((faq) => (
               <details key={faq.question}>

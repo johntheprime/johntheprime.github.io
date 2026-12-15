@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { site } from "../data/site";
+import { useLocale } from "../i18n/locale-context";
+import { locales } from "../i18n/locales";
 
 function ThemeIcon() {
   return (
@@ -64,6 +66,8 @@ function MenuIcon({ open }) {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { locale, content, path, switchPath } = useLocale();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -94,34 +98,49 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="brand">
+        <Link to={path("/")} className="brand">
           <span className="brand__mark" aria-hidden="true">J</span>
           <span className="brand__text">
             <strong>{site.name}</strong>
-            <span>{site.role}</span>
+            <span>{content.site.role}</span>
           </span>
         </Link>
 
-        <nav className="site-nav" aria-label="Primary">
+        <nav className="site-nav" aria-label={content.ui.primaryNav}>
           {site.nav.map((item) => (
             <NavLink
-              key={item.to}
-              to={item.to}
+              key={item.key}
+              to={path(item.path)}
               className="nav-link"
-              end={item.to === "/"}
+              end={item.path === "/"}
             >
-              {item.label}
+              {content.nav[item.key]}
             </NavLink>
           ))}
         </nav>
 
         <div className="header-actions">
+          <label className="language-switcher">
+            <span className="sr-only">{content.ui.changeLanguage}</span>
+            <select
+              value={locale.code}
+              onChange={(event) => navigate(switchPath(event.target.value))}
+              aria-label={content.ui.changeLanguage}
+            >
+              {locales.map((option) => (
+                <option key={option.code} value={option.code} lang={option.htmlLang}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <a
-            className="icon-button"
+            className="icon-button icon-button--github"
             href={site.github}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="GitHub profile (opens in a new tab)"
+            aria-label={content.ui.githubProfile}
           >
             <GitHubIcon />
           </a>
@@ -129,7 +148,7 @@ export default function Header() {
             type="button"
             className="icon-button"
             onClick={toggleTheme}
-            aria-label="Toggle color theme"
+            aria-label={content.ui.toggleTheme}
           >
             <ThemeIcon />
           </button>
@@ -139,7 +158,7 @@ export default function Header() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? content.ui.closeMenu : content.ui.openMenu}
           >
             <MenuIcon open={menuOpen} />
           </button>
@@ -147,15 +166,19 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile">
+        <nav
+          id="mobile-nav"
+          className="mobile-nav"
+          aria-label={content.ui.mobileNav}
+        >
           {site.nav.map((item) => (
             <NavLink
-              key={item.to}
-              to={item.to}
+              key={item.key}
+              to={path(item.path)}
               className="nav-link"
-              end={item.to === "/"}
+              end={item.path === "/"}
             >
-              {item.label}
+              {content.nav[item.key]}
             </NavLink>
           ))}
           <a
@@ -164,7 +187,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub ↗
+            {content.ui.github}
           </a>
         </nav>
       )}

@@ -1,6 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { getToolBySlug } from "../../data/tools";
+import { interpolate, localizeTool } from "../../i18n";
+import { useLocale } from "../../i18n/locale-context";
 import {
   estimateEntropy,
   generatePassword,
@@ -16,15 +18,16 @@ const DEFAULT_OPTIONS = {
   excludeAmbiguous: true,
 };
 
-const TOGGLES = [
-  { key: "lowercase", label: "Lowercase (a–z)" },
-  { key: "uppercase", label: "Uppercase (A–Z)" },
-  { key: "numbers", label: "Numbers (0–9)" },
-  { key: "symbols", label: "Symbols (!@#$…)" },
-];
+const TOGGLE_KEYS = ["lowercase", "uppercase", "numbers", "symbols"];
+
+function errorMessage(error, copy) {
+  return error.code === "noCharacterSet" ? copy.errorNoSet : error.message;
+}
 
 export default function PasswordGenerator() {
-  const tool = getToolBySlug("password-generator");
+  const { content, path } = useLocale();
+  const copy = content.password;
+  const tool = localizeTool(getToolBySlug("password-generator"), content);
   const [options, setOptions] = useState(DEFAULT_OPTIONS);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -37,10 +40,10 @@ export default function PasswordGenerator() {
       setError("");
     } catch (generationError) {
       setPassword("");
-      setError(generationError.message);
+      setError(errorMessage(generationError, copy));
     }
     setStatus("");
-  }, [options]);
+  }, [options, copy]);
 
   const entropy = estimateEntropy(options);
   const strength = getStrength(entropy);
@@ -53,10 +56,10 @@ export default function PasswordGenerator() {
     try {
       setPassword(generatePassword(options));
       setError("");
-      setStatus("New password generated.");
+      setStatus(copy.newPassword);
     } catch (generationError) {
       setPassword("");
-      setError(generationError.message);
+      setError(errorMessage(generationError, copy));
     }
   };
 
@@ -65,30 +68,26 @@ export default function PasswordGenerator() {
 
     try {
       await navigator.clipboard.writeText(password);
-      setStatus("Password copied to the clipboard.");
+      setStatus(copy.copied);
     } catch {
-      setStatus("Could not copy automatically. Select the password and copy it.");
+      setStatus(copy.copyError);
     }
   };
 
   return (
     <div className="container tool-page">
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link to="/">Home</Link>
+      <nav className="breadcrumbs" aria-label={content.ui.breadcrumb}>
+        <Link to={path("/")}>{content.nav.home}</Link>
         <span aria-hidden="true">/</span>
-        <Link to="/tools/">Tools</Link>
+        <Link to={path("/tools/")}>{content.nav.tools}</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Password Generator</span>
+        <span aria-current="page">{tool.name}</span>
       </nav>
 
       <header className="page-intro">
-        <p className="eyebrow">Web tool</p>
-        <h1>Password Generator</h1>
-        <p>
-          Create a random password with the browser&apos;s cryptographic
-          generator. Choose the length and characters, then copy it straight
-          into your password manager. Nothing is stored or transmitted.
-        </p>
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h1>{tool.name}</h1>
+        <p>{copy.lede}</p>
       </header>
 
       <div className="tool-layout">
@@ -96,11 +95,11 @@ export default function PasswordGenerator() {
           className="card tool-widget"
           aria-labelledby="password-widget-title"
         >
-          <h2 id="password-widget-title">Generate a password</h2>
+          <h2 id="password-widget-title">{copy.widgetTitle}</h2>
 
           <div className="output password-output">
             <span className="output__value" aria-live="polite">
-              {password || "Select at least one character set."}
+              {password || copy.outputEmpty}
             </span>
             <button
               type="button"
@@ -108,7 +107,7 @@ export default function PasswordGenerator() {
               onClick={copyPassword}
               disabled={!password}
             >
-              Copy
+              {copy.copy}
             </button>
           </div>
 
@@ -120,14 +119,16 @@ export default function PasswordGenerator() {
               />
             </div>
             <div className="strength__label">
-              <span>{strength.label}</span>
-              <span>{entropy} bits of entropy</span>
+              <span>{copy.strengthLevels[strength.key]}</span>
+              <span>{interpolate(copy.entropy, { bits: entropy })}</span>
             </div>
           </div>
 
           <div className="form-grid" style={{ marginTop: "1.2rem" }}>
             <div className="field">
-              <label htmlFor={lengthId}>Length: {options.length}</label>
+              <label htmlFor={lengthId}>
+                {interpolate(copy.lengthLabel, { length: options.length })}
+              </label>
               <input
                 id={lengthId}
                 type="range"
@@ -139,23 +140,20 @@ export default function PasswordGenerator() {
                   updateOption("length", Number(event.target.value))
                 }
               />
-              <span className="field__hint">
-                Longer passwords are harder to guess. 16–24 characters is a
-                strong default.
-              </span>
+              <span className="field__hint">{copy.lengthHint}</span>
             </div>
 
             <div className="options-grid">
-              {TOGGLES.map((toggle) => (
-                <label className="checkbox" key={toggle.key}>
+              {TOGGLE_KEYS.map((key) => (
+                <label className="checkbox" key={key}>
                   <input
                     type="checkbox"
-                    checked={options[toggle.key]}
+                    checked={options[key]}
                     onChange={(event) =>
-                      updateOption(toggle.key, event.target.checked)
+                      updateOption(key, event.target.checked)
                     }
                   />
-                  <span>{toggle.label}</span>
+                  <span>{copy.toggles[key]}</span>
                 </label>
               ))}
             </div>
@@ -168,7 +166,7 @@ export default function PasswordGenerator() {
                   updateOption("excludeAmbiguous", event.target.checked)
                 }
               />
-              <span>Exclude ambiguous characters (I, l, 1, O, 0, o)</span>
+              <span>{copy.excludeAmbiguous}</span>
             </label>
 
             {error && <p className="form-error">{error}</p>}
@@ -180,7 +178,7 @@ export default function PasswordGenerator() {
                 onClick={regenerate}
                 disabled={Boolean(error)}
               >
-                Generate another
+                {copy.regenerate}
               </button>
             </div>
           </div>
@@ -196,31 +194,16 @@ export default function PasswordGenerator() {
         </section>
 
         <div className="tool-copy">
-          <h2>How this works</h2>
-          <p>
-            Characters are chosen with <code>crypto.getRandomValues</code>,
-            not <code>Math.random</code>. The generator makes sure at least one
-            character from every selected set appears, then shuffles the
-            result. The password never leaves this tab, and reloading the page
-            discards it.
-          </p>
+          <h2>{copy.howTitle}</h2>
+          <p>{copy.howBody}</p>
 
-          <h2>What the strength bar means</h2>
-          <p>
-            The estimate is based on the number of possible characters raised
-            to the password length, measured in bits. It is a guide, not a
-            guarantee: a reused password or one exposed in a breach is weak no
-            matter how long it is.
-          </p>
+          <h2>{copy.strengthTitle}</h2>
+          <p>{copy.strengthBody}</p>
 
-          <h2>Use a password manager</h2>
-          <p>
-            The safest workflow is to generate one unique password per account
-            and let a password manager remember it. Reusing passwords means a
-            single breach can unlock several accounts.
-          </p>
+          <h2>{copy.managerTitle}</h2>
+          <p>{copy.managerBody}</p>
 
-          <h2>Questions</h2>
+          <h2>{copy.questionsTitle}</h2>
           <div className="faq">
             {tool.faqs.map((faq) => (
               <details key={faq.question}>

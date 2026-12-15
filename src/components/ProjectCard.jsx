@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
+import { interpolate } from "../i18n";
+import { useLocale } from "../i18n/locale-context";
 
 export default function ProjectCard({ project }) {
+  const { content, path } = useLocale();
+  const projectPath = path(`/projects/${project.slug}/`);
+
   return (
     <article className="card project-card">
       <div className="project-card__top">
@@ -10,11 +15,13 @@ export default function ProjectCard({ project }) {
           aria-hidden="true"
         />
         <span>{project.language}</span>
-        <span className="project-card__status">{project.status}</span>
+        <span className="project-card__status">
+          {content.ui.statuses[project.status]}
+        </span>
       </div>
 
       <h3>
-        <Link to={`/projects/${project.slug}/`}>{project.name}</Link>
+        <Link to={projectPath}>{project.name}</Link>
       </h3>
       <p className="project-card__desc">{project.tagline}</p>
 
@@ -25,16 +32,18 @@ export default function ProjectCard({ project }) {
       </div>
 
       <div className="project-card__footer">
-        <Link className="link-arrow" to={`/projects/${project.slug}/`}>
-          More about {project.name}
+        <Link className="link-arrow" to={projectPath}>
+          {interpolate(content.ui.moreAbout, { name: project.name })}
         </Link>
         <a
           href={`https://github.com/${project.repo}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${project.name} on GitHub (opens in a new tab)`}
+          aria-label={interpolate(content.ui.projectOnGithub, {
+            name: project.name,
+          })}
         >
-          GitHub ↗
+          {content.ui.github}
         </a>
       </div>
     </article>

@@ -1,29 +1,30 @@
 import { Link, useParams } from "react-router-dom";
 import ReleaseCard from "../components/ReleaseCard";
-import {
-  getProjectBySlug,
-  getRelatedProjects,
-} from "../data/projects";
+import { getProjectBySlug, getRelatedProjects } from "../data/projects";
+import { localizeProject } from "../i18n";
+import { useLocale } from "../i18n/locale-context";
 import { formatDate } from "../lib/format";
 import NotFound from "./NotFound";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
+  const { locale, content, path } = useLocale();
   const project = getProjectBySlug(slug);
 
   if (!project) {
     return <NotFound />;
   }
 
+  const localized = localizeProject(project, content);
   const related = getRelatedProjects(project);
   const repoUrl = `https://github.com/${project.repo}`;
 
   return (
     <div className="container project-detail">
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link to="/">Home</Link>
+      <nav className="breadcrumbs" aria-label={content.ui.breadcrumb}>
+        <Link to={path("/")}>{content.nav.home}</Link>
         <span aria-hidden="true">/</span>
-        <Link to="/projects/">Projects</Link>
+        <Link to={path("/projects/")}>{content.nav.projects}</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{project.name}</span>
       </nav>
@@ -31,9 +32,9 @@ export default function ProjectDetail() {
       <div className="project-detail__grid">
         <article>
           <header className="project-detail__header">
-            <p className="eyebrow">{project.category}</p>
+            <p className="eyebrow">{content.ui.categories[project.category]}</p>
             <h1>{project.name}</h1>
-            <p className="project-detail__tagline">{project.tagline}</p>
+            <p className="project-detail__tagline">{localized.tagline}</p>
             <div className="pill-row" style={{ marginTop: "1.2rem" }}>
               {project.stack.map((item) => (
                 <span className="pill" key={item}>{item}</span>
@@ -42,18 +43,18 @@ export default function ProjectDetail() {
           </header>
 
           <div className="project-detail__body prose">
-            {project.description.map((paragraph) => (
+            {localized.description.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
 
-            <h2>Highlights</h2>
+            <h2>{content.ui.highlights}</h2>
             <ul className="highlight-list">
-              {project.highlights.map((highlight) => (
+              {localized.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>
               ))}
             </ul>
 
-            <h2>Stack</h2>
+            <h2>{content.ui.stack}</h2>
             <div className="pill-row">
               {project.stack.map((item) => (
                 <span className="pill" key={item}>{item}</span>
@@ -64,25 +65,25 @@ export default function ProjectDetail() {
 
         <aside className="project-sidebar">
           <section className="card sidebar-card">
-            <h2>Details</h2>
+            <h2>{content.ui.details}</h2>
             <dl className="detail-meta">
               <div>
-                <dt>Language</dt>
+                <dt>{content.ui.languageLabel}</dt>
                 <dd>{project.language}</dd>
               </div>
               <div>
-                <dt>Status</dt>
-                <dd>{project.status}</dd>
+                <dt>{content.ui.status}</dt>
+                <dd>{content.ui.statuses[project.status]}</dd>
               </div>
               <div>
-                <dt>License</dt>
-                <dd>{project.license ?? "Not specified"}</dd>
+                <dt>{content.ui.license}</dt>
+                <dd>{project.license ?? content.ui.notSpecified}</dd>
               </div>
               <div>
-                <dt>Updated</dt>
+                <dt>{content.ui.updated}</dt>
                 <dd>
                   <time dateTime={project.updated}>
-                    {formatDate(project.updated)}
+                    {formatDate(project.updated, locale.intl)}
                   </time>
                 </dd>
               </div>
@@ -90,7 +91,7 @@ export default function ProjectDetail() {
           </section>
 
           <section className="card sidebar-card">
-            <h2>Links</h2>
+            <h2>{content.ui.links}</h2>
             <div className="sidebar-actions">
               <a
                 className="button button--primary"
@@ -98,7 +99,7 @@ export default function ProjectDetail() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Source on GitHub ↗
+                {content.ui.sourceOnGithub}
               </a>
               {project.releaseRepo && (
                 <a
@@ -107,7 +108,7 @@ export default function ProjectDetail() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Releases ↗
+                  {content.ui.releases}
                 </a>
               )}
             </div>
@@ -115,12 +116,12 @@ export default function ProjectDetail() {
 
           {related.length > 0 && (
             <section className="card sidebar-card">
-              <h2>Related projects</h2>
+              <h2>{content.ui.relatedProjects}</h2>
               <div className="related-projects">
                 {related.map((item) => (
-                  <Link key={item.slug} to={`/projects/${item.slug}/`}>
+                  <Link key={item.slug} to={path(`/projects/${item.slug}/`)}>
                     {item.name}
-                    <span>{item.tagline}</span>
+                    <span>{localizeProject(item, content).tagline}</span>
                   </Link>
                 ))}
               </div>
@@ -133,12 +134,9 @@ export default function ProjectDetail() {
         <section className="section">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Download</p>
-              <h2>Latest release</h2>
-              <p>
-                Assets are pulled from the repository&apos;s GitHub Release
-                data at build time.
-              </p>
+              <p className="eyebrow">{content.ui.download}</p>
+              <h2>{content.ui.latestRelease}</h2>
+              <p>{content.ui.releaseAssetsNote}</p>
             </div>
           </div>
           <div className="release-grid">

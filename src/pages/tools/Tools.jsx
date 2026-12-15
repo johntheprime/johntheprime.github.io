@@ -1,39 +1,41 @@
+import { Link } from "react-router-dom";
 import ToolCard from "../../components/ToolCard";
 import ReleaseCard from "../../components/ReleaseCard";
 import { projects } from "../../data/projects";
 import { tools } from "../../data/tools";
+import { localizeTool } from "../../i18n";
+import { useLocale } from "../../i18n/locale-context";
 import {
   getDeveloperDownloads,
   getDownloadTools,
 } from "../../lib/releases";
-import { Link } from "react-router-dom";
 
 const installableTools = getDownloadTools(projects);
 const developerDownloads = getDeveloperDownloads(projects);
 
 export default function Tools() {
+  const { content, path } = useLocale();
+  const copy = content.toolsPage;
+
   return (
     <div className="container tools-page">
       <header className="page-intro">
-        <p className="eyebrow">Tools</p>
-        <h1>Small utilities that run in your browser.</h1>
-        <p>
-          No accounts, no uploads, and no server round-trips. These tools are
-          built to do one job and keep your data on your device.
-        </p>
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.title}</h1>
+        <p>{copy.lede}</p>
       </header>
 
       <section>
         <div className="section-head">
           <div>
-            <p className="eyebrow">Web tools</p>
-            <h2>Open and use, no install required.</h2>
+            <p className="eyebrow">{copy.webEyebrow}</p>
+            <h2>{copy.webTitle}</h2>
           </div>
         </div>
 
         <div className="tool-grid">
           {tools.map((tool) => (
-            <ToolCard tool={tool} key={tool.slug} />
+            <ToolCard tool={localizeTool(tool, content)} key={tool.slug} />
           ))}
         </div>
       </section>
@@ -41,12 +43,9 @@ export default function Tools() {
       <section className="section">
         <div className="section-head">
           <div>
-            <p className="eyebrow">Downloads</p>
-            <h2>Installable tools.</h2>
-            <p>
-              Direct links to the latest GitHub Release for each app and
-              extension, with the primary asset and checksums where available.
-            </p>
+            <p className="eyebrow">{copy.downloadsEyebrow}</p>
+            <h2>{copy.downloadsTitle}</h2>
+            <p>{copy.downloadsBody}</p>
           </div>
         </div>
 
@@ -60,12 +59,9 @@ export default function Tools() {
       <section className="section">
         <div className="section-head">
           <div>
-            <p className="eyebrow">Developer downloads</p>
-            <h2>Build artifacts for native projects.</h2>
-            <p>
-              Prebuilt libraries and toolchains that are meant to be linked
-              into other projects, not installed as an app.
-            </p>
+            <p className="eyebrow">{copy.developerEyebrow}</p>
+            <h2>{copy.developerTitle}</h2>
+            <p>{copy.developerBody}</p>
           </div>
         </div>
 
@@ -79,17 +75,13 @@ export default function Tools() {
       <section className="section">
         <div className="cta-panel">
           <div>
-            <p className="eyebrow">Privacy</p>
-            <h2>Your input stays in the tab.</h2>
-            <p>
-              The generators use browser APIs only. There is no backend,
-              analytics, or third-party request involved in creating a QR code
-              or a password.
-            </p>
+            <p className="eyebrow">{copy.privacyEyebrow}</p>
+            <h2>{copy.privacyTitle}</h2>
+            <p>{copy.privacyBody}</p>
           </div>
           <div className="cta-panel__actions">
-            <Link className="button button--ghost" to="/about/">
-              How I build
+            <Link className="button button--ghost" to={path("/about/")}>
+              {content.ui.howIBuild}
             </Link>
           </div>
         </div>

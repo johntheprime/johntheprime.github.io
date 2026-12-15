@@ -1,17 +1,18 @@
 import ProjectCard from "../components/ProjectCard";
 import { projectCategories, projects } from "../data/projects";
+import { localizeProject } from "../i18n";
+import { useLocale } from "../i18n/locale-context";
 
 export default function Projects() {
+  const { content } = useLocale();
+  const copy = content.projectsPage;
+
   return (
     <div className="container projects-page">
       <header className="page-intro">
-        <p className="eyebrow">Projects</p>
-        <h1>Original work, built in the open.</h1>
-        <p>
-          A curated selection of apps, browser tools, and systems projects I
-          created and maintain. Each project has its own source, release notes,
-          and documentation on GitHub.
-        </p>
+        <p className="eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.title}</h1>
+        <p>{copy.lede}</p>
       </header>
 
       {projectCategories.map((category) => {
@@ -23,10 +24,13 @@ export default function Projects() {
 
         return (
           <section className="category-section" key={category}>
-            <h2>{category}</h2>
+            <h2>{content.ui.categories[category]}</h2>
             <div className="project-grid">
               {categoryProjects.map((project) => (
-                <ProjectCard project={project} key={project.slug} />
+                <ProjectCard
+                  project={localizeProject(project, content)}
+                  key={project.slug}
+                />
               ))}
             </div>
           </section>

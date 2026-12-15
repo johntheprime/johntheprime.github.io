@@ -1,5 +1,13 @@
 import { Component } from "react";
 
+const DEFAULT_COPY = {
+  code: "Oops",
+  title: "Something went wrong",
+  body: "The page hit an unexpected error. Reload the page or head back home.",
+  reload: "Reload",
+  backHome: "Back home",
+};
+
 export default class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
@@ -16,25 +24,24 @@ export default class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      const copy = this.props.copy ?? DEFAULT_COPY;
+
       return (
         <div className="container not-found">
           <div>
-            <p className="not-found__code">Oops</p>
-            <h1>Something went wrong</h1>
-            <p>
-              The page hit an unexpected error. Reload the page or head back
-              home.
-            </p>
+            <p className="not-found__code">{copy.code}</p>
+            <h1>{copy.title}</h1>
+            <p>{copy.body}</p>
             <div className="not-found__actions">
               <button
                 type="button"
                 className="button button--primary"
                 onClick={() => window.location.reload()}
               >
-                Reload
+                {copy.reload}
               </button>
-              <a className="button button--ghost" href="/">
-                Back home
+              <a className="button button--ghost" href={this.props.homePath ?? "/"}>
+                {copy.backHome}
               </a>
             </div>
           </div>

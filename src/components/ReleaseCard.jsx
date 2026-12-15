@@ -1,16 +1,21 @@
 import { formatBytes, formatDate } from "../lib/format";
-import { ASSET_LABELS } from "../lib/release-assets";
 import { getReleaseDetails } from "../lib/releases";
+import { interpolate } from "../i18n";
+import { useLocale } from "../i18n/locale-context";
 
-const PLATFORMS = {
-  app: "Android",
-  extension: "Chrome / Edge",
-  library: "Android build",
+const PLATFORM_KEYS = {
+  app: "platformApp",
+  extension: "platformExtension",
+  library: "platformLibrary",
 };
 
 export default function ReleaseCard({ project, compact = false }) {
+  const { locale, content } = useLocale();
   const { release, primary, secondary } = getReleaseDetails(project);
   const repoUrl = `https://github.com/${project.repo}`;
+  const platform =
+    content.ui[PLATFORM_KEYS[project.releaseKind]] ??
+    content.ui.categories[project.category];
 
   return (
     <article
@@ -19,15 +24,13 @@ export default function ReleaseCard({ project, compact = false }) {
       <div className="release-card__head">
         <div>
           <h3>{project.name}</h3>
-          <p className="release-card__meta">
-            {PLATFORMS[project.releaseKind] ?? project.category}
-          </p>
+          <p className="release-card__meta">{platform}</p>
         </div>
         {release &&
           (release.prerelease ? (
-            <span className="badge badge--warn">Pre-release</span>
+            <span className="badge badge--warn">{content.ui.prerelease}</span>
           ) : (
-            <span className="badge badge--accent">Stable</span>
+            <span className="badge badge--accent">{content.ui.stable}</span>
           ))}
       </div>
 
@@ -36,7 +39,7 @@ export default function ReleaseCard({ project, compact = false }) {
           <p className="release-card__meta">
             {release.tag} ·{" "}
             <time dateTime={release.publishedAt.slice(0, 10)}>
-              {formatDate(release.publishedAt.slice(0, 10))}
+              {formatDate(release.publishedAt.slice(0, 10), locale.intl)}
             </time>
           </p>
 
@@ -47,13 +50,13 @@ export default function ReleaseCard({ project, compact = false }) {
                 href={primary.url}
                 rel="noopener noreferrer"
               >
-                Download {ASSET_LABELS[primary.kind]} ·{" "}
-                {formatBytes(primary.size)}
+                {interpolate(content.ui.downloadAsset, {
+                  asset: content.ui.assetLabels[primary.kind],
+                })}{" "}
+                · {formatBytes(primary.size)}
               </a>
             ) : (
-              <span className="notice">
-                No packaged asset in this release. Build from source below.
-              </span>
+              <span className="notice">{content.ui.noPackagedAsset}</span>
             )}
 
             {secondary.map((asset) => (
@@ -63,22 +66,20 @@ export default function ReleaseCard({ project, compact = false }) {
                 rel="noopener noreferrer"
                 key={asset.name}
               >
-                {ASSET_LABELS[asset.kind]} · {formatBytes(asset.size)}
+                {content.ui.assetLabels[asset.kind]} ·{" "}
+                {formatBytes(asset.size)}
               </a>
             ))}
           </div>
         </>
       ) : (
-        <p className="release-card__meta">
-          No packaged release yet. Clone the repository and follow its setup
-          notes to install the extension from source.
-        </p>
+        <p className="release-card__meta">{content.ui.noReleaseYet}</p>
       )}
 
       <div className="release-card__links">
         {release && (
           <a href={release.url} target="_blank" rel="noopener noreferrer">
-            Release notes ↗
+            {content.ui.releaseNotes}
           </a>
         )}
         <a
@@ -86,10 +87,10 @@ export default function ReleaseCard({ project, compact = false }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          All releases ↗
+          {content.ui.allReleases}
         </a>
         <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-          Source code ↗
+          {content.ui.sourceCode}
         </a>
       </div>
     </article>

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useLocale } from "../i18n/locale-context";
 
 function ToolIcon({ name }) {
   if (name === "password") {
@@ -37,6 +38,9 @@ function ToolIcon({ name }) {
 }
 
 export default function ToolCard({ tool }) {
+  const { content, path } = useLocale();
+  const toolPath = path(tool.path);
+
   return (
     <article className="card tool-card">
       <span className="tool-card__icon">
@@ -44,16 +48,18 @@ export default function ToolCard({ tool }) {
       </span>
       <div>
         <h3>
-          <Link to={tool.path}>{tool.name}</Link>
+          <Link to={toolPath}>{tool.name}</Link>
         </h3>
         <p>{tool.tagline}</p>
       </div>
       <div className="pill-row">
-        <span className="badge badge--accent">{tool.status}</span>
-        <span className="badge">Client-side</span>
+        <span className="badge badge--accent">
+          {content.ui[tool.status]}
+        </span>
+        <span className="badge">{content.ui.clientSide}</span>
       </div>
-      <Link className="link-arrow" to={tool.path}>
-        Open tool
+      <Link className="link-arrow" to={toolPath}>
+        {content.ui.openTool}
       </Link>
     </article>
   );

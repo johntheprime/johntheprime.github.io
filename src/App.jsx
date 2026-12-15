@@ -4,6 +4,9 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import ScrollToTop from "./components/ScrollToTop";
 import Seo from "./components/Seo";
+import LocaleProvider from "./i18n/LocaleProvider";
+import { useLocale } from "./i18n/locale-context";
+import { localizePath, locales } from "./i18n/locales";
 import About from "./pages/About";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
@@ -14,30 +17,54 @@ import QRGenerator from "./pages/tools/QRGenerator";
 import PasswordGenerator from "./pages/tools/PasswordGenerator";
 import "./index.css";
 
-export function AppShell() {
+const pageRoutes = [
+  { path: "/", Component: Home },
+  { path: "/projects", Component: Projects },
+  { path: "/projects/:slug", Component: ProjectDetail },
+  { path: "/tools", Component: Tools },
+  { path: "/tools/qr-generator", Component: QRGenerator },
+  { path: "/tools/password-generator", Component: PasswordGenerator },
+  { path: "/about", Component: About },
+];
+
+function toRoutePath(path, localeCode) {
+  const localized = localizePath(path, localeCode);
+  return localized === "/" ? "/" : localized.replace(/\/$/, "");
+}
+
+function Shell() {
+  const { content, path } = useLocale();
+
   return (
-    <ErrorBoundary>
-      <a className="skip-link" href="#main">Skip to content</a>
+    <ErrorBoundary copy={content.error} homePath={path("/")}>
+      <a className="skip-link" href="#main">{content.ui.skipToContent}</a>
       <Seo />
       <ScrollToTop />
       <Header />
       <main id="main" className="site-main">
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectDetail />} />
-          <Route path="/tools" element={<Tools />} />
-          <Route path="/tools/qr-generator" element={<QRGenerator />} />
-          <Route
-            path="/tools/password-generator"
-            element={<PasswordGenerator />}
-          />
-          <Route path="/about" element={<About />} />
+          {locales.flatMap((locale) =>
+            pageRoutes.map((route) => (
+              <Route
+                key={`${locale.code}:${route.path}`}
+                path={toRoutePath(route.path, locale.code)}
+                element={<route.Component />}
+              />
+            )),
+          )}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
     </ErrorBoundary>
+  );
+}
+
+export function AppShell() {
+  return (
+    <LocaleProvider>
+      <Shell />
+    </LocaleProvider>
   );
 }
 
