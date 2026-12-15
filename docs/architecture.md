@@ -1,9 +1,9 @@
 # Architecture
 
-- **Status:** Target design implemented through pre-rendering. Remaining P1 work is tracked in §8.3.
+- **Status:** Implemented, including multilingual routing. Remaining P1 work is tracked in §8.3.
 - **Last updated:** 2026-12-15
 - **Audience:** Maintainers and AI agents
-- **Related:** [Feature spec](features/website-redesign-and-seo.md) · [AGENTS.md](../AGENTS.md)
+- **Related:** [Feature spec](features/website-redesign-and-seo.md) · [Multilingual site](features/multilingual-site.md) · [AGENTS.md](../AGENTS.md)
 
 ## 1. Purpose
 
@@ -143,7 +143,8 @@ Problems:
 
 - **Static-first:** every indexable page is available as complete HTML.
 - **No backend:** all interactions run in the browser.
-- **Data-driven content:** projects, tools, and releases come from data files.
+- **Data-driven content:** projects, tools, and releases come from structural data files; translatable copy comes from locale dictionaries.
+- **Multilingual by route:** English is unprefixed; every other locale is served from `/<locale>/...`.
 - **Privacy by default:** no tracking, uploads, or runtime GitHub API calls.
 - **Original-only showcase:** forks are excluded by policy and validation.
 - **One feature per commit:** history stays reviewable and bisectable.
@@ -161,25 +162,32 @@ Problems:
 | QR generation | `qrcode.react` |
 | Password generation | Web Crypto API |
 | Styling | Plain CSS with custom properties |
-| Content | `src/data/*.js`, `src/data/releases.json` |
-| Tests | Vitest for pure logic, release selection, and SEO metadata |
+| Content | Structural data in `src/data/*.js`; copy in `src/i18n/content/*.js` |
+| Internationalization | Locale registry + React context, no external library |
+| Tests | Vitest for pure logic, locale parity, release selection, and SEO metadata |
 | Hosting | GitHub Pages |
 | Deployment | GitHub Actions |
 
 ### 4.3 Target route map
 
-| URL | Page |
-|---|---|
-| `/` | Home |
-| `/projects/` | Projects index |
-| `/projects/<slug>/` | Project detail |
-| `/tools/` | Tools and downloads hub |
-| `/tools/qr-generator/` | QR generator |
-| `/tools/password-generator/` | Password generator |
-| `/about/` | About |
-| `/404.html` | Not found |
+English is the default locale and is served without a prefix. Every other
+locale is served from `/<locale>/...`: `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`,
+`es`.
 
-Legacy hash URLs redirect to the clean equivalents.
+| English URL | Localized URL | Page |
+|---|---|---|
+| `/` | `/<locale>/` | Home |
+| `/projects/` | `/<locale>/projects/` | Projects index |
+| `/projects/<slug>/` | `/<locale>/projects/<slug>/` | Project detail |
+| `/tools/` | `/<locale>/tools/` | Tools and downloads hub |
+| `/tools/qr-generator/` | `/<locale>/tools/qr-generator/` | QR generator |
+| `/tools/password-generator/` | `/<locale>/tools/password-generator/` | Password generator |
+| `/about/` | `/<locale>/about/` | About |
+| `/404.html` | — | Not found |
+
+That is 13 base pages × 7 locales = 91 indexable routes. Unknown prefixed paths
+fall through to a localized not-found page. Legacy hash URLs redirect to the
+clean equivalents.
 
 ### 4.4 Runtime flow
 
@@ -214,11 +222,18 @@ flowchart TD
 ### 4.6 Data layer
 
 ```text
-src/data/site.js        Site identity, navigation, social links
-src/data/projects.js    Curated original projects
-src/data/tools.js       Tool catalog
+src/data/site.js        Site identity, structural navigation, skills
+src/data/projects.js    Curated original projects and structural metadata
+src/data/tools.js       Tool catalog and structural metadata
 src/data/releases.json  Generated GitHub Release metadata
 ```
+
+Structural data holds slugs, paths, categories, statuses, stacks, languages,
+licenses, and dates. It never holds translated prose.
+
+Translatable copy lives in `src/i18n/content/<locale>.js`, one file per locale,
+keyed by slug or structural key (`projects.<slug>`, `tools.<slug>`,
+`ui.categories`, `ui.statuses`).
 
 Rules:
 
@@ -226,25 +241,49 @@ Rules:
 - Descriptions are written for the site; do not paste entire READMEs.
 - Release data is generated, committed, and read at build time.
 - No runtime GitHub API calls.
+- A structural change (new project, tool, category, or status) must be reflected in every locale dictionary in the same commit.
 
 ### 4.7 SEO layer
 
 ```text
-src/lib/seo.js             Route metadata and canonical URLs
-src/lib/structured-data.js JSON-LD builders
-scripts/prerender.mjs      Head injection, nested HTML, sitemap, 404
+src/i18n/locales.js        Locale registry, path helpers, hreflang alternates
+src/lib/seo.js             Localized route metadata, canonicals, alternates
+src/lib/structured-data.js Locale-aware JSON-LD builders
+scripts/prerender.mjs      Localized head injection, nested HTML, sitemap, 404
+scripts/check-dist.mjs     Validates 91 pages, hreflang, canonical, assets
 ```
 
-Every route gets:
+Every route, in every locale, gets:
 
 - Unique title and description.
 - Canonical URL with trailing slash.
+- Correct `html lang` and `og:locale`.
+- hreflang alternates for every locale plus `x-default` (English).
 - Robots meta.
 - Open Graph and Twitter tags.
 - JSON-LD.
 - Full primary content in HTML.
-- Sitemap entry.
-- Internal links.
+- A sitemap entry with `xhtml:link` locale alternates.
+- Internal links that stay inside the active locale.
+
+#### 4.7.1 Locale runtime
+
+```mermaid
+flowchart LR
+  URL[URL pathname] --> Detect[getLocaleFromPath]
+  Detect --> Provider[LocaleProvider]
+  Provider --> Content[getContent locale]
+  Provider --> Path[path helper]
+  Content --> UI[Localized pages and components]
+  Path --> Links[Localized internal links]
+```
+
+- `getLocaleFromPath` maps the first path segment to a locale; unknown prefixes fall back to English.
+- `LocaleProvider` exposes `locale`, `content`, `path()`, and `switchPath()` through `useLocale()`.
+- `path()` localizes an unprefixed path; `switchPath()` maps the current page to another locale.
+- `formatDate` uses `Intl.DateTimeFormat` with the locale's `intl` identifier.
+- Generated messages (QR validation, password errors, strength labels) use stable codes/keys that components translate.
+- `src/i18n/i18n.test.js` enforces structural parity between every dictionary and English.
 
 ### 4.8 Tools layer
 
@@ -284,11 +323,27 @@ src/
     projects.js
     tools.js
     releases.json
+  i18n/
+    locales.js
+    index.js
+    locale-context.js
+    LocaleProvider.jsx
+    i18n.test.js
+    content/
+      en.js
+      zh-Hans.js
+      zh-Hant.js
+      fr.js
+      it.js
+      de.js
+      es.js
   lib/
     seo.js
     structured-data.js
     password.js
     qr.js
+    format.js
+    download.js
     release-assets.js
     releases.js
   components/
@@ -319,6 +374,7 @@ src/
   App.jsx
 scripts/
   prerender.mjs
+  check-dist.mjs
   sync-releases.mjs
 public/
   robots.txt
@@ -329,6 +385,7 @@ docs/
   architecture.md
   features/
     website-redesign-and-seo.md
+    multilingual-site.md
   archive/
     blogs/
 AGENTS.md
@@ -339,14 +396,18 @@ AGENTS.md
 Implemented:
 
 - Clean `BrowserRouter` routes with pre-rendered HTML for every page.
+- Multilingual routing: `en` (unprefixed) plus `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`, and `es` under `/<locale>/`.
+- Locale dictionaries with parity enforcement in `src/i18n/i18n.test.js`.
+- Localized navigation, language switcher, dates, validation messages, and strength labels.
+- Per-locale title, description, canonical, `html lang`, `og:locale`, hreflang alternates, and JSON-LD.
+- Localized `sitemap.xml` with `xhtml:link` alternates and `x-default`.
 - Project showcase and seven original project detail pages.
 - Tools hub, QR generator, and password generator.
 - Build-time release sync and download cards.
-- Per-route title, description, canonical, robots meta, Open Graph, Twitter, and JSON-LD.
-- `sitemap.xml`, `robots.txt`, real `404.html`, favicon, manifest, and `.nojekyll`.
+- Real `404.html` with `noindex`.
 - Hydration of pre-rendered markup and legacy hash redirects.
-- Vitest coverage for password generation, QR validation, release selection, and SEO metadata.
-- A `check:dist` smoke check for prerendered pages, sitemap, 404, and static assets.
+- Vitest coverage for password generation, QR validation, locale parity, release selection, and SEO metadata.
+- A `check:dist` smoke check for all 91 pages, hreflang, canonical, sitemap, 404, and static assets.
 - Deploy workflow that runs lint, tests, release sync, build, and the dist check.
 - A pull-request CI workflow with the same verification gates.
 - README, `package.json` metadata, and a pinned Node version.
@@ -367,7 +428,9 @@ Still open:
 | Plain CSS with custom properties | Tailwind or CSS-in-JS | Small scope, no extra dependency | More discipline needed to avoid duplication |
 | GitHub Pages | Vercel, Netlify, Cloudflare Pages | Free, already configured | Limited control over headers and redirects |
 | One commit per feature | Free-form history | Reviewable, bisectable history | Requires feature branches and squash merges |
-| English-first content | Full i18n | Smaller scope; existing content is mostly English | Chinese-language projects need clear labels |
+| Multilingual routes with a locale prefix | Full translation at runtime / separate domains | One deploy, clear canonicals, crawlable localized URLs | 7× the pages to pre-render and validate |
+| Structural data + locale dictionaries | Fully translated data files | One source of truth for structure; copy stays editable per locale | Parity test required; translators edit one file per locale |
+| Native endonyms in the switcher | Labels translated into the current UI language | People recognise their own language at a glance | Labels are static strings in the registry |
 
 ## 6. Security and privacy
 
@@ -458,7 +521,6 @@ Accessibility:
 | No custom domain | Add a custom domain and TLS if branding requires it |
 | No analytics | Add privacy-friendly analytics only after explicit approval |
 | No screenshots or media | Add optimized WebP/AVIF screenshots with dimensions and `srcset` |
-| English-only content | Add i18n if Chinese-language project pages are desired |
 | No site versioning | Add `site-v*` tags or a changelog if release history becomes useful |
 
 ### 8.5 Suggested delivery order

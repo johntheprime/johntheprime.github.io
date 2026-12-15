@@ -11,7 +11,7 @@ Live site: **https://johntheprime.github.io/**
   - QR code generator with SVG and PNG export.
   - Password generator backed by `crypto.getRandomValues`.
 - Direct download cards for the latest GitHub Release of each app, extension, and build artifact.
-- Pre-rendered HTML, per-route metadata, structured data, and a sitemap for search engines.
+- The full site in seven languages, with pre-rendered HTML, per-locale metadata, hreflang, structured data, and one localized sitemap.
 
 ## Stack
 
@@ -19,10 +19,33 @@ Live site: **https://johntheprime.github.io/**
 - Vite 7 (`rolldown-vite`)
 - Plain CSS with custom properties and light/dark themes
 - Build-time pre-rendering with `renderToString` and `StaticRouter`
+- A small in-repo i18n layer (locale registry, dictionaries, React context)
 - Vitest for unit tests
 - GitHub Pages for hosting
 
+## Languages
+
+English is the default and is served without a prefix. Every other locale is
+served from `/<locale>/`:
+
+| Locale | URL prefix |
+|---|---|
+| English | — |
+| 简体中文 (Simplified Chinese) | `/zh-Hans/` |
+| 繁體中文 (Traditional Chinese) | `/zh-Hant/` |
+| Français (French) | `/fr/` |
+| Italiano (Italian) | `/it/` |
+| Deutsch (German) | `/de/` |
+| Español (Spanish) | `/es/` |
+
+That is 13 pages × 7 locales = 91 pre-rendered routes. All copy lives in
+`src/i18n/content/<locale>.js`; structural data stays in `src/data/`. A parity
+test fails the build if any locale drifts from the English structure.
+
 ## Routes
+
+Every base path below also exists under each locale prefix (for example
+`/fr/projects/` and `/de/tools/qr-generator/`).
 
 | Path | Page |
 |---|---|
@@ -56,9 +79,9 @@ Requirements: Node.js 20.19+ (Node 22 recommended) and npm.
 
 1. `vite build` builds the client bundle and copies `public/` into `dist/`.
 2. `vite build --ssr src/entry-server.jsx` builds the server render entry into `dist-ssr/`.
-3. `scripts/prerender.mjs` renders every route into nested `index.html` files, injects metadata and JSON-LD, and writes `sitemap.xml` and `404.html`.
+3. `scripts/prerender.mjs` renders every route in every locale into nested `index.html` files, injects localized metadata, hreflang, and JSON-LD, and writes `sitemap.xml` (with `xhtml:link` alternates) and `404.html`.
 
-Search engines receive complete HTML. The client hydrates that markup and adds interactivity.
+Search engines receive complete HTML with the correct `html lang`, canonical URL, and language alternates. The client hydrates that markup and adds interactivity.
 
 ## Release data
 
@@ -85,7 +108,8 @@ CI runs the sync before building, so deployed download links stay current.
 
 - [`AGENTS.md`](AGENTS.md) — repository rules, workflows, and quality gates
 - [`docs/architecture.md`](docs/architecture.md) — architecture and improvement plan
-- [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md) — feature specification
+- [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md) — redesign and SEO specification
+- [`docs/features/multilingual-site.md`](docs/features/multilingual-site.md) — locales, dictionaries, parity rule, and localized SEO
 
 ## Deployment
 

@@ -30,8 +30,9 @@ The site is intentionally not a blog at this stage. The previous blog section is
 - **Rendering:** static pre-rendering at build time plus client hydration.
 - **Hosting:** GitHub Pages, deployed from the `gh-pages` branch.
 - **Package manager:** npm.
-- **Primary content:** `src/data/projects.js` and `src/data/tools.js`.
-- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/about/`.
+- **Primary content:** structural data in `src/data/`; translatable copy in `src/i18n/content/`.
+- **Locales:** `en` (default, unprefixed), `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`, `es` (prefixed with `/<locale>/`).
+- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/about/`, repeated under every locale prefix.
 - **No backend.** All tools run locally in the browser.
 - **Architecture:** see [`docs/architecture.md`](docs/architecture.md).
 - **Feature spec:** see [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md).
@@ -111,7 +112,9 @@ The organization review is mandatory. The refactor is proportional.
 | Page composition and layout | `src/pages/` |
 | Reusable UI | `src/components/` |
 | Site, project, tool, and release data | `src/data/` |
-| Metadata, canonical URLs, JSON-LD | `src/lib/` |
+| Translated copy and locale dictionaries | `src/i18n/content/` |
+| Locale registry, path helpers, locale context | `src/i18n/` |
+| Metadata, canonical URLs, hreflang, JSON-LD | `src/lib/` |
 | Build-time generation and sync | `scripts/` |
 | Static crawlable files | `public/` |
 | Route definitions | `src/App.jsx` |
@@ -152,6 +155,7 @@ Complete this checklist before committing:
 - [ ] No duplicated logic or CSS was introduced.
 - [ ] No new dependency was added without justification.
 - [ ] Navigation, routes, sitemap, and metadata are in sync.
+- [ ] Every locale dictionary matches the English structure and placeholders.
 - [ ] Tests cover the new behavior.
 - [ ] `docs/architecture.md` is updated if structure, data flow, routes, dependencies, or build steps changed.
 - [ ] `AGENTS.md` is updated if rules, commands, or workflows changed.
@@ -210,12 +214,16 @@ It is not better organized merely because it:
 
 Pages are ordinary React components. Metadata and project/tool content come from data files rather than hard-coded JSX where possible.
 
-- `src/data/site.js` — name, role, URL, social links, navigation.
-- `src/data/projects.js` — curated original repositories.
-- `src/data/tools.js` — tool catalog and descriptions.
+- `src/data/site.js` — name, URL, social links, structural navigation and skills.
+- `src/data/projects.js` — curated original repositories and structural metadata.
+- `src/data/tools.js` — tool catalog and structural metadata.
 - `src/data/releases.json` — generated release metadata.
-- `src/lib/seo.js` — per-route titles, descriptions, canonicals, and JSON-LD.
-- `src/lib/structured-data.js` — schema.org helpers.
+- `src/i18n/locales.js` — locale registry, path helpers, and hreflang alternates.
+- `src/i18n/content/<locale>.js` — all human-readable copy for one locale.
+- `src/i18n/index.js` — dictionary lookup, interpolation, and localized data helpers.
+- `src/i18n/LocaleProvider.jsx` — locale context and localized link helpers.
+- `src/lib/seo.js` — localized per-route titles, descriptions, canonicals, hreflang, and JSON-LD.
+- `src/lib/structured-data.js` — locale-aware schema.org helpers.
 
 ### 5.2 Build-time pre-rendering
 
@@ -226,8 +234,8 @@ Search engine visibility depends on complete HTML being present before JavaScrip
 1. Run `vite build` for the client bundle.
 2. Run `vite build --ssr src/entry-server.jsx` into `dist-ssr/`.
 3. Run `node scripts/prerender.mjs`.
-4. Produce nested `dist/<route>/index.html` files.
-5. Generate `dist/sitemap.xml`.
+4. Produce nested `dist/<route>/index.html` files for every locale (91 pages).
+5. Generate `dist/sitemap.xml` with `xhtml:link` locale alternates.
 6. Generate `dist/404.html`.
 7. Copy `robots.txt`, `favicon.svg`, `manifest.webmanifest`, and `.nojekyll` from `public/`.
 
@@ -259,20 +267,22 @@ Every route must have:
 - A unique `<title>`.
 - A unique meta description.
 - A canonical URL with a trailing slash.
+- Correct `html lang` and `og:locale`.
+- hreflang alternates for every locale plus `x-default`.
 - Correct `robots` meta.
 - Open Graph and Twitter tags.
 - JSON-LD.
-- An entry in `sitemap.xml`.
+- An entry in `sitemap.xml` with locale alternates.
 - Full primary content in the pre-rendered HTML.
 
 When adding a route:
 
 1. Add the page component.
-2. Add the route in `App.jsx`.
-3. Add its metadata in `src/lib/seo.js`.
-4. Add its URL to the route list used by the prerender script.
-5. Add internal links so it is reachable within two clicks.
-6. Run `npm run build` and confirm the generated HTML contains the content.
+2. Add the route to the manifest in `App.jsx`; it is generated for every locale.
+3. Add the base path to `src/lib/seo.js`.
+4. Add its metadata and copy to every locale dictionary.
+5. Add internal links so it is reachable within two clicks in every locale.
+6. Run `npm run test` and `npm run build`, then confirm the generated HTML contains the content and localized metadata.
 
 ### 5.6 Release data
 
@@ -285,6 +295,27 @@ The Tools page and project pages show the latest GitHub Release.
 - Do not use `/releases/latest` alone because it excludes pre-releases.
 - Never call the GitHub API from the browser.
 - If the API fails, keep the committed data and continue the build.
+
+### 5.7 Internationalization
+
+English is the source locale. Every other locale must stay structurally and semantically in sync.
+
+Rules:
+
+- English is the default and is served without a prefix.
+- Every other locale is served from `/<prefix>/...`.
+- All copy lives in `src/i18n/content/<locale>.js`; do not hard-code translatable strings in components.
+- Structural data lives once in `src/data/`; dictionaries hold only translatable copy keyed by slug or structural key.
+- Use `content` and `path()` from `useLocale()` inside components. Never build localized links by hand.
+- Locale codes and HTML language tags live in `src/i18n/locales.js`.
+- When English copy changes, update every other locale in the same commit. This is mandatory, not a follow-up.
+- Write natural localized copy. Do not paste literal translations that read awkwardly in the target language.
+- `src/i18n/i18n.test.js` enforces key parity, value types, placeholder parity, and project/tool coverage. A missing translation fails `npm run test`.
+- Dates use `Intl.DateTimeFormat` with the locale's `intl` identifier.
+- Generated UI messages (validation, errors, strength labels) use stable codes/keys that components localize.
+- Every localized route gets its own canonical URL, `html lang`, `og:locale`, hreflang alternates, and sitemap entry.
+- `x-default` points at the English page.
+- Localized routes must be present in the pre-rendered HTML, not only after hydration.
 
 ## 6. How the project is released
 
@@ -324,9 +355,9 @@ Release cards must show version, date, file size, channel, primary asset, second
 After deployment:
 
 1. Open Google Search Console.
-2. Submit `https://johntheprime.github.io/sitemap.xml`.
+2. Submit `https://johntheprime.github.io/sitemap.xml`. It covers every locale through `xhtml:link` alternates, so no per-locale sitemaps are needed.
 3. Open Bing Webmaster Tools and submit the same sitemap.
-4. Use URL Inspection to request indexing for new pages.
+4. Use URL Inspection to request indexing for new pages in each locale.
 5. Keep the GitHub profile website field pointed at the site.
 
 ## 7. Git and commit rules
@@ -371,6 +402,7 @@ tools: add QR code generator with SVG and PNG export
 releases: sync latest GitHub release assets
 a11y: add skip link and mobile navigation
 docs: add architecture and agent guide
+i18n: add Simplified Chinese, Traditional Chinese, French, Italian, German, and Spanish
 ```
 
 ### 7.2 Refactoring and commits
@@ -388,16 +420,19 @@ docs/architecture.md           Current and target architecture
 docs/features/                 Feature documents
 docs/archive/blogs/            Archived blog posts, not linked from the site
 public/                        robots.txt, favicon.svg, manifest, .nojekyll
-scripts/prerender.mjs          Static route generation
+scripts/prerender.mjs          Static route generation, localized head, sitemap
+scripts/check-dist.mjs         Dist validation (91 pages, hreflang, assets)
 scripts/sync-releases.mjs      GitHub Releases metadata sync
 src/data/                      Site, project, tool, and release data
+src/i18n/                      Locale registry, context, and localized copy
+src/i18n/content/              One dictionary per locale
 src/lib/                       SEO, structured-data, and pure logic helpers
 src/components/                Shared UI
 src/pages/                     Route components
 src/styles/                    CSS tokens, layout, components, pages
 src/entry-server.jsx           Server render entry
 src/main.jsx                   Client hydration entry
-src/App.jsx                    Route definitions
+src/App.jsx                    Route definitions for every locale
 AGENTS.md                      This file
 ```
 
@@ -433,35 +468,44 @@ The result must be `"fork": false`.
 
 Then:
 
-1. Add an entry to `src/data/projects.js`.
-2. Include slug, name, repo, tagline, description, category, language, stack, highlights, and dates.
-3. Add metadata and `SoftwareSourceCode` JSON-LD in `src/lib/seo.js`.
-4. Add the project to the sitemap route list.
+1. Add a structural entry to `src/data/projects.js`.
+2. Include slug, name, repo, category key, language, stack, license, status key, and dates.
+3. Add copy under `projects.<slug>` in every `src/i18n/content/<locale>.js` dictionary (tagline, summary, description, highlights). Write natural localized copy, not literal translations.
+4. Add the project to the route list in `src/lib/seo.js` automatically via `src/data/projects.js`.
 5. Link it from `/projects/` and, if featured, from home.
-6. Run `npm run lint` and `npm run build`.
-7. Confirm `dist/projects/<slug>/index.html` contains the description.
+6. Run `npm run lint`, `npm run test`, and `npm run build`.
+7. Confirm `dist/projects/<slug>/index.html` and the localized equivalents contain the description.
 
 ### 10.2 Add a tool
 
 1. Add the page component under `src/pages/tools/`.
-2. Add the tool to `src/data/tools.js`.
-3. Add the route and navigation entry.
+2. Add structural metadata to `src/data/tools.js` (slug, path, icon, status key); add the route to the manifest in `src/App.jsx`.
+3. Add copy under `tools.<slug>` in every locale dictionary: name, SEO title, tagline, description, features, and FAQs.
 4. Add unique metadata, `WebApplication` JSON-LD, and optional `FAQPage` JSON-LD.
-5. Add static explanatory content around the widget.
-6. Ensure the widget works without sending data to a server.
+5. Add static explanatory content around the widget and localize it in every dictionary.
+6. Ensure the widget works without sending data to a server and localize any generated messages via stable codes/keys.
 7. Add the tool card to `/tools/`.
-8. Add the URL to the sitemap.
+8. Add the URL to the sitemap for every locale.
 
 ### 10.3 Add a route
 
-Every new route needs all of the following:
+Every new base route needs all of the following:
 
 - Page component.
-- Route in `App.jsx`.
-- Metadata in `src/lib/seo.js`.
-- Prerender entry.
-- Sitemap entry.
-- Internal link.
+- Entry in the route manifest in `src/App.jsx` (generated for every locale automatically).
+- Base path and metadata in `src/lib/seo.js`.
+- Copy for every locale dictionary.
+- Prerender entry and sitemap entry (both derived from `src/lib/seo.js`).
+- Internal links in every locale.
+
+### 10.3.1 Update copy
+
+When English copy changes:
+
+1. Update `src/i18n/content/en.js`.
+2. Update every other locale dictionary in the same commit.
+3. Run `npm run test`; the parity test fails on any missing key, placeholder, or collection.
+4. Run `npm run build` and `npm run check:dist`.
 
 ### 10.4 Hide or archive content
 
@@ -473,17 +517,18 @@ Every new route needs all of the following:
 ## 11. SEO rules
 
 - Use clean URLs, not hash URLs.
-- Pre-render every indexable route.
+- Pre-render every indexable route, in every locale.
 - One `h1` per page.
 - Descriptive link text.
-- Unique title and description per page.
+- Unique title and description per page and locale.
 - Canonical URL with trailing slash.
+- Correct `html lang`, `og:locale`, and hreflang alternates; `x-default` points at English.
 - `robots.txt` allows crawling; 404 uses `noindex`.
-- Sitemap uses absolute URLs.
+- Sitemap uses absolute URLs and lists locale alternates for each page.
 - Project and tool content must be present in raw HTML.
 - Use semantic elements: `header`, `nav`, `main`, `section`, `article`, `footer`, `time`.
 - Add `BreadcrumbList` JSON-LD on subpages.
-- Keep internal linking strong.
+- Keep internal linking strong and stay in the active locale.
 - Do not add text that only appears after hydration if it is important for search.
 
 ## 12. Design rules
@@ -513,15 +558,17 @@ npm run preview
 Verify:
 
 - Every route returns 200 in `dist`.
+- All 91 localized pages exist (`npm run check:dist`).
 - `/404.html` exists and contains `noindex`.
-- Raw HTML contains project and tool text.
-- Titles and descriptions are unique.
-- Sitemap URLs correspond to generated pages.
+- Raw HTML contains project and tool text in every locale.
+- Titles and descriptions are unique across all locales.
+- Every page has correct `html lang`, canonical, and 8 hreflang links (7 locales + `x-default`).
+- Sitemap URLs correspond to generated pages and carry locale alternates.
 - JSON-LD parses.
-- QR generator downloads work.
-- Password generator uses `crypto.getRandomValues`.
+- QR generator downloads work and validation messages are localized.
+- Password generator uses `crypto.getRandomValues` and shows localized strength labels.
 - No console errors.
-- Mobile layout and keyboard navigation work.
+- Mobile layout and keyboard navigation work, including the language switcher.
 - Theme toggle persists.
 - The repository-organization checklist in §4.6 is complete.
 - `docs/architecture.md` reflects the current structure.
@@ -551,6 +598,9 @@ Verify:
 - Release asset names are versioned; refresh `releases.json` after each release.
 - Avoid reading browser APIs during render to prevent hydration mismatches.
 - Keep canonical and internal links consistent about trailing slashes.
+- Use `path()` from `useLocale()` for internal links; it keeps navigation inside the active locale.
+- A missing key in any locale dictionary fails `npm run test`; add the string to all seven at once.
+- Localized strings are not 1:1 translations; punctuation and word order differ. Never build strings by concatenating translated fragments.
 - Do not commit `dist`.
 - Do not remove the 404 page or sitemap generation.
 - Do not reintroduce blogs unless a new content and SEO plan is approved.
@@ -559,3 +609,4 @@ Verify:
 
 - [`docs/architecture.md`](docs/architecture.md)
 - [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md)
+- [`docs/features/multilingual-site.md`](docs/features/multilingual-site.md)
