@@ -348,12 +348,11 @@ Implemented:
 - Vitest coverage for password generation, QR validation, release selection, and SEO metadata.
 - A `check:dist` smoke check for prerendered pages, sitemap, 404, and static assets.
 - Deploy workflow that runs lint, tests, release sync, build, and the dist check.
+- A pull-request CI workflow with the same verification gates.
+- README, `package.json` metadata, and a pinned Node version.
 
 Still open:
 
-- A pull-request CI workflow separate from deployment.
-- README and `package.json` metadata rewrite.
-- Node version pinning via `engines` and `.nvmrc`.
 - Dependabot and optional formatting.
 
 ## 5. Key decisions
