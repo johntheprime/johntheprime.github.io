@@ -257,9 +257,15 @@ Do not revert to `HashRouter`. Do not rely on client-side rendering for primary 
 - Style files live in `src/styles/`.
 - No CSS framework.
 - Light and dark themes.
-- Responsive from 320px upward.
 - Respect `prefers-reduced-motion`.
 - Maintain WCAG 2.2 AA contrast.
+- Mobile support is part of every feature, not a follow-up. Every page, tool, dialog, menu, and control must work on mobile out of the box:
+  - Design and test at 320px and 375px widths as well as desktop.
+  - No horizontal page overflow; grids and flex children collapse to one column when needed via `minmax(0, 1fr)` and `min-width: 0`.
+  - Keep labels and section titles clearly separated from the content below them; do not rely on `<fieldset>`/`<legend>` border decoration for layout.
+  - Touch interactions must work: use pointer events, set `touch-action` appropriately, and keep tap targets usable (at least 24px, ideally 44px for primary handles).
+  - File inputs, downloads, copy buttons, and form controls must remain reachable and operable without hover.
+  - Verify the feature in a real browser at mobile widths before committing; a desktop-only implementation is incomplete.
 - Localize typography, not just words:
   - Chinese text must not split words mid-line. Use `word-break: keep-all` and `line-break: strict` on headings, labels, and short UI text so phrases such as 尊重 stay together; allow `overflow-wrap: anywhere` as a last-resort break.
   - French copy uses non-breaking spaces (`\u00A0`) before `: ; ! ? %` and inside « guillemets », so punctuation never starts a line.
@@ -603,7 +609,7 @@ Verify:
 - Image compressor converts, crops, and overlays text locally with localized validation messages and no uploads.
 - Password generator uses `crypto.getRandomValues` and shows localized strength labels.
 - No console errors.
-- Mobile layout and keyboard navigation work, including the language switcher.
+- Mobile layout and keyboard navigation work at 320px and 375px in every locale, including the language switcher, tools, crop handles, and menus; no horizontal overflow.
 - Theme toggle persists.
 - Localized typography is correct: no Chinese words split mid-line, French punctuation never starts a line, and headings do not overflow in any locale.
 - The repository-organization checklist in §4.6 is complete.

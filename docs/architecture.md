@@ -513,6 +513,14 @@ Accessibility:
 - `aria-live` feedback for copy and generation actions.
 - Labels and helper text for all inputs.
 
+Mobile:
+
+- Mobile support is required out of the box for every page, tool, and component.
+- Layouts are verified at 320px and 375px widths with no horizontal overflow; multi-column grids collapse to one column.
+- Tool controls use pointer events with `touch-action: none` for drag interactions and keep touch targets usable.
+- Section titles, labels, and helper text must not overlap the controls below them.
+- No feature may require hover or desktop-only input to complete its primary task.
+
 Localized typography:
 
 - Chinese: `word-break: keep-all` and `line-break: strict` keep words such as 尊重 together and stop closing punctuation from starting a line.

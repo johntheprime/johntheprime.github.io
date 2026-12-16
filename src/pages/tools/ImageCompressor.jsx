@@ -105,7 +105,9 @@ export default function ImageCompressor() {
   const qualityId = useId();
   const resizeId = useId();
   const aspectId = useId();
+  const cropHeadingId = useId();
   const cropHintId = useId();
+  const textHeadingId = useId();
   const textId = useId();
   const textSizeId = useId();
   const textColorId = useId();
@@ -452,8 +454,10 @@ export default function ImageCompressor() {
           <span className="field__hint">{copy.qualityHint}</span>
         </div>
 
-        <fieldset className="image-section">
-          <legend>{copy.cropHeading}</legend>
+        <section className="image-section" aria-labelledby={cropHeadingId}>
+          <h3 className="image-section__title" id={cropHeadingId}>
+            {copy.cropHeading}
+          </h3>
           <label className="checkbox">
             <input
               type="checkbox"
@@ -499,10 +503,12 @@ export default function ImageCompressor() {
               </p>
             </>
           )}
-        </fieldset>
+        </section>
 
-        <fieldset className="image-section">
-          <legend>{copy.textHeading}</legend>
+        <section className="image-section" aria-labelledby={textHeadingId}>
+          <h3 className="image-section__title" id={textHeadingId}>
+            {copy.textHeading}
+          </h3>
           <label className="checkbox">
             <input
               type="checkbox"
@@ -596,7 +602,7 @@ export default function ImageCompressor() {
               </div>
             </>
           )}
-        </fieldset>
+        </section>
 
         {source && (
           <div className="image-output">

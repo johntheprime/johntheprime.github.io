@@ -762,24 +762,54 @@
   cursor: nwse-resize;
 }
 
+@media (pointer: coarse) {
+  .crop-box__handle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .crop-box__handle--nw {
+    top: -12px;
+    left: -12px;
+  }
+
+  .crop-box__handle--ne {
+    top: -12px;
+    right: -12px;
+  }
+
+  .crop-box__handle--sw {
+    bottom: -12px;
+    left: -12px;
+  }
+
+  .crop-box__handle--se {
+    right: -12px;
+    bottom: -12px;
+  }
+}
+
 .image-section {
+  display: grid;
+  gap: 0.85rem;
   margin: 1rem 0 0;
-  padding: 0.85rem 1rem 1rem;
+  padding: 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface-2);
 }
 
-.image-section legend {
-  padding-inline: 0.35rem;
+.image-section__title {
+  margin: 0;
   color: var(--ink-soft);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  line-height: 1.4;
 }
 
 .image-section .options-grid {
-  margin-block: 0.75rem 0.4rem;
+  margin-block: 0;
 }
 
 .image-section__action {
