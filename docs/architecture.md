@@ -179,13 +179,14 @@ locale is served from `/<locale>/...`: `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`,
 | `/` | `/<locale>/` | Home |
 | `/projects/` | `/<locale>/projects/` | Projects index |
 | `/projects/<slug>/` | `/<locale>/projects/<slug>/` | Project detail |
-| `/tools/` | `/<locale>/tools/` | Tools and downloads hub |
+| `/tools/` | `/<locale>/tools/` | Browser tools index |
 | `/tools/qr-generator/` | `/<locale>/tools/qr-generator/` | QR generator |
 | `/tools/password-generator/` | `/<locale>/tools/password-generator/` | Password generator |
+| `/downloads/` | `/<locale>/downloads/` | Downloads |
 | `/about/` | `/<locale>/about/` | About |
 | `/404.html` | — | Not found |
 
-That is 13 base pages × 7 locales = 91 indexable routes. Unknown prefixed paths
+That is 14 base pages × 7 locales = 98 indexable routes. Unknown prefixed paths
 fall through to a localized not-found page. Legacy hash URLs redirect to the
 clean equivalents.
 
@@ -225,6 +226,7 @@ flowchart TD
 src/data/site.js        Site identity, structural navigation, skills
 src/data/projects.js    Curated original projects and structural metadata
 src/data/tools.js       Tool catalog and structural metadata
+src/data/downloads.js   Distributable catalogue (repo, kind, section, project link)
 src/data/releases.json  Generated GitHub Release metadata
 src/data/starred.json   Generated snapshot of recently starred repositories
 ```
@@ -241,6 +243,7 @@ Rules:
 - Projects must be original (`fork: false`).
 - Descriptions are written for the site; do not paste entire READMEs.
 - Release data is generated, committed, and read at build time.
+- Downloads are listed in `src/data/downloads.js`; project records carry no release fields.
 - Starred data is generated, committed, and read at build time.
 - No runtime GitHub API calls.
 - Starred repositories exclude forks, archived repos, and this website.
@@ -253,7 +256,7 @@ src/i18n/locales.js        Locale registry, path helpers, hreflang alternates
 src/lib/seo.js             Localized route metadata, canonicals, alternates
 src/lib/structured-data.js Locale-aware JSON-LD builders
 scripts/prerender.mjs      Localized head injection, nested HTML, sitemap, 404
-scripts/check-dist.mjs     Validates 91 pages, hreflang, canonical, assets
+scripts/check-dist.mjs     Validates 98 pages, hreflang, canonical, assets
 ```
 
 Every route, in every locale, gets:
@@ -317,6 +320,13 @@ flowchart LR
 - Never use `/releases/latest` alone because it excludes pre-releases.
 - Keep the committed JSON as a fallback if the API fails.
 
+Downloads are independent of the project catalogue:
+
+- `src/data/downloads.js` is the authoritative list of distributables: `slug`, `repo`, `kind`, `section`, and an optional `projectSlug` link back to a project page.
+- `src/data/releases.json` supplies only release metadata (tag, date, assets), keyed by repository.
+- `src/data/projects.js` carries no release fields; project detail pages look up a download by `projectSlug` when one exists.
+- `/downloads/` renders one `ReleaseCard` per download entry, grouped by `section`. A project or tool can be added without creating a download, and a download can exist without a project page.
+
 ### 4.10 Starred repositories flow
 
 ```mermaid
@@ -341,6 +351,7 @@ src/
     site.js
     projects.js
     tools.js
+    downloads.js
     releases.json
     starred.json
   i18n/
@@ -379,6 +390,7 @@ src/
     Home.jsx
     Projects.jsx
     ProjectDetail.jsx
+    Downloads.jsx
     About.jsx
     NotFound.jsx
     tools/
@@ -431,8 +443,8 @@ Implemented:
 - Build-time starred-repository snapshot rendered on the Projects page.
 - Real `404.html` with `noindex`.
 - Hydration of pre-rendered markup and legacy hash redirects.
-- Vitest coverage for password generation, QR validation, locale parity, release selection, starred selection, and SEO metadata.
-- A `check:dist` smoke check for all 91 pages, hreflang, canonical, sitemap, 404, and static assets.
+- Vitest coverage for password generation, QR validation, locale parity, release selection, download catalogue integrity, starred selection, and SEO metadata.
+- A `check:dist` smoke check for all 98 pages, hreflang, canonical, sitemap, 404, and static assets.
 - Deploy workflow that runs lint, tests, release and star sync, build, and the dist check.
 - A pull-request CI workflow with the same verification gates.
 - README, `package.json` metadata, and a pinned Node version.

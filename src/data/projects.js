@@ -25,8 +25,6 @@ export const projects = [
     status: "active",
     created: "2026-04-12",
     updated: "2026-12-13",
-    releaseRepo: "johntheprime/pocket_weibo",
-    releaseKind: "app",
   },
   {
     slug: "youtube-comments",
@@ -41,8 +39,6 @@ export const projects = [
     status: "active",
     created: "2026-11-29",
     updated: "2026-11-29",
-    releaseRepo: "johntheprime/youtube-comments",
-    releaseKind: "extension",
   },
   {
     slug: "juejin-comments",
@@ -57,8 +53,6 @@ export const projects = [
     status: "sourceAvailable",
     created: "2026-11-25",
     updated: "2026-11-25",
-    releaseRepo: null,
-    releaseKind: "extension",
   },
   {
     slug: "fastapi-notes",
@@ -73,8 +67,6 @@ export const projects = [
     status: "maintained",
     created: "2021-05-31",
     updated: "2026-04-11",
-    releaseRepo: null,
-    releaseKind: null,
   },
   {
     slug: "tender-crawler",
@@ -89,8 +81,6 @@ export const projects = [
     status: "sourceAvailable",
     created: "2026-03-19",
     updated: "2026-03-19",
-    releaseRepo: null,
-    releaseKind: null,
   },
   {
     slug: "zpython",
@@ -105,8 +95,6 @@ export const projects = [
     status: "inProgress",
     created: "2026-05-10",
     updated: "2026-05-10",
-    releaseRepo: null,
-    releaseKind: null,
   },
   {
     slug: "ffmpeg-shared-libs",
@@ -121,8 +109,6 @@ export const projects = [
     status: "maintained",
     created: "2024-08-18",
     updated: "2024-08-18",
-    releaseRepo: "johntheprime/ffmpeg_shared_libs",
-    releaseKind: "library",
   },
 ];
 

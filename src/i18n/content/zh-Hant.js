@@ -3,6 +3,7 @@ const zhHant = {
     home: "首頁",
     projects: "專案",
     tools: "工具",
+    downloads: "下載",
     about: "關於",
   },
   site: {
@@ -192,18 +193,33 @@ const zhHant = {
     lede: "不需要帳號，不上傳資料，也不經過伺服器。每個工具只做好一件事，資料始終留在你的裝置上。",
     webEyebrow: "線上工具",
     webTitle: "打開即用，無需安裝。",
-    downloadsEyebrow: "下載",
-    downloadsTitle: "可直接安裝的工具。",
-    downloadsBody:
-      "每個應用程式和擴充功能都直連到最新 GitHub Release，並列出主要檔案和可用的校驗檔案。",
-    developerEyebrow: "開發者下載",
-    developerTitle: "原生專案的建構產物。",
-    developerBody:
-      "預先編譯的函式庫和工具鏈，供其他專案連結使用，而不是裝成獨立應用程式。",
+    downloadsCtaEyebrow: "下載",
+    downloadsCtaTitle: "想安裝應用程式或擴充功能？",
+    downloadsCtaBody:
+      "應用程式、瀏覽器擴充功能和原生建構產物有獨立的下載頁面，安裝檔會在網站建置時從 GitHub 讀取最新 Release。",
+    downloadsCtaAction: "查看下載",
     privacyEyebrow: "隱私",
     privacyTitle: "你的輸入只留在這個分頁。",
     privacyBody:
       "產生器只呼叫瀏覽器 API。產生 QR code 或密碼的過程中，沒有後端、統計腳本或第三方請求。",
+  },
+  downloadsPage: {
+    eyebrow: "下載",
+    title: "可安裝的工具與建構產物。",
+    lede: "直接連到每個應用程式、瀏覽器擴充功能和原生函式庫的最新 GitHub Release。安裝檔會在網站建置時從 GitHub 取得，並列出主要檔案和可用的校驗檔案。",
+    installableEyebrow: "可安裝的工具",
+    installableTitle: "應用程式與瀏覽器擴充功能。",
+    installableBody:
+      "下載 Android 應用程式或 Chrome、Edge 擴充功能的發布檔案。如果專案還沒有打包好的版本，可以在 GitHub 上從原始碼建構。",
+    developerEyebrow: "開發者下載",
+    developerTitle: "原生專案的建構產物。",
+    developerBody:
+      "預先編譯的函式庫和工具鏈，供其他專案連結使用，而不是裝成獨立應用程式。",
+    sourceEyebrow: "原始碼",
+    sourceTitle: "每個下載都來自原創儲存庫。",
+    sourceBody:
+      "發布說明、校驗檔案和帶標籤的原始碼都在 GitHub 上。每個專案也有詳細頁面，說明它的用途和建構方式。",
+    sourceAction: "瀏覽專案",
   },
   aboutPage: {
     eyebrow: "關於",
@@ -526,9 +542,14 @@ const zhHant = {
         "精選原創開源專案：Android 應用程式、瀏覽器擴充功能、網頁服務與系統實驗。",
     },
     tools: {
-      title: "工具與下載 — QR code、密碼、瀏覽器擴充功能 | John",
+      title: "線上工具 — 在本地端運作的免費瀏覽器工具 | John",
       description:
-        "免費瀏覽器工具與直接下載：QR code 產生器、密碼產生器、Android 應用程式和 Chrome 擴充功能，全部本地端運作。",
+        "在瀏覽器分頁裡本地端運作的免費工具：QR code 產生器和密碼產生器，無需上傳、註冊或經過伺服器。",
+    },
+    downloads: {
+      title: "下載 — Android 應用程式、瀏覽器擴充功能與函式庫 | John",
+      description:
+        "來自最新 GitHub Release 的直接下載：PocketWeibo Android 應用程式、Chrome 與 Edge 擴充功能，以及預先編譯的 FFmpeg 共享函式庫。",
     },
     about: {
       title: "關於 John — 軟體工程師 | John",

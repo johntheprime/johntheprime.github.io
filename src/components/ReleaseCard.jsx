@@ -9,13 +9,11 @@ const PLATFORM_KEYS = {
   library: "platformLibrary",
 };
 
-export default function ReleaseCard({ project, compact = false }) {
+export default function ReleaseCard({ download, compact = false }) {
   const { locale, content } = useLocale();
-  const { release, primary, secondary } = getReleaseDetails(project);
-  const repoUrl = `https://github.com/${project.repo}`;
-  const platform =
-    content.ui[PLATFORM_KEYS[project.releaseKind]] ??
-    content.ui.categories[project.category];
+  const { release, primary, secondary } = getReleaseDetails(download);
+  const repoUrl = `https://github.com/${download.repo}`;
+  const platform = content.ui[PLATFORM_KEYS[download.kind]];
 
   return (
     <article
@@ -23,7 +21,7 @@ export default function ReleaseCard({ project, compact = false }) {
     >
       <div className="release-card__head">
         <div>
-          <h3>{project.name}</h3>
+          <h3>{download.name}</h3>
           <p className="release-card__meta">{platform}</p>
         </div>
         {release &&

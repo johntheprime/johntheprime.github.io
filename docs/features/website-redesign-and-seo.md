@@ -74,9 +74,10 @@ Only repositories created and owned by John (`johntheprime`) may appear on the s
 | `/projects/tender-crawler/` | Tender Crawler detail page |
 | `/projects/zpython/` | zpython detail page |
 | `/projects/ffmpeg-shared-libs/` | FFmpeg Shared Libs detail page |
-| `/tools/` | Tools index and downloads hub |
+| `/tools/` | Browser tools index |
 | `/tools/qr-generator/` | QR code generator |
 | `/tools/password-generator/` | Password generator |
+| `/downloads/` | Downloads |
 | `/about/` | About, skills, contact |
 | `/404.html` | Real 404 page with `noindex` |
 
@@ -229,13 +230,15 @@ SEO content:
 - FAQ: “Is this safe?”, “How are passwords generated?”, “How long should a password be?”.
 - `WebApplication` and `FAQPage` JSON-LD.
 
-### 7.3 Downloads hub (`/tools/`)
+### 7.3 Downloads page (`/downloads/`)
 
-Organize downloads into three sections:
+Organize downloads into two sections:
 
-1. **Web tools** — QR generator, password generator.
-2. **Installable tools** — PocketWeibo, YouTube Comments, Juejin Comments.
-3. **Developer downloads** — FFmpeg Shared Libs.
+1. **Installable tools** — PocketWeibo, YouTube Comments, Juejin Comments.
+2. **Developer downloads** — FFmpeg Shared Libs.
+
+Download entries live in `src/data/downloads.js`, independent of the project
+catalogue; project detail pages link to their download entry when one exists.
 
 Each release card shows:
 
@@ -348,7 +351,7 @@ Use a single `@graph` per page with stable `@id` values:
 - `Person`
 - `WebSite`
 - `ProfilePage` on `/about/`
-- `CollectionPage` + `ItemList` on `/projects/` and `/tools/`
+- `CollectionPage` + `ItemList` on `/projects/`, `/tools/`, and `/downloads/`
 - `SoftwareSourceCode` on project pages
 - `WebApplication` on tool pages
 - `FAQPage` on tool pages

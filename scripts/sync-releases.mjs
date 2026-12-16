@@ -1,15 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { projects } from "../src/data/projects.js";
+import { downloads } from "../src/data/downloads.js";
 import { getAssetKind } from "../src/lib/release-assets.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outputPath = resolve(here, "../src/data/releases.json");
 
-const repos = [
-  ...new Set(projects.map((project) => project.releaseRepo).filter(Boolean)),
-];
+const repos = [...new Set(downloads.map((download) => download.repo))];
 
 const token = process.env.GITHUB_TOKEN;
 const headers = {

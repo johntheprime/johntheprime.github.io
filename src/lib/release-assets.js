@@ -10,14 +10,14 @@ export function getAssetKind(name) {
   return "other";
 }
 
-export function pickPrimaryAsset(assets, releaseKind) {
+export function pickPrimaryAsset(assets, kind) {
   const preferredKinds = {
     app: ["apk"],
     extension: ["zip", "crx"],
     library: ["tarball", "zip"],
   };
 
-  const order = preferredKinds[releaseKind] ?? ["tarball", "zip", "apk"];
+  const order = preferredKinds[kind] ?? ["tarball", "zip", "apk"];
 
   for (const kind of order) {
     const match = assets.find((asset) => asset.kind === kind);

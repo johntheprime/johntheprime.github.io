@@ -1,9 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import ReleaseCard from "../components/ReleaseCard";
+import { getDownloadByProject } from "../data/downloads";
 import { getProjectBySlug, getRelatedProjects } from "../data/projects";
 import { localizeProject } from "../i18n";
 import { useLocale } from "../i18n/locale-context";
 import { formatDate } from "../lib/format";
+import { getRelease } from "../lib/releases";
 import NotFound from "./NotFound";
 
 export default function ProjectDetail() {
@@ -18,6 +20,8 @@ export default function ProjectDetail() {
   const localized = localizeProject(project, content);
   const related = getRelatedProjects(project);
   const repoUrl = `https://github.com/${project.repo}`;
+  const download = getDownloadByProject(project.slug);
+  const hasRelease = Boolean(download && getRelease(download.repo));
 
   return (
     <div className="container project-detail">
@@ -101,10 +105,10 @@ export default function ProjectDetail() {
               >
                 {content.ui.sourceOnGithub}
               </a>
-              {project.releaseRepo && (
+              {hasRelease && (
                 <a
                   className="button button--ghost"
-                  href={`https://github.com/${project.releaseRepo}/releases`}
+                  href={`https://github.com/${download.repo}/releases`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -130,7 +134,7 @@ export default function ProjectDetail() {
         </aside>
       </div>
 
-      {project.releaseKind && (
+      {download && (
         <section className="section">
           <div className="section-head">
             <div>
@@ -140,7 +144,7 @@ export default function ProjectDetail() {
             </div>
           </div>
           <div className="release-grid">
-            <ReleaseCard project={project} />
+            <ReleaseCard download={download} />
           </div>
         </section>
       )}

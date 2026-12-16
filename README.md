@@ -38,7 +38,7 @@ served from `/<locale>/`:
 | Deutsch (German) | `/de/` |
 | Español (Spanish) | `/es/` |
 
-That is 13 pages × 7 locales = 91 pre-rendered routes. All copy lives in
+That is 14 pages × 7 locales = 98 pre-rendered routes. All copy lives in
 `src/i18n/content/<locale>.js`; structural data stays in `src/data/`. A parity
 test fails the build if any locale drifts from the English structure.
 
@@ -52,9 +52,10 @@ Every base path below also exists under each locale prefix (for example
 | `/` | Home |
 | `/projects/` | Project index |
 | `/projects/<slug>/` | Project detail |
-| `/tools/` | Tools and downloads hub |
+| `/tools/` | Browser tools index |
 | `/tools/qr-generator/` | QR code generator |
 | `/tools/password-generator/` | Password generator |
+| `/downloads/` | Downloads |
 | `/about/` | About |
 | `/404.html` | Not found |
 
@@ -92,8 +93,9 @@ Search engines receive complete HTML with the correct `html lang`, canonical URL
 npm run sync:releases
 ```
 
-- The script queries `/releases?per_page=10` for every project with a `releaseRepo`.
+- The script queries `/releases?per_page=10` for every entry in `src/data/downloads.js`.
 - It prefers the newest stable release and falls back to the newest pre-release.
+- Downloads are listed in `src/data/downloads.js`, independent of the project catalogue.
 - If the API fails, the committed JSON is kept and the build continues.
 - The browser never calls the GitHub API.
 

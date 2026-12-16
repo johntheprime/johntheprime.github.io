@@ -13,6 +13,7 @@ export const site = {
     { key: "home", path: "/" },
     { key: "projects", path: "/projects/" },
     { key: "tools", path: "/tools/" },
+    { key: "downloads", path: "/downloads/" },
     { key: "about", path: "/about/" },
   ],
   skills: [

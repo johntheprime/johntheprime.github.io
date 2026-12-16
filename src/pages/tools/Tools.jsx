@@ -1,17 +1,8 @@
 import { Link } from "react-router-dom";
 import ToolCard from "../../components/ToolCard";
-import ReleaseCard from "../../components/ReleaseCard";
-import { projects } from "../../data/projects";
 import { tools } from "../../data/tools";
 import { localizeTool } from "../../i18n";
 import { useLocale } from "../../i18n/locale-context";
-import {
-  getDeveloperDownloads,
-  getDownloadTools,
-} from "../../lib/releases";
-
-const installableTools = getDownloadTools(projects);
-const developerDownloads = getDeveloperDownloads(projects);
 
 export default function Tools() {
   const { content, path } = useLocale();
@@ -41,34 +32,17 @@ export default function Tools() {
       </section>
 
       <section className="section">
-        <div className="section-head">
+        <div className="cta-panel">
           <div>
-            <p className="eyebrow">{copy.downloadsEyebrow}</p>
-            <h2>{copy.downloadsTitle}</h2>
-            <p>{copy.downloadsBody}</p>
+            <p className="eyebrow">{copy.downloadsCtaEyebrow}</p>
+            <h2>{copy.downloadsCtaTitle}</h2>
+            <p>{copy.downloadsCtaBody}</p>
           </div>
-        </div>
-
-        <div className="release-grid">
-          {installableTools.map((project) => (
-            <ReleaseCard project={project} key={project.slug} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <p className="eyebrow">{copy.developerEyebrow}</p>
-            <h2>{copy.developerTitle}</h2>
-            <p>{copy.developerBody}</p>
+          <div className="cta-panel__actions">
+            <Link className="button button--primary" to={path("/downloads/")}>
+              {copy.downloadsCtaAction}
+            </Link>
           </div>
-        </div>
-
-        <div className="release-grid">
-          {developerDownloads.map((project) => (
-            <ReleaseCard project={project} key={project.slug} />
-          ))}
         </div>
       </section>
 

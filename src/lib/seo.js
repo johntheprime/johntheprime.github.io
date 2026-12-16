@@ -1,3 +1,4 @@
+import { downloads } from "../data/downloads";
 import { projects } from "../data/projects";
 import { site } from "../data/site";
 import { tools } from "../data/tools";
@@ -196,6 +197,33 @@ function buildLocaleRoutes(locale) {
     });
   });
 
+  const downloadsPath = p("/downloads/");
+  const downloadsRoute = pageMetadata({
+    locale,
+    basePath: "/downloads/",
+    title: content.seo.downloads.title,
+    description: content.seo.downloads.description,
+    priority: 0.8,
+    jsonLd: buildGraph([
+      ...baseNodes,
+      collectionPageNode(
+        downloadsPath,
+        content.downloadsPage.eyebrow,
+        content.downloadsPage.lede,
+        downloads.map((download) => ({
+          name: download.name,
+          path: download.projectSlug
+            ? p(`/projects/${download.projectSlug}/`)
+            : downloadsPath,
+        })),
+      ),
+      breadcrumbNode(absoluteUrl(downloadsPath), [
+        { name: content.nav.home, path: p("/") },
+        { name: content.nav.downloads, path: downloadsPath },
+      ]),
+    ]),
+  });
+
   const aboutPath = p("/about/");
   const aboutRoute = pageMetadata({
     locale,
@@ -223,6 +251,7 @@ function buildLocaleRoutes(locale) {
     ...projectRoutes,
     toolsRoute,
     ...toolRoutes,
+    downloadsRoute,
     aboutRoute,
   ];
 }

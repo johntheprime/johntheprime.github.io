@@ -35,7 +35,7 @@ people can pick the language they read from the list itself.
 
 ## 3. Routes
 
-The 13 base pages are generated once per locale:
+The 14 base pages are generated once per locale:
 
 | Base page | English | Localized |
 |---|---|---|
@@ -45,9 +45,10 @@ The 13 base pages are generated once per locale:
 | Tools | `/tools/` | `/<locale>/tools/` |
 | QR generator | `/tools/qr-generator/` | `/<locale>/tools/qr-generator/` |
 | Password generator | `/tools/password-generator/` | `/<locale>/tools/password-generator/` |
+| Downloads | `/downloads/` | `/<locale>/downloads/` |
 | About | `/about/` | `/<locale>/about/` |
 
-13 × 7 = **91 indexable routes**. Unknown prefixed paths render a localized
+14 × 7 = **98 indexable routes**. Unknown prefixed paths render a localized
 not-found page with `noindex`.
 
 ## 4. Architecture

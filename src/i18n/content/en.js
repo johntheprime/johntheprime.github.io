@@ -3,6 +3,7 @@ const en = {
     home: "Home",
     projects: "Projects",
     tools: "Tools",
+    downloads: "Downloads",
     about: "About",
   },
   site: {
@@ -193,18 +194,33 @@ const en = {
     lede: "No accounts, no uploads, and no server round-trips. These tools are built to do one job and keep your data on your device.",
     webEyebrow: "Web tools",
     webTitle: "Open and use, no install required.",
-    downloadsEyebrow: "Downloads",
-    downloadsTitle: "Installable tools.",
-    downloadsBody:
-      "Direct links to the latest GitHub Release for each app and extension, with the primary asset and checksums where available.",
-    developerEyebrow: "Developer downloads",
-    developerTitle: "Build artifacts for native projects.",
-    developerBody:
-      "Prebuilt libraries and toolchains that are meant to be linked into other projects, not installed as an app.",
+    downloadsCtaEyebrow: "Downloads",
+    downloadsCtaTitle: "Looking for an app or extension to install?",
+    downloadsCtaBody:
+      "Apps, browser extensions, and native build artifacts have their own page, with the latest release files pulled from GitHub at build time.",
+    downloadsCtaAction: "Open downloads",
     privacyEyebrow: "Privacy",
     privacyTitle: "Your input stays in the tab.",
     privacyBody:
       "The generators use browser APIs only. There is no backend, analytics, or third-party request involved in creating a QR code or a password.",
+  },
+  downloadsPage: {
+    eyebrow: "Downloads",
+    title: "Installable tools and build artifacts.",
+    lede: "Direct links to the latest GitHub Release for each app, browser extension, and native library. Release files are pulled from GitHub when this site is built, with the primary file and checksums where available.",
+    installableEyebrow: "Installable tools",
+    installableTitle: "Apps and browser extensions.",
+    installableBody:
+      "Download the release file for an Android app or a Chrome and Edge extension. If a project has no packaged release yet, build it from source on GitHub.",
+    developerEyebrow: "Developer downloads",
+    developerTitle: "Build artifacts for native projects.",
+    developerBody:
+      "Prebuilt libraries and toolchains that are meant to be linked into other projects, not installed as an app.",
+    sourceEyebrow: "Source",
+    sourceTitle: "Every download comes from an original repository.",
+    sourceBody:
+      "Release notes, checksums, and tagged source live on GitHub. Each project also has a detail page covering what it does and how it is built.",
+    sourceAction: "Browse projects",
   },
   aboutPage: {
     eyebrow: "About",
@@ -539,9 +555,14 @@ const en = {
         "A curated showcase of original open-source projects: Android apps, browser extensions, web services, and systems experiments.",
     },
     tools: {
-      title: "Tools & Downloads — QR, Password, Browser Extensions | John",
+      title: "Web Tools — Free Browser Utilities That Run Locally | John",
       description:
-        "Free browser tools and direct downloads: QR code generator, password generator, Android apps, and Chrome extensions. Everything runs locally.",
+        "Free browser tools that run locally in your tab: a QR code generator and a password generator, with no uploads, accounts, or server round-trips.",
+    },
+    downloads: {
+      title: "Downloads — Android Apps, Browser Extensions & Libraries | John",
+      description:
+        "Direct downloads from the latest GitHub Releases: the PocketWeibo Android app, Chrome and Edge extensions, and prebuilt FFmpeg shared libraries.",
     },
     about: {
       title: "About John — Software Engineer | John",

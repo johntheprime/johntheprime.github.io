@@ -3,6 +3,7 @@ const zhHans = {
     home: "首页",
     projects: "项目",
     tools: "工具",
+    downloads: "下载",
     about: "关于",
   },
   site: {
@@ -192,18 +193,33 @@ const zhHans = {
     lede: "不需要账号，不上传数据，也不经过服务器。每个工具只做好一件事，数据始终留在你的设备上。",
     webEyebrow: "在线工具",
     webTitle: "打开即用，无需安装。",
-    downloadsEyebrow: "下载",
-    downloadsTitle: "可直接安装的工具。",
-    downloadsBody:
-      "每个应用和扩展都直链到最新 GitHub Release，并列出主要文件和可用的校验文件。",
-    developerEyebrow: "开发者下载",
-    developerTitle: "原生项目的构建产物。",
-    developerBody:
-      "预编译的库和工具链，供其他项目链接使用，而不是装成独立应用。",
+    downloadsCtaEyebrow: "下载",
+    downloadsCtaTitle: "想安装应用或扩展？",
+    downloadsCtaBody:
+      "应用、浏览器扩展和原生构建产物有单独的下载页面，安装包在构建站点时从 GitHub 读取最新 Release。",
+    downloadsCtaAction: "查看下载",
     privacyEyebrow: "隐私",
     privacyTitle: "你的输入只留在这个标签页。",
     privacyBody:
       "生成器只调用浏览器 API。生成二维码或密码的过程中，没有后端、统计脚本或第三方请求。",
+  },
+  downloadsPage: {
+    eyebrow: "下载",
+    title: "可安装的工具与构建产物。",
+    lede: "直接链接到每个应用、浏览器扩展和原生库的最新 GitHub Release。安装包在站点构建时从 GitHub 拉取，并列出主要文件和可用的校验文件。",
+    installableEyebrow: "可安装的工具",
+    installableTitle: "应用与浏览器扩展。",
+    installableBody:
+      "下载 Android 应用或 Chrome、Edge 扩展的发布文件。如果项目还没有打包好的版本，可以在 GitHub 上从源码构建。",
+    developerEyebrow: "开发者下载",
+    developerTitle: "原生项目的构建产物。",
+    developerBody:
+      "预编译的库和工具链，供其他项目链接使用，而不是装成独立应用。",
+    sourceEyebrow: "源码",
+    sourceTitle: "每个下载都来自原创仓库。",
+    sourceBody:
+      "发布说明、校验文件和带标签的源码都在 GitHub 上。每个项目还有详情页，介绍它的用途和构建方式。",
+    sourceAction: "浏览项目",
   },
   aboutPage: {
     eyebrow: "关于",
@@ -526,9 +542,14 @@ const zhHans = {
         "精选原创开源项目：Android 应用、浏览器扩展、Web 服务与系统实验。",
     },
     tools: {
-      title: "工具与下载 — 二维码、密码、浏览器扩展 | John",
+      title: "在线工具 — 在本地运行的免费浏览器工具 | John",
       description:
-        "免费浏览器工具与直接下载：二维码生成器、密码生成器、Android 应用和 Chrome 扩展，全部本地运行。",
+        "在浏览器标签页里本地运行的免费浏览器工具：二维码生成器和密码生成器，无需上传、注册或经过服务器。",
+    },
+    downloads: {
+      title: "下载 — Android 应用、浏览器扩展与库 | John",
+      description:
+        "来自最新 GitHub Release 的直接下载：PocketWeibo Android 应用、Chrome 与 Edge 扩展，以及预编译的 FFmpeg 共享库。",
     },
     about: {
       title: "关于 John — 软件工程师 | John",

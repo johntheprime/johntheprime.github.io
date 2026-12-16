@@ -7,7 +7,7 @@ import {
   getStaticPaths,
 } from "./seo";
 
-const routeCount = 13 * locales.length;
+const routeCount = 14 * locales.length;
 
 describe("prerender routes", () => {
   const routes = getPrerenderRoutes();
@@ -23,6 +23,8 @@ describe("prerender routes", () => {
     expect(routes.map((route) => route.path)).toContain(
       "/fr/tools/password-generator/",
     );
+    expect(routes.map((route) => route.path)).toContain("/downloads/");
+    expect(routes.map((route) => route.path)).toContain("/de/downloads/");
     expect(routes.map((route) => route.path)).toContain("/es/about/");
   });
 

@@ -3,6 +3,7 @@ const it = {
     home: "Home",
     projects: "Progetti",
     tools: "Strumenti",
+    downloads: "Download",
     about: "Chi sono",
   },
   site: {
@@ -199,18 +200,33 @@ const it = {
     lede: "Niente account, niente upload e nessun passaggio da un server. Ogni strumento fa una sola cosa e tiene i tuoi dati sul dispositivo.",
     webEyebrow: "Strumenti web",
     webTitle: "Apri e usa, senza installare nulla.",
-    downloadsEyebrow: "Download",
-    downloadsTitle: "Strumenti installabili.",
-    downloadsBody:
-      "Link diretti all'ultima GitHub Release di ogni app ed estensione, con il file principale e i checksum quando disponibili.",
-    developerEyebrow: "Download per sviluppatori",
-    developerTitle: "Artefatti di build per progetti nativi.",
-    developerBody:
-      "Librerie e toolchain precompilate, pensate per essere collegate ad altri progetti più che installate come app.",
+    downloadsCtaEyebrow: "Download",
+    downloadsCtaTitle: "Cerchi un'app o un'estensione da installare?",
+    downloadsCtaBody:
+      "App, estensioni del browser e artefatti nativi hanno una pagina dedicata, con gli ultimi file di release letti da GitHub al momento della build.",
+    downloadsCtaAction: "Apri i download",
     privacyEyebrow: "Privacy",
     privacyTitle: "Quello che scrivi resta nella scheda.",
     privacyBody:
       "I generatori usano solo API del browser. Nessun server, strumento di analisi o richiesta di terze parti interviene nella creazione di un QR code o di una password.",
+  },
+  downloadsPage: {
+    eyebrow: "Download",
+    title: "Strumenti installabili e artefatti di build.",
+    lede: "Link diretti all'ultima GitHub Release di ogni app, estensione del browser e libreria nativa. I file vengono letti da GitHub durante la build del sito, con il file principale e i checksum quando disponibili.",
+    installableEyebrow: "Strumenti installabili",
+    installableTitle: "App ed estensioni del browser.",
+    installableBody:
+      "Scarica il file di release di un'app Android o di un'estensione per Chrome ed Edge. Se un progetto non ha ancora una release pacchettizzata, compilalo dai sorgenti su GitHub.",
+    developerEyebrow: "Download per sviluppatori",
+    developerTitle: "Artefatti di build per progetti nativi.",
+    developerBody:
+      "Librerie e toolchain precompilate, pensate per essere collegate ad altri progetti più che installate come app.",
+    sourceEyebrow: "Codice sorgente",
+    sourceTitle: "Ogni download proviene da un repository originale.",
+    sourceBody:
+      "Note di rilascio, checksum e sorgenti con tag sono su GitHub. Ogni progetto ha anche una pagina di dettaglio su cosa fa e come viene compilato.",
+    sourceAction: "Sfoglia i progetti",
   },
   aboutPage: {
     eyebrow: "Chi sono",
@@ -543,9 +559,14 @@ const it = {
         "Una selezione di progetti open source originali: app Android, estensioni per browser, servizi web ed esperimenti di sistema.",
     },
     tools: {
-      title: "Strumenti e download — QR code, password, estensioni | John",
+      title: "Strumenti web — utility gratuite eseguite in locale | John",
       description:
-        "Strumenti gratuiti nel browser e download diretti: generatore di codici QR, generatore di password, app Android ed estensioni Chrome. Tutto funziona in locale.",
+        "Strumenti gratuiti eseguiti in locale nella scheda: generatore di codici QR e generatore di password, senza upload, account né passaggi da un server.",
+    },
+    downloads: {
+      title: "Download — app Android, estensioni e librerie | John",
+      description:
+        "Download diretti dalle ultime GitHub Release: l'app Android PocketWeibo, le estensioni Chrome ed Edge e le librerie condivise FFmpeg precompilate.",
     },
     about: {
       title: "Chi è John — Ingegnere del software | John",

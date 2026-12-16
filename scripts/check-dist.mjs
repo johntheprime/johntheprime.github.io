@@ -9,7 +9,7 @@ import {
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
-const expectedPages = 13 * locales.length;
+const expectedPages = 14 * locales.length;
 const expectedAlternates = locales.length + 1;
 
 function fail(message) {

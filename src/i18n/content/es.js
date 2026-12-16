@@ -3,6 +3,7 @@ const es = {
     home: "Inicio",
     projects: "Proyectos",
     tools: "Herramientas",
+    downloads: "Descargas",
     about: "Sobre mí",
   },
   site: {
@@ -198,18 +199,33 @@ const es = {
     lede: "Sin cuentas, sin subidas y sin pasar por un servidor. Cada herramienta hace una sola cosa y mantiene tus datos en tu dispositivo.",
     webEyebrow: "Herramientas web",
     webTitle: "Abre y usa, sin instalar nada.",
-    downloadsEyebrow: "Descargas",
-    downloadsTitle: "Herramientas instalables.",
-    downloadsBody:
-      "Enlaces directos a la última GitHub Release de cada aplicación y extensión, con el archivo principal y las sumas de comprobación cuando están disponibles.",
-    developerEyebrow: "Descargas para desarrolladores",
-    developerTitle: "Artefactos de compilación para proyectos nativos.",
-    developerBody:
-      "Bibliotecas y toolchains precompiladas, pensadas para enlazarse en otros proyectos más que para instalarse como aplicación.",
+    downloadsCtaEyebrow: "Descargas",
+    downloadsCtaTitle: "¿Buscas una aplicación o extensión para instalar?",
+    downloadsCtaBody:
+      "Las aplicaciones, extensiones de navegador y artefactos nativos tienen su propia página, con los últimos archivos de release obtenidos de GitHub durante la compilación.",
+    downloadsCtaAction: "Abrir descargas",
     privacyEyebrow: "Privacidad",
     privacyTitle: "Lo que escribes se queda en la pestaña.",
     privacyBody:
       "Los generadores solo usan API del navegador. En la creación de un código QR o una contraseña no interviene ningún servidor, herramienta de analítica ni petición a terceros.",
+  },
+  downloadsPage: {
+    eyebrow: "Descargas",
+    title: "Herramientas instalables y artefactos de compilación.",
+    lede: "Enlaces directos a la última GitHub Release de cada aplicación, extensión de navegador y biblioteca nativa. Los archivos se obtienen de GitHub al compilar el sitio, con el archivo principal y las sumas de comprobación cuando están disponibles.",
+    installableEyebrow: "Herramientas instalables",
+    installableTitle: "Aplicaciones y extensiones de navegador.",
+    installableBody:
+      "Descarga el archivo de release de una aplicación Android o de una extensión para Chrome y Edge. Si un proyecto aún no tiene un release empaquetado, compílalo desde el código fuente en GitHub.",
+    developerEyebrow: "Descargas para desarrolladores",
+    developerTitle: "Artefactos de compilación para proyectos nativos.",
+    developerBody:
+      "Bibliotecas y toolchains precompiladas, pensadas para enlazarse en otros proyectos más que para instalarse como aplicación.",
+    sourceEyebrow: "Código fuente",
+    sourceTitle: "Cada descarga procede de un repositorio original.",
+    sourceBody:
+      "Las notas de versión, las sumas de comprobación y el código etiquetado están en GitHub. Cada proyecto tiene además una página de detalle sobre qué hace y cómo se compila.",
+    sourceAction: "Ver proyectos",
   },
   aboutPage: {
     eyebrow: "Sobre mí",
@@ -544,9 +560,14 @@ const es = {
         "Una selección de proyectos open source originales: aplicaciones Android, extensiones de navegador, servicios web y experimentos de sistemas.",
     },
     tools: {
-      title: "Herramientas y descargas — QR, contraseñas, extensiones | John",
+      title: "Herramientas web — utilidades gratuitas que se ejecutan en local | John",
       description:
-        "Herramientas gratuitas en el navegador y descargas directas: generador de códigos QR, generador de contraseñas, aplicaciones Android y extensiones de Chrome. Todo funciona en local.",
+        "Herramientas gratuitas que se ejecutan en local en tu pestaña: generador de códigos QR y generador de contraseñas, sin subidas, cuentas ni peticiones al servidor.",
+    },
+    downloads: {
+      title: "Descargas — aplicaciones Android, extensiones y bibliotecas | John",
+      description:
+        "Descargas directas desde las últimas GitHub Releases: la aplicación Android PocketWeibo, extensiones de Chrome y Edge y bibliotecas compartidas de FFmpeg precompiladas.",
     },
     about: {
       title: "Sobre John — Ingeniero de software | John",

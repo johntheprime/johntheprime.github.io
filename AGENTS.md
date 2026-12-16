@@ -32,7 +32,7 @@ The site is intentionally not a blog at this stage. The previous blog section is
 - **Package manager:** npm.
 - **Primary content:** structural data in `src/data/`; translatable copy in `src/i18n/content/`.
 - **Locales:** `en` (default, unprefixed), `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`, `es` (prefixed with `/<locale>/`).
-- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/about/`, repeated under every locale prefix.
+- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/downloads/`, `/about/`, repeated under every locale prefix.
 - **No backend.** All tools run locally in the browser.
 - **Architecture:** see [`docs/architecture.md`](docs/architecture.md).
 - **Feature spec:** see [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md).
@@ -235,7 +235,7 @@ Search engine visibility depends on complete HTML being present before JavaScrip
 1. Run `vite build` for the client bundle.
 2. Run `vite build --ssr src/entry-server.jsx` into `dist-ssr/`.
 3. Run `node scripts/prerender.mjs`.
-4. Produce nested `dist/<route>/index.html` files for every locale (91 pages).
+4. Produce nested `dist/<route>/index.html` files for every locale (98 pages).
 5. Generate `dist/sitemap.xml` with `xhtml:link` locale alternates.
 6. Generate `dist/404.html`.
 7. Copy `robots.txt`, `favicon.svg`, `manifest.webmanifest`, and `.nojekyll` from `public/`.
@@ -292,10 +292,12 @@ When adding a route:
 
 ### 5.6 Release data
 
-The Tools page and project pages show the latest GitHub Release.
+The Downloads page and project pages show the latest GitHub Release.
 
+- `src/data/downloads.js` is the authoritative list of distributables: repo, kind, section, and optional project link.
+- Project records in `src/data/projects.js` carry no release fields.
 - Run `npm run sync:releases` manually or during CI.
-- The script queries GitHub Releases and writes `src/data/releases.json`.
+- The script queries GitHub Releases and writes `src/data/releases.json`, keyed by repository.
 - Use `GITHUB_TOKEN` in CI to avoid low rate limits.
 - Prefer the newest non-prerelease; fall back to the newest pre-release and label it.
 - Do not use `/releases/latest` alone because it excludes pre-releases.
@@ -367,7 +369,7 @@ After a new app/extension release:
 3. Commit the updated data.
 4. Deploy.
 
-Release cards must show version, date, file size, channel, primary asset, secondary assets, and a release-notes link. Never render a button for a missing asset.
+Release cards must show version, date, file size, channel, primary asset, secondary assets, and a release-notes link. Never render a button for a missing asset. A new distributable is added to `src/data/downloads.js`, not to the project catalogue.
 
 ### 6.3 Search engine submission
 
@@ -441,10 +443,10 @@ docs/features/                 Feature documents
 docs/archive/blogs/            Archived blog posts, not linked from the site
 public/                        robots.txt, favicon.svg, manifest, .nojekyll
 scripts/prerender.mjs          Static route generation, localized head, sitemap
-scripts/check-dist.mjs         Dist validation (91 pages, hreflang, assets)
+scripts/check-dist.mjs         Dist validation (98 pages, hreflang, assets)
 scripts/sync-releases.mjs      GitHub Releases metadata sync
 scripts/sync-stars.mjs         GitHub starred-repository snapshot sync
-src/data/                      Site, project, tool, release, and star data
+src/data/                      Site, project, tool, download, release, and star data
 src/i18n/                      Locale registry, context, and localized copy
 src/i18n/content/              One dictionary per locale
 src/lib/                       SEO, structured-data, and pure logic helpers
@@ -508,6 +510,14 @@ Then:
 6. Ensure the widget works without sending data to a server and localize any generated messages via stable codes/keys.
 7. Add the tool card to `/tools/`.
 8. Add the URL to the sitemap for every locale.
+
+### 10.2.1 Add a download
+
+1. Add an entry to `src/data/downloads.js` with slug, repo, kind (`app`, `extension`, or `library`), section (`installable` or `developer`), name, and optional `projectSlug`.
+2. Ensure `src/data/releases.json` contains release metadata for the repository (run `npm run sync:releases`).
+3. Do not add release fields to `src/data/projects.js`.
+4. Run `npm run test`; `src/data/downloads.test.js` checks unique slugs and repositories, known kinds and sections, and project links.
+5. Run `npm run build` and confirm `dist/downloads/index.html` lists the card.
 
 ### 10.3 Add a route
 
@@ -580,7 +590,7 @@ npm run preview
 Verify:
 
 - Every route returns 200 in `dist`.
-- All 91 localized pages exist (`npm run check:dist`).
+- All 98 localized pages exist (`npm run check:dist`).
 - `/404.html` exists and contains `noindex`.
 - Raw HTML contains project and tool text in every locale.
 - The Projects page contains the recent-stars section, and the snapshot excludes forks, archived repos, and this website.

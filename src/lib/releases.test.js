@@ -1,16 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { projects } from "../data/projects";
-import {
-  getDownloadTools,
-  getRelease,
-  getReleaseDetails,
-} from "./releases";
+import { getDownloadBySlug } from "../data/downloads";
+import { getRelease, getReleaseDetails } from "./releases";
 
-const pocketWeibo = projects.find((project) => project.slug === "pocket-weibo");
-const youtube = projects.find(
-  (project) => project.slug === "youtube-comments",
-);
-const juejin = projects.find((project) => project.slug === "juejin-comments");
+const pocketWeibo = getDownloadBySlug("pocket-weibo");
+const youtube = getDownloadBySlug("youtube-comments");
+const juejin = getDownloadBySlug("juejin-comments");
 
 describe("release lookup", () => {
   it("returns the committed latest release", () => {
@@ -35,22 +29,22 @@ describe("release lookup", () => {
     expect(secondary.map((asset) => asset.kind)).toContain("checksum");
   });
 
-  it("handles a source-only extension", () => {
+  it("handles a download without a packaged release", () => {
     expect(getReleaseDetails(juejin)).toEqual({
       release: null,
       primary: null,
       secondary: [],
     });
   });
-});
 
-describe("download grouping", () => {
-  it("groups apps and extensions as installable tools", () => {
-    const names = getDownloadTools(projects).map((project) => project.name);
-    expect(names).toEqual([
-      "PocketWeibo",
-      "YouTube Comments Downloader",
-      "Juejin Comment Exporter",
-    ]);
+  it("does not depend on the project catalogue", () => {
+    const standalone = {
+      slug: "standalone",
+      name: "Standalone",
+      repo: "johntheprime/pocket_weibo",
+      kind: "app",
+    };
+
+    expect(getReleaseDetails(standalone).primary?.kind).toBe("apk");
   });
 });

@@ -3,6 +3,7 @@ const fr = {
     home: "Accueil",
     projects: "Projets",
     tools: "Outils",
+    downloads: "Téléchargements",
     about: "À propos",
   },
   site: {
@@ -199,18 +200,34 @@ const fr = {
     lede: "Pas de compte, pas d'envoi, pas d'aller-retour serveur. Chaque outil fait une seule chose et garde vos données sur votre appareil.",
     webEyebrow: "Outils web",
     webTitle: "Ouvrez, utilisez, sans installation.",
-    downloadsEyebrow: "Téléchargements",
-    downloadsTitle: "Outils installables.",
-    downloadsBody:
-      "Des liens directs vers la dernière GitHub Release de chaque application et extension, avec le fichier principal et les sommes de contrôle lorsqu'elles existent.",
-    developerEyebrow: "Téléchargements pour développeurs",
-    developerTitle: "Artefacts de build pour projets natifs.",
-    developerBody:
-      "Des bibliothèques et chaînes d'outils précompilées, destinées à être liées à d'autres projets plutôt qu'installées comme une application.",
+    downloadsCtaEyebrow: "Téléchargements",
+    downloadsCtaTitle:
+      "Vous cherchez une application ou une extension à installer\u00A0?",
+    downloadsCtaBody:
+      "Les applications, extensions de navigateur et artefacts natifs ont leur propre page, avec les derniers fichiers de release récupérés depuis GitHub au moment du build.",
+    downloadsCtaAction: "Ouvrir les téléchargements",
     privacyEyebrow: "Confidentialité",
     privacyTitle: "Vos saisies restent dans l'onglet.",
     privacyBody:
       "Les générateurs n'utilisent que les API du navigateur. Aucun serveur, outil de mesure ou requête tierce n'intervient dans la création d'un QR code ou d'un mot de passe.",
+  },
+  downloadsPage: {
+    eyebrow: "Téléchargements",
+    title: "Outils installables et artefacts de build.",
+    lede: "Liens directs vers la dernière GitHub Release de chaque application, extension de navigateur et bibliothèque native. Les fichiers sont récupérés depuis GitHub lors du build du site, avec le fichier principal et les sommes de contrôle lorsqu'elles existent.",
+    installableEyebrow: "Outils installables",
+    installableTitle: "Applications et extensions de navigateur.",
+    installableBody:
+      "Téléchargez le fichier de release d'une application Android ou d'une extension Chrome et Edge. Si un projet n'a pas encore de release packagée, compilez-le depuis les sources sur GitHub.",
+    developerEyebrow: "Téléchargements pour développeurs",
+    developerTitle: "Artefacts de build pour projets natifs.",
+    developerBody:
+      "Des bibliothèques et chaînes d'outils précompilées, destinées à être liées à d'autres projets plutôt qu'installées comme une application.",
+    sourceEyebrow: "Sources",
+    sourceTitle: "Chaque téléchargement provient d'un dépôt original.",
+    sourceBody:
+      "Notes de release, sommes de contrôle et sources étiquetées sont sur GitHub. Chaque projet a aussi une page détaillée qui explique son rôle et sa construction.",
+    sourceAction: "Voir les projets",
   },
   aboutPage: {
     eyebrow: "À propos",
@@ -546,10 +563,15 @@ const fr = {
         "Une sélection de projets open source originaux\u00A0: applications Android, extensions de navigateur, services web et expérimentations systèmes.",
     },
     tools: {
-      title:
-        "Outils et téléchargements — QR code, mots de passe, extensions | John",
+      title: "Outils web — utilitaires gratuits exécutés en local | John",
       description:
-        "Outils gratuits dans le navigateur et téléchargements directs\u00A0: générateur de QR code, générateur de mots de passe, applications Android et extensions Chrome. Tout fonctionne en local.",
+        "Outils gratuits exécutés localement dans votre onglet\u00A0: générateur de QR code et générateur de mots de passe, sans envoi, compte ni aller-retour serveur.",
+    },
+    downloads: {
+      title:
+        "Téléchargements — applications Android, extensions et bibliothèques | John",
+      description:
+        "Téléchargements directs depuis les dernières GitHub Releases\u00A0: l'application Android PocketWeibo, les extensions Chrome et Edge et les bibliothèques partagées FFmpeg précompilées.",
     },
     about: {
       title: "À propos de John — Ingénieur logiciel | John",

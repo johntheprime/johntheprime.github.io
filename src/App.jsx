@@ -8,6 +8,7 @@ import LocaleProvider from "./i18n/LocaleProvider";
 import { useLocale } from "./i18n/locale-context";
 import { localizePath, locales } from "./i18n/locales";
 import About from "./pages/About";
+import Downloads from "./pages/Downloads";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import ProjectDetail from "./pages/ProjectDetail";
@@ -24,6 +25,7 @@ const pageRoutes = [
   { path: "/tools", Component: Tools },
   { path: "/tools/qr-generator", Component: QRGenerator },
   { path: "/tools/password-generator", Component: PasswordGenerator },
+  { path: "/downloads", Component: Downloads },
   { path: "/about", Component: About },
 ];
 

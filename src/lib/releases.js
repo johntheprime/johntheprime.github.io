@@ -9,29 +9,23 @@ export function getRelease(repo) {
   return releasesData[repo] ?? null;
 }
 
-export function getReleaseDetails(project) {
-  const release = getRelease(project.releaseRepo);
+/**
+ * Resolves the release metadata for one entry from `src/data/downloads.js`.
+ * The download supplies the repository and artifact kind; the release data
+ * supplies the assets. Nothing here reads the project catalogue.
+ */
+export function getReleaseDetails(download) {
+  const release = getRelease(download?.repo);
 
   if (!release) {
     return { release: null, primary: null, secondary: [] };
   }
 
-  const primary = pickPrimaryAsset(release.assets, project.releaseKind);
+  const primary = pickPrimaryAsset(release.assets, download.kind);
 
   return {
     release,
     primary,
     secondary: getSecondaryAssets(release.assets, primary),
   };
-}
-
-export function getDownloadTools(projects) {
-  return projects.filter(
-    (project) =>
-      project.releaseKind === "app" || project.releaseKind === "extension",
-  );
-}
-
-export function getDeveloperDownloads(projects) {
-  return projects.filter((project) => project.releaseKind === "library");
 }
