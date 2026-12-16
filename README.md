@@ -10,6 +10,7 @@ Live site: **https://johntheprime.github.io/**
 - Privacy-friendly browser tools that run entirely on the device:
   - QR code generator with SVG and PNG export.
   - Password generator backed by `crypto.getRandomValues`.
+  - Image compressor and converter with crop and text overlay.
 - Direct download cards for the latest GitHub Release of each app, extension, and build artifact.
 - The full site in seven languages, with pre-rendered HTML, per-locale metadata, hreflang, structured data, and one localized sitemap.
 
@@ -38,7 +39,7 @@ served from `/<locale>/`:
 | Deutsch (German) | `/de/` |
 | Español (Spanish) | `/es/` |
 
-That is 14 pages × 7 locales = 98 pre-rendered routes. All copy lives in
+That is 15 pages × 7 locales = 105 pre-rendered routes. All copy lives in
 `src/i18n/content/<locale>.js`; structural data stays in `src/data/`. A parity
 test fails the build if any locale drifts from the English structure.
 
@@ -55,6 +56,7 @@ Every base path below also exists under each locale prefix (for example
 | `/tools/` | Browser tools index |
 | `/tools/qr-generator/` | QR code generator |
 | `/tools/password-generator/` | Password generator |
+| `/tools/image-compressor/` | Image compressor, converter, cropper |
 | `/downloads/` | Downloads |
 | `/about/` | About |
 | `/404.html` | Not found |

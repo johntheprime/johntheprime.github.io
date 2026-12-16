@@ -7,7 +7,7 @@ import {
   getStaticPaths,
 } from "./seo";
 
-const routeCount = 14 * locales.length;
+const routeCount = 15 * locales.length;
 
 describe("prerender routes", () => {
   const routes = getPrerenderRoutes();
@@ -18,10 +18,16 @@ describe("prerender routes", () => {
     expect(routes.map((route) => route.path)).toContain("/tools/qr-generator/");
     expect(routes.map((route) => route.path)).toContain("/tools/password-generator/");
     expect(routes.map((route) => route.path)).toContain(
+      "/tools/image-compressor/",
+    );
+    expect(routes.map((route) => route.path)).toContain(
       "/zh-Hans/projects/pocket-weibo/",
     );
     expect(routes.map((route) => route.path)).toContain(
       "/fr/tools/password-generator/",
+    );
+    expect(routes.map((route) => route.path)).toContain(
+      "/fr/tools/image-compressor/",
     );
     expect(routes.map((route) => route.path)).toContain("/downloads/");
     expect(routes.map((route) => route.path)).toContain("/de/downloads/");
@@ -107,11 +113,17 @@ describe("page metadata", () => {
   });
 
   it("includes WebApplication and FAQPage data on tool pages", () => {
-    const graph = getPageMetadata("/tools/qr-generator/").jsonLd["@graph"];
-    const types = graph.map((node) => node["@type"]);
-    expect(types).toContain("WebApplication");
-    expect(types).toContain("FAQPage");
-    expect(types).toContain("BreadcrumbList");
+    for (const path of [
+      "/tools/qr-generator/",
+      "/tools/password-generator/",
+      "/tools/image-compressor/",
+    ]) {
+      const graph = getPageMetadata(path).jsonLd["@graph"];
+      const types = graph.map((node) => node["@type"]);
+      expect(types).toContain("WebApplication");
+      expect(types).toContain("FAQPage");
+      expect(types).toContain("BreadcrumbList");
+    }
   });
 
   it("falls back to a localized noindex page for unknown paths", () => {

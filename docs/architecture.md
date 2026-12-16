@@ -161,6 +161,7 @@ Problems:
 | Build | Vite 7 |
 | QR generation | `qrcode.react` |
 | Password generation | Web Crypto API |
+| Image processing | Canvas 2D + `canvas.toBlob` in the browser |
 | Styling | Plain CSS with custom properties |
 | Content | Structural data in `src/data/*.js`; copy in `src/i18n/content/*.js` |
 | Internationalization | Locale registry + React context, no external library |
@@ -182,11 +183,12 @@ locale is served from `/<locale>/...`: `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`,
 | `/tools/` | `/<locale>/tools/` | Browser tools index |
 | `/tools/qr-generator/` | `/<locale>/tools/qr-generator/` | QR generator |
 | `/tools/password-generator/` | `/<locale>/tools/password-generator/` | Password generator |
+| `/tools/image-compressor/` | `/<locale>/tools/image-compressor/` | Image compressor |
 | `/downloads/` | `/<locale>/downloads/` | Downloads |
 | `/about/` | `/<locale>/about/` | About |
 | `/404.html` | — | Not found |
 
-That is 14 base pages × 7 locales = 98 indexable routes. Unknown prefixed paths
+That is 15 base pages × 7 locales = 105 indexable routes. Unknown prefixed paths
 fall through to a localized not-found page. Legacy hash URLs redirect to the
 clean equivalents.
 
@@ -256,7 +258,7 @@ src/i18n/locales.js        Locale registry, path helpers, hreflang alternates
 src/lib/seo.js             Localized route metadata, canonicals, alternates
 src/lib/structured-data.js Locale-aware JSON-LD builders
 scripts/prerender.mjs      Localized head injection, nested HTML, sitemap, 404
-scripts/check-dist.mjs     Validates 98 pages, hreflang, canonical, assets
+scripts/check-dist.mjs     Validates 105 pages, hreflang, canonical, assets
 ```
 
 Every route, in every locale, gets:
@@ -303,6 +305,8 @@ flowchart LR
 
 - QR code generation uses a local library and never uploads input.
 - Password generation uses `crypto.getRandomValues`.
+- Image compression, conversion, crop, and text overlay use browser decoding, an off-screen canvas, and `canvas.toBlob`; files never leave the tab.
+- Tool pages share `ToolShell`; the image tool keeps pure crop/geometry logic in `src/lib/image.js`.
 - Tools initialize browser-dependent state in effects to avoid hydration mismatches.
 
 ### 4.9 Release data flow
@@ -373,6 +377,7 @@ src/
     structured-data.js
     password.js
     qr.js
+    image.js
     format.js
     download.js
     release-assets.js
@@ -384,6 +389,8 @@ src/
     ProjectCard.jsx
     StarredCard.jsx
     ToolCard.jsx
+    ToolShell.jsx
+    CropBox.jsx
     ReleaseCard.jsx
     ScrollToTop.jsx
   pages/
@@ -397,6 +404,7 @@ src/
       Tools.jsx
       QRGenerator.jsx
       PasswordGenerator.jsx
+      ImageCompressor.jsx
   styles/
     tokens.css
     base.css
@@ -438,13 +446,13 @@ Implemented:
 - Per-locale title, description, canonical, `html lang`, `og:locale`, hreflang alternates, and JSON-LD.
 - Localized `sitemap.xml` with `xhtml:link` alternates and `x-default`.
 - Project showcase and seven original project detail pages.
-- Tools hub, QR generator, and password generator.
+- Tools hub, QR generator, password generator, and image compressor (convert, crop, text overlay).
 - Build-time release sync and download cards.
 - Build-time starred-repository snapshot rendered on the Projects page.
 - Real `404.html` with `noindex`.
 - Hydration of pre-rendered markup and legacy hash redirects.
-- Vitest coverage for password generation, QR validation, locale parity, release selection, download catalogue integrity, starred selection, and SEO metadata.
-- A `check:dist` smoke check for all 98 pages, hreflang, canonical, sitemap, 404, and static assets.
+- Vitest coverage for password generation, QR validation, image geometry/validation, locale parity, release selection, download catalogue integrity, starred selection, and SEO metadata.
+- A `check:dist` smoke check for all 105 pages, hreflang, canonical, sitemap, 404, and static assets.
 - Deploy workflow that runs lint, tests, release and star sync, build, and the dist check.
 - A pull-request CI workflow with the same verification gates.
 - README, `package.json` metadata, and a pinned Node version.

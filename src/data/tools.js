@@ -15,6 +15,12 @@ export const tools = [
     icon: "password",
     status: "available",
   },
+  {
+    slug: "image-compressor",
+    path: "/tools/image-compressor/",
+    icon: "image",
+    status: "available",
+  },
 ];
 
 export function getToolBySlug(slug) {

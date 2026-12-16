@@ -16,6 +16,7 @@ import Projects from "./pages/Projects";
 import Tools from "./pages/tools/Tools";
 import QRGenerator from "./pages/tools/QRGenerator";
 import PasswordGenerator from "./pages/tools/PasswordGenerator";
+import ImageCompressor from "./pages/tools/ImageCompressor";
 import "./index.css";
 
 const pageRoutes = [
@@ -25,6 +26,7 @@ const pageRoutes = [
   { path: "/tools", Component: Tools },
   { path: "/tools/qr-generator", Component: QRGenerator },
   { path: "/tools/password-generator", Component: PasswordGenerator },
+  { path: "/tools/image-compressor", Component: ImageCompressor },
   { path: "/downloads", Component: Downloads },
   { path: "/about", Component: About },
 ];

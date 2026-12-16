@@ -35,7 +35,7 @@ people can pick the language they read from the list itself.
 
 ## 3. Routes
 
-The 14 base pages are generated once per locale:
+The 15 base pages are generated once per locale:
 
 | Base page | English | Localized |
 |---|---|---|
@@ -45,10 +45,11 @@ The 14 base pages are generated once per locale:
 | Tools | `/tools/` | `/<locale>/tools/` |
 | QR generator | `/tools/qr-generator/` | `/<locale>/tools/qr-generator/` |
 | Password generator | `/tools/password-generator/` | `/<locale>/tools/password-generator/` |
+| Image compressor | `/tools/image-compressor/` | `/<locale>/tools/image-compressor/` |
 | Downloads | `/downloads/` | `/<locale>/downloads/` |
 | About | `/about/` | `/<locale>/about/` |
 
-14 × 7 = **98 indexable routes**. Unknown prefixed paths render a localized
+15 × 7 = **105 indexable routes**. Unknown prefixed paths render a localized
 not-found page with `noindex`.
 
 ## 4. Architecture
@@ -117,7 +118,7 @@ Each localized route gets:
 - A sitemap entry with `xhtml:link` alternates.
 
 `scripts/prerender.mjs` injects the localized head into each nested
-`index.html` and writes the sitemap. `scripts/check-dist.mjs` verifies all 91
+`index.html` and writes the sitemap. `scripts/check-dist.mjs` verifies all 105
 pages, their language, canonical URLs, eight hreflang links, and static assets.
 
 ## 7. Generated messages
@@ -128,6 +129,9 @@ Logic that can fail returns stable codes instead of English strings:
   `{ code: "tooLong", params: { bytes, level, max } }`.
 - Password generation throws errors with `code: "noCharacterSet"` or
   `"noCrypto"`.
+- Image validation returns `{ code: "unsupported" }` or
+  `{ code: "tooLarge", params: { limit } }`; file read and encode failures
+  localize `image.errors.decode` and `image.errors.encode`.
 - Password strength returns a key (`weak`, `fair`, `strong`, `veryStrong`).
 
 Components translate these with the active locale dictionary, so the same logic

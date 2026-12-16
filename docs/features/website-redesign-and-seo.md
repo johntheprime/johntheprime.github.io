@@ -2,7 +2,7 @@
 
 - **Status:** Implemented
 - **Owner:** John (`johntheprime`)
-- **Last updated:** 2026-12-15
+- **Last updated:** 2026-12-16
 - **Related:** [`docs/architecture.md`](../architecture.md) · [`AGENTS.md`](../../AGENTS.md)
 
 ## 1. Summary
@@ -13,7 +13,7 @@ The redesign will:
 
 - Hide the blog section and archive its content. Blogs are not the focus at this stage.
 - Add a curated **Projects** showcase of original public repositories.
-- Keep **Tools** and add two privacy-friendly, client-side utilities: a **QR code generator** and a **password generator**.
+- Keep **Tools** and add privacy-friendly, client-side utilities: a **QR code generator**, a **password generator**, and an **image compressor**.
 - Add an organized **Downloads** area that surfaces the latest GitHub Release for each installable tool, with direct asset links and release notes.
 - Pre-render every route at build time so crawlers receive complete HTML, unique metadata, and structured data.
 - Present a modern, responsive, accessible interface with light/dark themes.
@@ -77,6 +77,7 @@ Only repositories created and owned by John (`johntheprime`) may appear on the s
 | `/tools/` | Browser tools index |
 | `/tools/qr-generator/` | QR code generator |
 | `/tools/password-generator/` | Password generator |
+| `/tools/image-compressor/` | Image compressor, converter, cropper |
 | `/downloads/` | Downloads |
 | `/about/` | About, skills, contact |
 | `/404.html` | Real 404 page with `noindex` |
@@ -230,7 +231,29 @@ SEO content:
 - FAQ: “Is this safe?”, “How are passwords generated?”, “How long should a password be?”.
 - `WebApplication` and `FAQPage` JSON-LD.
 
-### 7.3 Downloads page (`/downloads/`)
+### 7.3 Image Compressor (`/tools/image-compressor/`)
+
+Features:
+
+- Upload or drop a PNG, JPEG, WebP, GIF, or AVIF image up to 30 MB.
+- Convert to WebP, JPEG, or PNG with a quality slider for lossy formats.
+- Cap the longest side to resize photos down without upscaling.
+- Crop with a draggable, resizable box, free or fixed aspect ratios
+  (1:1, 4:3, 16:9), and keyboard support.
+- Optional text overlay with size, color, contrast outline, and nine positions.
+- Live output preview, size comparison, and download; everything runs locally.
+
+SEO content:
+
+- H1: “Image Compressor”
+- Explanation of local Canvas processing, cropping, and text overlay.
+- Privacy note: images are never uploaded or sent to a third party.
+- FAQ: “Are my images uploaded anywhere?”, “Which format should I choose?”,
+  “Why is the output sometimes larger than the input?”, “Can I remove the crop
+  or text later?”.
+- `WebApplication` and `FAQPage` JSON-LD.
+
+### 7.4 Downloads page (`/downloads/`)
 
 Organize downloads into two sections:
 
@@ -339,9 +362,10 @@ Titles:
 - Home: `John — Software Engineer, Open-Source Tools & Projects`
 - Projects: `Projects — Open-Source Apps & Developer Tools | John`
 - Project detail: `<Project> — <Tagline> | John`
-- Tools: `Tools & Downloads — QR, Password, Browser Extensions | John`
+- Tools: `Web Tools — Free Browser Utilities That Run Locally | John`
 - QR: `QR Code Generator — Free, Private, No Upload | John`
 - Password: `Password Generator — Secure, Local, Cryptographically Random | John`
+- Image: `Image Compressor, Converter & Cropper — Free, Private | John`
 - About: `About John — Software Engineer | John`
 
 ### 9.3 Structured data
@@ -533,6 +557,7 @@ Release sync:
 - [x] No download button points to a missing asset.
 - [x] QR generator works offline and supports SVG/PNG download.
 - [x] Password generator uses `crypto.getRandomValues` and never stores or transmits output.
+- [x] Image compressor converts, crops, and overlays text locally without uploading images.
 - [x] Light/dark themes work and persist.
 - [x] Mobile navigation and all interactions are keyboard accessible.
 - [x] Repository organization was reviewed as part of the feature.

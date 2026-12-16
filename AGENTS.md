@@ -32,7 +32,7 @@ The site is intentionally not a blog at this stage. The previous blog section is
 - **Package manager:** npm.
 - **Primary content:** structural data in `src/data/`; translatable copy in `src/i18n/content/`.
 - **Locales:** `en` (default, unprefixed), `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`, `es` (prefixed with `/<locale>/`).
-- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/downloads/`, `/about/`, repeated under every locale prefix.
+- **Main routes:** `/`, `/projects/`, `/projects/:slug/`, `/tools/`, `/tools/qr-generator/`, `/tools/password-generator/`, `/tools/image-compressor/`, `/downloads/`, `/about/`, repeated under every locale prefix.
 - **No backend.** All tools run locally in the browser.
 - **Architecture:** see [`docs/architecture.md`](docs/architecture.md).
 - **Feature spec:** see [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md).
@@ -235,7 +235,7 @@ Search engine visibility depends on complete HTML being present before JavaScrip
 1. Run `vite build` for the client bundle.
 2. Run `vite build --ssr src/entry-server.jsx` into `dist-ssr/`.
 3. Run `node scripts/prerender.mjs`.
-4. Produce nested `dist/<route>/index.html` files for every locale (98 pages).
+4. Produce nested `dist/<route>/index.html` files for every locale (105 pages).
 5. Generate `dist/sitemap.xml` with `xhtml:link` locale alternates.
 6. Generate `dist/404.html`.
 7. Copy `robots.txt`, `favicon.svg`, `manifest.webmanifest`, and `.nojekyll` from `public/`.
@@ -420,6 +420,7 @@ seo: prerender routes and generate sitemap
 projects: add PocketWeibo detail page
 tools: add password generator
 tools: add QR code generator with SVG and PNG export
+tools: add image compressor, converter, cropper, and text overlay
 releases: sync latest GitHub release assets
 a11y: add skip link and mobile navigation
 docs: add architecture and agent guide
@@ -443,7 +444,7 @@ docs/features/                 Feature documents
 docs/archive/blogs/            Archived blog posts, not linked from the site
 public/                        robots.txt, favicon.svg, manifest, .nojekyll
 scripts/prerender.mjs          Static route generation, localized head, sitemap
-scripts/check-dist.mjs         Dist validation (98 pages, hreflang, assets)
+scripts/check-dist.mjs         Dist validation (105 pages, hreflang, assets)
 scripts/sync-releases.mjs      GitHub Releases metadata sync
 scripts/sync-stars.mjs         GitHub starred-repository snapshot sync
 src/data/                      Site, project, tool, download, release, and star data
@@ -590,7 +591,7 @@ npm run preview
 Verify:
 
 - Every route returns 200 in `dist`.
-- All 98 localized pages exist (`npm run check:dist`).
+- All 105 localized pages exist (`npm run check:dist`).
 - `/404.html` exists and contains `noindex`.
 - Raw HTML contains project and tool text in every locale.
 - The Projects page contains the recent-stars section, and the snapshot excludes forks, archived repos, and this website.
@@ -599,6 +600,7 @@ Verify:
 - Sitemap URLs correspond to generated pages and carry locale alternates.
 - JSON-LD parses.
 - QR generator downloads work and validation messages are localized.
+- Image compressor converts, crops, and overlays text locally with localized validation messages and no uploads.
 - Password generator uses `crypto.getRandomValues` and shows localized strength labels.
 - No console errors.
 - Mobile layout and keyboard navigation work, including the language switcher.
