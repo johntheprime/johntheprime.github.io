@@ -110,6 +110,8 @@ h3 {
 :lang(zh) .brand__text,
 :lang(zh) .focus-card__tag,
 :lang(zh) .project-card__status,
+:lang(zh) .starred-card__top,
+:lang(zh) .starred-card__footer,
 :lang(zh) .language-menu__item {
   word-break: keep-all;
   line-break: strict;

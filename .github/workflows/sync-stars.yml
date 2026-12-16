@@ -1,0 +1,48 @@
+name: Sync Starred Repositories
+
+on:
+  schedule:
+    # Daily at 05:17 UTC, a quiet hour away from round-the-clock traffic.
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-stars
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run sync:stars
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit refreshed snapshot
+        id: commit
+        run: |
+          if git diff --quiet -- src/data/starred.json; then
+            echo "No starred repository changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/starred.json
+          git commit -m "starred: refresh recent GitHub stars"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger deploy
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

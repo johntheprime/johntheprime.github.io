@@ -226,6 +226,7 @@ src/data/site.js        Site identity, structural navigation, skills
 src/data/projects.js    Curated original projects and structural metadata
 src/data/tools.js       Tool catalog and structural metadata
 src/data/releases.json  Generated GitHub Release metadata
+src/data/starred.json   Generated snapshot of recently starred repositories
 ```
 
 Structural data holds slugs, paths, categories, statuses, stacks, languages,
@@ -240,7 +241,9 @@ Rules:
 - Projects must be original (`fork: false`).
 - Descriptions are written for the site; do not paste entire READMEs.
 - Release data is generated, committed, and read at build time.
+- Starred data is generated, committed, and read at build time.
 - No runtime GitHub API calls.
+- Starred repositories exclude forks, archived repos, and this website.
 - A structural change (new project, tool, category, or status) must be reflected in every locale dictionary in the same commit.
 
 ### 4.7 SEO layer
@@ -314,7 +317,23 @@ flowchart LR
 - Never use `/releases/latest` alone because it excludes pre-releases.
 - Keep the committed JSON as a fallback if the API fails.
 
-### 4.10 Target directory layout
+### 4.10 Starred repositories flow
+
+```mermaid
+flowchart LR
+  API[GitHub Starred API] --> Sync[scripts/sync-stars.mjs]
+  Sync --> JSON[src/data/starred.json]
+  JSON --> Build[Vite + prerender]
+  Build --> Cards[Static starred cards]
+```
+
+- Read the starred list newest first, so the section reflects current focus.
+- Exclude forks, archived repositories, and `johntheprime/johntheprime.github.io`.
+- Keep nine entries; render them on the Projects page as external links.
+- Keep the committed snapshot if the API fails.
+- A scheduled workflow refreshes the snapshot, commits it, and dispatches the deploy when it changed.
+
+### 4.11 Target directory layout
 
 ```text
 src/
@@ -323,6 +342,7 @@ src/
     projects.js
     tools.js
     releases.json
+    starred.json
   i18n/
     locales.js
     index.js
@@ -346,10 +366,12 @@ src/
     download.js
     release-assets.js
     releases.js
+    starred.js
   components/
     Header.jsx
     Footer.jsx
     ProjectCard.jsx
+    StarredCard.jsx
     ToolCard.jsx
     ReleaseCard.jsx
     ScrollToTop.jsx
@@ -376,6 +398,7 @@ scripts/
   prerender.mjs
   check-dist.mjs
   sync-releases.mjs
+  sync-stars.mjs
 public/
   robots.txt
   favicon.svg
@@ -386,12 +409,13 @@ docs/
   features/
     website-redesign-and-seo.md
     multilingual-site.md
+    starred-repositories.md
   archive/
     blogs/
 AGENTS.md
 ```
 
-### 4.11 Implementation status
+### 4.12 Implementation status
 
 Implemented:
 
@@ -404,11 +428,12 @@ Implemented:
 - Project showcase and seven original project detail pages.
 - Tools hub, QR generator, and password generator.
 - Build-time release sync and download cards.
+- Build-time starred-repository snapshot rendered on the Projects page.
 - Real `404.html` with `noindex`.
 - Hydration of pre-rendered markup and legacy hash redirects.
-- Vitest coverage for password generation, QR validation, locale parity, release selection, and SEO metadata.
+- Vitest coverage for password generation, QR validation, locale parity, release selection, starred selection, and SEO metadata.
 - A `check:dist` smoke check for all 91 pages, hreflang, canonical, sitemap, 404, and static assets.
-- Deploy workflow that runs lint, tests, release sync, build, and the dist check.
+- Deploy workflow that runs lint, tests, release and star sync, build, and the dist check.
 - A pull-request CI workflow with the same verification gates.
 - README, `package.json` metadata, and a pinned Node version.
 - Lighthouse verification: 100 performance, accessibility, and SEO on sampled routes.

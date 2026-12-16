@@ -20,7 +20,8 @@
     "test": "vitest run",
     "check:dist": "node scripts/check-dist.mjs",
     "preview": "vite preview",
-    "sync:releases": "node scripts/sync-releases.mjs"
+    "sync:releases": "node scripts/sync-releases.mjs",
+    "sync:stars": "node scripts/sync-stars.mjs"
   },
   "dependencies": {
     "qrcode.react": "^4.2.0",

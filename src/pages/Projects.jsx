@@ -1,5 +1,7 @@
 import ProjectCard from "../components/ProjectCard";
+import StarredCard from "../components/StarredCard";
 import { projectCategories, projects } from "../data/projects";
+import starred from "../data/starred";
 import { localizeProject } from "../i18n";
 import { useLocale } from "../i18n/locale-context";
 
@@ -36,6 +38,32 @@ export default function Projects() {
           </section>
         );
       })}
+
+      {starred.length > 0 && (
+        <section className="starred-section">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">{copy.starredEyebrow}</p>
+              <h2>{copy.starredTitle}</h2>
+              <p>{copy.starredLede}</p>
+            </div>
+            <a
+              className="button button--ghost section-head__action"
+              href="https://github.com/johntheprime?tab=stars"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.starredBrowse}
+            </a>
+          </div>
+
+          <div className="starred-grid">
+            {starred.map((repo) => (
+              <StarredCard repo={repo} key={repo.id} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

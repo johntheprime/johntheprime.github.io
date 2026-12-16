@@ -1,0 +1,143 @@
+[
+  {
+    "id": 753940553,
+    "name": "Magnifier",
+    "fullName": "itamarc/Magnifier",
+    "url": "https://github.com/itamarc/Magnifier",
+    "description": "Magnifier Android App",
+    "language": "Java",
+    "stars": 4,
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-13T15:40:25Z"
+  },
+  {
+    "id": 1489890511,
+    "name": "iDroid",
+    "fullName": "tiann/iDroid",
+    "url": "https://github.com/tiann/iDroid",
+    "description": "Open an app. You're in iOS.",
+    "language": "C++",
+    "stars": 14112,
+    "topics": [
+      "android",
+      "ios",
+      "virtual-machine"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-13T06:01:15Z"
+  },
+  {
+    "id": 7408108,
+    "name": "rt-thread",
+    "fullName": "RT-Thread/rt-thread",
+    "url": "https://github.com/RT-Thread/rt-thread",
+    "description": "RT-Thread is an open source IoT Real-Time Operating System (RTOS).                                                                                                https://rt-thread.github.io/rt-thread/",
+    "language": "C",
+    "stars": 12395,
+    "topics": [
+      "aiot",
+      "arm",
+      "cortex-a",
+      "cortex-m"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-10T13:55:58Z"
+  },
+  {
+    "id": 1220792046,
+    "name": "1Key",
+    "fullName": "roufsyed/1Key",
+    "url": "https://github.com/roufsyed/1Key",
+    "description": "A privacy-focused Android application that brings together password management, passkey management, two-factor authentication (2FA) codes, secure notes, and encrypted backups in one place. Built with security, simplicity, and offline functionality at its core.",
+    "language": "Kotlin",
+    "stars": 40,
+    "topics": [
+      "2fa",
+      "argon2id",
+      "authenticator",
+      "autofill"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-03T04:32:13Z"
+  },
+  {
+    "id": 1270364822,
+    "name": "embedded-stm32",
+    "fullName": "zhangshengasdf/embedded-stm32",
+    "url": "https://github.com/zhangshengasdf/embedded-stm32",
+    "description": "STM32 嵌入式入门教程（HAL + 寄存器双视角 + Wokwi 仿真）",
+    "language": "C",
+    "stars": 10,
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-03T01:22:30Z"
+  },
+  {
+    "id": 685406213,
+    "name": "STM32_Basic",
+    "fullName": "SSC202/STM32_Basic",
+    "url": "https://github.com/SSC202/STM32_Basic",
+    "description": "STM32 笔记；WTR 下位机参考资料。",
+    "language": "C",
+    "stars": 51,
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-03T01:21:12Z"
+  },
+  {
+    "id": 1353607469,
+    "name": "videobook",
+    "fullName": "Luke-Evan/videobook",
+    "url": "https://github.com/Luke-Evan/videobook",
+    "description": "根据YouTube 或 Bilibili 的视频链接，生成高质量的技术图文电子书，目前在pages分支同步NJU JYY老师 生成式软件工程",
+    "language": "Python",
+    "stars": 125,
+    "topics": [],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-11-28T06:52:32Z"
+  },
+  {
+    "id": 1333065091,
+    "name": "deepseek-harness",
+    "fullName": "deepseek-ai/deepseek-harness",
+    "url": "https://github.com/deepseek-ai/deepseek-harness",
+    "description": "DeepSeek Harness: Everything is a Plugin.",
+    "language": "TypeScript",
+    "stars": 295673,
+    "topics": [
+      "ai-agents",
+      "cordis",
+      "dsh",
+      "dsh-plugin"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-11-28T05:21:53Z"
+  },
+  {
+    "id": 1347149077,
+    "name": "STM32_AutoDebug_Universal_Kit",
+    "fullName": "TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit",
+    "url": "https://github.com/TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit",
+    "description": "让 AI 自己编译、烧录、上板验证 STM32 固件，崩溃能定位到源码行 | Closed-loop STM32 development for AI coding agents",
+    "language": "Python",
+    "stars": 86,
+    "topics": [
+      "ai-agent",
+      "copilot",
+      "cortex-m",
+      "embedded"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-11-27T13:56:50Z"
+  }
+]

@@ -218,6 +218,7 @@ Pages are ordinary React components. Metadata and project/tool content come from
 - `src/data/projects.js` — curated original repositories and structural metadata.
 - `src/data/tools.js` — tool catalog and structural metadata.
 - `src/data/releases.json` — generated release metadata.
+- `src/data/starred.json` — generated snapshot of recently starred repositories.
 - `src/i18n/locales.js` — locale registry, path helpers, and hreflang alternates.
 - `src/i18n/content/<locale>.js` — all human-readable copy for one locale.
 - `src/i18n/index.js` — dictionary lookup, interpolation, and localized data helpers.
@@ -301,7 +302,20 @@ The Tools page and project pages show the latest GitHub Release.
 - Never call the GitHub API from the browser.
 - If the API fails, keep the committed data and continue the build.
 
-### 5.7 Internationalization
+### 5.7 Starred repositories
+
+The Projects page ends with a “Recently starred” section that shows what John is focused on right now.
+
+- Run `npm run sync:stars` manually or during CI.
+- The script reads the GitHub starred list newest first and writes `src/data/starred.json`.
+- Exclude forks, archived repositories, and `johntheprime/johntheprime.github.io`.
+- Keep nine entries and sort by `starredAt` descending so the section reflects recent focus.
+- Keep the committed snapshot if the API fails.
+- Never call the GitHub API from the browser.
+- A scheduled workflow (`.github/workflows/sync-stars.yml`) refreshes the snapshot, commits it to `main`, and dispatches the deploy when it changed.
+- Keep the star snapshot refresh in its own commit (`starred: refresh recent GitHub stars`); do not mix it with feature work.
+
+### 5.8 Internationalization
 
 English is the source locale. Every other locale must stay structurally and semantically in sync.
 
@@ -328,7 +342,7 @@ Rules:
 
 1. Push to `main`.
 2. GitHub Actions runs `.github/workflows/deploy.yml`.
-3. The workflow runs `npm ci` and `npm run build`.
+3. The workflow runs `npm ci`, lint, tests, release and star sync, build, and the dist check.
 4. `peaceiris/actions-gh-pages` publishes `dist` to `gh-pages`.
 5. GitHub Pages serves `https://johntheprime.github.io/`.
 6. `force_orphan: true` keeps the deploy branch clean.
@@ -421,6 +435,7 @@ i18n: add Simplified Chinese, Traditional Chinese, French, Italian, German, and 
 
 ```text
 .github/workflows/deploy.yml   Build and GitHub Pages deployment
+.github/workflows/sync-stars.yml  Scheduled starred-repository refresh
 docs/architecture.md           Current and target architecture
 docs/features/                 Feature documents
 docs/archive/blogs/            Archived blog posts, not linked from the site
@@ -428,7 +443,8 @@ public/                        robots.txt, favicon.svg, manifest, .nojekyll
 scripts/prerender.mjs          Static route generation, localized head, sitemap
 scripts/check-dist.mjs         Dist validation (91 pages, hreflang, assets)
 scripts/sync-releases.mjs      GitHub Releases metadata sync
-src/data/                      Site, project, tool, and release data
+scripts/sync-stars.mjs         GitHub starred-repository snapshot sync
+src/data/                      Site, project, tool, release, and star data
 src/i18n/                      Locale registry, context, and localized copy
 src/i18n/content/              One dictionary per locale
 src/lib/                       SEO, structured-data, and pure logic helpers
@@ -452,6 +468,7 @@ npm run check:dist     # Verify prerendered HTML, sitemap, 404, and assets
 npm run build          # Build and pre-render all routes
 npm run preview        # Preview the production build
 npm run sync:releases  # Refresh GitHub Release metadata
+npm run sync:stars     # Refresh the recent GitHub stars snapshot
 ```
 
 Requirements:
@@ -566,6 +583,7 @@ Verify:
 - All 91 localized pages exist (`npm run check:dist`).
 - `/404.html` exists and contains `noindex`.
 - Raw HTML contains project and tool text in every locale.
+- The Projects page contains the recent-stars section, and the snapshot excludes forks, archived repos, and this website.
 - Titles and descriptions are unique across all locales.
 - Every page has correct `html lang`, canonical, and 8 hreflang links (7 locales + `x-default`).
 - Sitemap URLs correspond to generated pages and carry locale alternates.
@@ -602,6 +620,7 @@ Verify:
 - GitHub Pages needs `.nojekyll`.
 - `/releases/latest` ignores pre-releases; query the releases list.
 - Release asset names are versioned; refresh `releases.json` after each release.
+- Star snapshots are build-time only; refresh `starred.json` with `npm run sync:stars`, never with a browser fetch.
 - Avoid reading browser APIs during render to prevent hydration mismatches.
 - Keep canonical and internal links consistent about trailing slashes.
 - Use `path()` from `useLocale()` for internal links; it keeps navigation inside the active locale.
@@ -616,3 +635,4 @@ Verify:
 - [`docs/architecture.md`](docs/architecture.md)
 - [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md)
 - [`docs/features/multilingual-site.md`](docs/features/multilingual-site.md)
+- [`docs/features/starred-repositories.md`](docs/features/starred-repositories.md)

@@ -69,6 +69,7 @@ npm run build          # Build the client, SSR bundle, and all routes
 npm run check:dist     # Verify prerendered HTML, sitemap, 404, and assets
 npm run preview        # Preview the production build
 npm run sync:releases  # Refresh GitHub Release metadata
+npm run sync:stars     # Refresh the recent GitHub stars snapshot
 ```
 
 Requirements: Node.js 20.19+ (Node 22 recommended) and npm.
@@ -98,6 +99,27 @@ npm run sync:releases
 
 CI runs the sync before building, so deployed download links stay current.
 
+## Starred repositories
+
+The Projects page ends with a “Recently starred” section that reflects what John
+is focused on right now. `src/data/starred.json` is generated from the GitHub
+starred-repositories API:
+
+```bash
+npm run sync:stars
+```
+
+- The script reads `/users/johntheprime/starred?sort=created&direction=desc`.
+- Forks, archived repositories, and this website are excluded.
+- Entries keep their `starredAt` timestamp and are sorted newest first.
+- The snapshot is limited to nine repositories.
+- If the API fails, the committed snapshot is kept and the build continues.
+- The browser never calls the GitHub API.
+
+A daily workflow (`.github/workflows/sync-stars.yml`) refreshes the snapshot,
+commits `src/data/starred.json` to `main`, and dispatches the deploy when the
+snapshot changed. The deploy workflow also runs the sync before building.
+
 ## Content policy
 
 - Only original repositories owned by `johntheprime` are listed. Forks are excluded.
@@ -110,7 +132,8 @@ CI runs the sync before building, so deployed download links stay current.
 - [`docs/architecture.md`](docs/architecture.md) — architecture and improvement plan
 - [`docs/features/website-redesign-and-seo.md`](docs/features/website-redesign-and-seo.md) — redesign and SEO specification
 - [`docs/features/multilingual-site.md`](docs/features/multilingual-site.md) — locales, dictionaries, parity rule, and localized SEO
+- [`docs/features/starred-repositories.md`](docs/features/starred-repositories.md) — recent stars snapshot, refresh workflow, and card design
 
 ## Deployment
 
-Push to `main`. GitHub Actions runs lint, tests, release sync, build, and the dist check, then publishes `dist/` to the `gh-pages` branch. `public/.nojekyll` keeps GitHub Pages from running Jekyll.
+Push to `main`. GitHub Actions runs lint, tests, release and star sync, build, and the dist check, then publishes `dist/` to the `gh-pages` branch. `public/.nojekyll` keeps GitHub Pages from running Jekyll.
