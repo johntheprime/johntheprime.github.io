@@ -433,7 +433,14 @@ docs: add architecture and agent guide
 i18n: add Simplified Chinese, Traditional Chinese, French, Italian, German, and Spanish
 ```
 
-### 7.2 Refactoring and commits
+### 7.2 Pull before committing
+
+- GitHub Actions pushes scheduled `starred: refresh recent GitHub stars` commits to `main` (see `.github/workflows/sync-stars.yml`), so local `main` can diverge while work is in progress.
+- Before every commit (and before starting feature work), run `git pull` from `main`. This repository sets `pull.rebase false` locally so diverged branches are merged, not rebased.
+- Resolve any conflicts and rerun the required checks before committing.
+- Keep remote generated commits intact and never force-push `main`.
+
+### 7.3 Refactoring and commits
 
 - Refactoring required by a feature belongs in that feature's single commit.
 - An independent, large refactor is its own feature and its own commit.
