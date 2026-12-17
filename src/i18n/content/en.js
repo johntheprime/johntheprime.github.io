@@ -159,6 +159,10 @@ const en = {
       { value: "Client-side", label: "No uploads or accounts" },
       { value: "Open source", label: "Built and documented in public" },
     ],
+    toolsEyebrow: "Browser tools",
+    toolsTitle: "Small utilities, one click away.",
+    toolsLede:
+      "QR codes, passwords, and image compression run entirely in your browser. No install, no account, and no uploads.",
     focusEyebrow: "Focus",
     focusTitle: "Software with a narrow scope and a clear purpose.",
     focusLede:

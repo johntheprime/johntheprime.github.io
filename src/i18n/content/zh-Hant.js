@@ -158,6 +158,10 @@ const zhHant = {
       { value: "瀏覽器內運作", label: "無需上傳或註冊" },
       { value: "開源", label: "公開建構並記錄過程" },
     ],
+    toolsEyebrow: "瀏覽器工具",
+    toolsTitle: "小工具，點一下就能用。",
+    toolsLede:
+      "QR Code、密碼產生和圖片壓縮都在瀏覽器裡完成。無需安裝、無需帳號，也不會上傳任何資料。",
     focusEyebrow: "關注方向",
     focusTitle: "範圍克制，目標清晰。",
     focusLede:

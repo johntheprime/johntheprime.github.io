@@ -160,6 +160,10 @@ const de = {
       { value: "Im Browser", label: "Keine Uploads, keine Konten" },
       { value: "Open Source", label: "Offen entwickelt und dokumentiert" },
     ],
+    toolsEyebrow: "Browser-Werkzeuge",
+    toolsTitle: "Kleine Werkzeuge, nur einen Klick entfernt.",
+    toolsLede:
+      "QR-Codes, Passwörter und Bildkomprimierung laufen vollständig im Browser. Keine Installation, kein Konto und keine Uploads.",
     focusEyebrow: "Schwerpunkte",
     focusTitle: "Klarer Umfang, klares Ziel.",
     focusLede:

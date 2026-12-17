@@ -158,6 +158,10 @@ const zhHans = {
       { value: "浏览器内运行", label: "无需上传或注册" },
       { value: "开源", label: "公开构建并记录过程" },
     ],
+    toolsEyebrow: "浏览器工具",
+    toolsTitle: "小工具，点一下就能用。",
+    toolsLede:
+      "二维码、密码生成和图片压缩都在浏览器里完成。无需安装、无需账号，也不会上传任何数据。",
     focusEyebrow: "关注方向",
     focusTitle: "范围克制，目标清晰。",
     focusLede:

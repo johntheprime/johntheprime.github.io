@@ -160,6 +160,10 @@ const es = {
       { value: "En el navegador", label: "Sin subidas ni cuentas" },
       { value: "Open source", label: "Desarrollado y documentado en público" },
     ],
+    toolsEyebrow: "Herramientas para el navegador",
+    toolsTitle: "Pequeñas utilidades a un clic.",
+    toolsLede:
+      "Códigos QR, contraseñas y compresión de imágenes funcionan por completo en el navegador. Sin instalación, sin cuenta y sin subidas.",
     focusEyebrow: "Áreas de trabajo",
     focusTitle: "Alcance acotado, propósito claro.",
     focusLede:

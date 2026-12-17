@@ -161,6 +161,10 @@ const fr = {
       { value: "Côté client", label: "Aucun envoi ni compte" },
       { value: "Open source", label: "Développé et documenté en public" },
     ],
+    toolsEyebrow: "Outils pour navigateur",
+    toolsTitle: "De petits outils, à portée de clic.",
+    toolsLede:
+      "QR codes, mots de passe et compression d'images fonctionnent entièrement dans votre navigateur. Sans installation, sans compte et sans envoi de fichiers.",
     focusEyebrow: "Domaines",
     focusTitle: "Un périmètre restreint, un objectif clair.",
     focusLede:

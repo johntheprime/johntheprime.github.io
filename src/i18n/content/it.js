@@ -161,6 +161,10 @@ const it = {
       { value: "Lato client", label: "Nessun upload né account" },
       { value: "Open source", label: "Sviluppato e documentato in pubblico" },
     ],
+    toolsEyebrow: "Strumenti per il browser",
+    toolsTitle: "Piccoli strumenti, a un clic di distanza.",
+    toolsLede:
+      "Codici QR, password e compressione delle immagini funzionano interamente nel browser. Nessuna installazione, nessun account e nessun upload.",
     focusEyebrow: "Aree di lavoro",
     focusTitle: "Ambito ristretto, obiettivo chiaro.",
     focusLede:

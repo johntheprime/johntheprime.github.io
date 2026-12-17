@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import ProjectCard from "../components/ProjectCard";
+import ToolCard from "../components/ToolCard";
 import { projects } from "../data/projects";
 import { site } from "../data/site";
-import { localizeProject } from "../i18n";
+import { tools } from "../data/tools";
+import { localizeProject, localizeTool } from "../i18n";
 import { useLocale } from "../i18n/locale-context";
 
 const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
@@ -82,6 +84,28 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="container section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">{copy.toolsEyebrow}</p>
+            <h2>{copy.toolsTitle}</h2>
+            <p>{copy.toolsLede}</p>
+          </div>
+          <Link
+            className="button button--ghost section-head__action"
+            to={path("/tools/")}
+          >
+            {content.ui.tryTheTools}
+          </Link>
+        </div>
+
+        <div className="tool-grid">
+          {tools.map((tool) => (
+            <ToolCard tool={localizeTool(tool, content)} key={tool.slug} />
+          ))}
         </div>
       </section>
 
