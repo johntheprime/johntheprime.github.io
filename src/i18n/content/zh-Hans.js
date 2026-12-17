@@ -264,6 +264,7 @@ const zhHans = {
     lede: "把网址或短文本变成静态二维码。所有内容都在当前浏览器标签页中生成，可下载 SVG 或 PNG。",
     widgetTitle: "生成二维码",
     textLabel: "文本或网址",
+    placeholder: "https://example.com 或任意文本",
     bytesUsed:
       "已使用 {count} 个{unit}。静态二维码不依赖跳转服务，可以一直使用。",
     byte: "字节",

@@ -272,6 +272,7 @@ const fr = {
     lede: "Transformez une URL ou un court message en QR code statique. Tout est généré dans cet onglet, et vous pouvez télécharger le résultat en SVG ou PNG.",
     widgetTitle: "Créer un QR code",
     textLabel: "Texte ou URL",
+    placeholder: "https://example.com ou n'importe quel texte",
     bytesUsed:
       "{count} {unit} utilisés. Un QR code statique reste lisible sans service de redirection.",
     byte: "octet",

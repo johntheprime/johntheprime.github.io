@@ -264,6 +264,7 @@ const zhHant = {
     lede: "把網址或短文字變成靜態 QR code。所有內容都在目前分頁中產生，可下載 SVG 或 PNG。",
     widgetTitle: "產生 QR code",
     textLabel: "文字或網址",
+    placeholder: "https://example.com 或任意文字",
     bytesUsed:
       "已使用 {count} 個{unit}。靜態 QR code 不依賴轉址服務，可以一直使用。",
     byte: "位元組",

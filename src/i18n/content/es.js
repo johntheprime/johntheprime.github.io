@@ -270,6 +270,7 @@ const es = {
     lede: "Convierte una URL o un mensaje corto en un código QR estático. Todo se genera en esta pestaña y puedes descargar el resultado en SVG o PNG.",
     widgetTitle: "Crear un código QR",
     textLabel: "Texto o URL",
+    placeholder: "https://example.com o cualquier texto",
     bytesUsed:
       "{count} {unit} utilizados. Un código QR estático sigue funcionando sin un servicio de redirección.",
     byte: "byte",

@@ -7,7 +7,6 @@ import { useLocale } from "../../i18n/locale-context";
 import { downloadBlob } from "../../lib/download";
 import { QR_LEVELS, getQrByteLength, validateQrInput } from "../../lib/qr";
 
-const DEFAULT_VALUE = "https://johntheprime.github.io/";
 const DEFAULT_SIZE = 240;
 
 function serializeSvg(svg) {
@@ -63,7 +62,7 @@ export default function QRGenerator() {
   const { content } = useLocale();
   const copy = content.qr;
   const tool = localizeTool(getToolBySlug("qr-generator"), content);
-  const [value, setValue] = useState(DEFAULT_VALUE);
+  const [value, setValue] = useState("");
   const [level, setLevel] = useState("M");
   const [size, setSize] = useState(DEFAULT_SIZE);
   const [exportError, setExportError] = useState("");
@@ -128,6 +127,7 @@ export default function QRGenerator() {
                 setStatus("");
               }}
               rows={4}
+              placeholder={copy.placeholder}
               spellCheck="false"
               aria-describedby={`${textareaId}-hint`}
             />
@@ -173,7 +173,7 @@ export default function QRGenerator() {
             </div>
           </div>
 
-          {validationError && (
+          {value.trim() && validationError && (
             <p className="form-error" role="status">
               {validationError}
             </p>

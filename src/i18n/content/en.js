@@ -265,6 +265,7 @@ const en = {
     lede: "Encode a URL or short message into a static QR code. Everything is generated in this browser tab, and you can download the result as an SVG or PNG.",
     widgetTitle: "Create a QR code",
     textLabel: "Text or URL",
+    placeholder: "https://example.com or any text",
     bytesUsed:
       "{count} {unit} used. A static QR code keeps working without a redirect service.",
     byte: "byte",
