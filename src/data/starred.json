@@ -1,5 +1,23 @@
 [
   {
+    "id": 1326671,
+    "name": "thunderbird-android",
+    "fullName": "thunderbird/thunderbird-android",
+    "url": "https://github.com/thunderbird/thunderbird-android",
+    "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
+    "language": "Kotlin",
+    "stars": 14417,
+    "topics": [
+      "android",
+      "communication",
+      "email",
+      "mozilla"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-18T09:10:09Z"
+  },
+  {
     "id": 753940553,
     "name": "Magnifier",
     "fullName": "itamarc/Magnifier",
@@ -19,11 +37,11 @@
     "url": "https://github.com/tiann/iDroid",
     "description": "Open an app. You're in iOS.",
     "language": "C++",
-    "stars": 15082,
+    "stars": 15919,
     "topics": [
       "android",
       "ios",
-      "virtual-machine"
+      "ios-on-android"
     ],
     "fork": false,
     "archived": false,
@@ -36,7 +54,7 @@
     "url": "https://github.com/RT-Thread/rt-thread",
     "description": "RT-Thread is an open source IoT Real-Time Operating System (RTOS).                                                                                                https://rt-thread.github.io/rt-thread/",
     "language": "C",
-    "stars": 12398,
+    "stars": 12400,
     "topics": [
       "aiot",
       "arm",
@@ -98,7 +116,7 @@
     "url": "https://github.com/Luke-Evan/videobook",
     "description": "根据YouTube 或 Bilibili 的视频链接，生成高质量的技术图文电子书，目前在pages分支同步NJU JYY老师 生成式软件工程",
     "language": "Python",
-    "stars": 125,
+    "stars": 126,
     "topics": [],
     "fork": false,
     "archived": false,
@@ -111,7 +129,7 @@
     "url": "https://github.com/deepseek-ai/deepseek-harness",
     "description": "DeepSeek Harness: Everything is a Plugin.",
     "language": "TypeScript",
-    "stars": 296438,
+    "stars": 297009,
     "topics": [
       "ai-agents",
       "cordis",
@@ -121,23 +139,5 @@
     "fork": false,
     "archived": false,
     "starredAt": "2026-11-28T05:21:53Z"
-  },
-  {
-    "id": 1347149077,
-    "name": "STM32_AutoDebug_Universal_Kit",
-    "fullName": "TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit",
-    "url": "https://github.com/TaoCosmo-Dev/STM32_AutoDebug_Universal_Kit",
-    "description": "让 AI 自己编译、烧录、上板验证 STM32 固件，崩溃能定位到源码行 | Closed-loop STM32 development for AI coding agents",
-    "language": "Python",
-    "stars": 86,
-    "topics": [
-      "ai-agent",
-      "copilot",
-      "cortex-m",
-      "embedded"
-    ],
-    "fork": false,
-    "archived": false,
-    "starredAt": "2026-11-27T13:56:50Z"
   }
 ]
