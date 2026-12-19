@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="color-scheme" content="light dark" />
+    <title>zpython — 用 Zig 从零编写的 Python 解释器 | John</title>
+    <meta name="description" content="一个教学向解释器：把 Python 源码变成词法单元、AST 和树遍历虚拟机，带 REPL，并规划了函数、集合与类等后续阶段。" />
+    <link rel="canonical" href="https://johntheprime.github.io/zh-Hans/projects/zpython/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="John" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:title" content="zpython — 用 Zig 从零编写的 Python 解释器 | John" />
+    <meta property="og:description" content="一个教学向解释器：把 Python 源码变成词法单元、AST 和树遍历虚拟机，带 REPL，并规划了函数、集合与类等后续阶段。" />
+    <meta property="og:url" content="https://johntheprime.github.io/zh-Hans/projects/zpython/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="zpython — 用 Zig 从零编写的 Python 解释器 | John" />
+    <meta name="twitter:description" content="一个教学向解释器：把 Python 源码变成词法单元、AST 和树遍历虚拟机，带 REPL，并规划了函数、集合与类等后续阶段。" />
+    <link rel="alternate" hreflang="en" href="https://johntheprime.github.io/projects/zpython/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://johntheprime.github.io/zh-Hans/projects/zpython/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://johntheprime.github.io/zh-Hant/projects/zpython/" />
+    <link rel="alternate" hreflang="fr" href="https://johntheprime.github.io/fr/projects/zpython/" />
+    <link rel="alternate" hreflang="it" href="https://johntheprime.github.io/it/projects/zpython/" />
+    <link rel="alternate" hreflang="de" href="https://johntheprime.github.io/de/projects/zpython/" />
+    <link rel="alternate" hreflang="es" href="https://johntheprime.github.io/es/projects/zpython/" />
+    <link rel="alternate" hreflang="x-default" href="https://johntheprime.github.io/projects/zpython/" />
+    <script type="application/ld+json" id="page-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://johntheprime.github.io/#person","name":"John","url":"https://johntheprime.github.io/zh-Hans/about/","jobTitle":"软件工程师","description":"我是一名软件工程师，专注本地优先应用、浏览器扩展与开发者工具。这里汇集我的原创开源项目、可下载应用，以及免费且在你浏览器本地运行的实用工具。","sameAs":["https://github.com/johntheprime"]},{"@type":"WebSite","@id":"https://johntheprime.github.io/#website","url":"https://johntheprime.github.io/zh-Hans/","name":"John — 软件工程师","description":"我是一名软件工程师，专注本地优先应用、浏览器扩展与开发者工具。这里汇集我的原创开源项目、可下载应用，以及免费且在你浏览器本地运行的实用工具。","inLanguage":"zh-Hans","publisher":{"@id":"https://johntheprime.github.io/#person"}},{"@type":"SoftwareSourceCode","@id":"https://johntheprime.github.io/zh-Hans/projects/zpython/#software","name":"zpython","description":"一个教学向解释器：把 Python 源码变成词法单元、AST 和树遍历虚拟机，带 REPL，并规划了函数、集合与类等后续阶段。","url":"https://johntheprime.github.io/zh-Hans/projects/zpython/","codeRepository":"https://github.com/johntheprime/zpython","programmingLanguage":"Zig","keywords":"Zig, Interpreters, Compilers","dateCreated":"2026-05-10","dateModified":"2026-05-10","author":{"@id":"https://johntheprime.github.io/#person"}},{"@type":"BreadcrumbList","@id":"https://johntheprime.github.io/zh-Hans/projects/zpython/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://johntheprime.github.io/zh-Hans/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://johntheprime.github.io/zh-Hans/projects/"},{"@type":"ListItem","position":3,"name":"zpython","item":"https://johntheprime.github.io/zh-Hans/projects/zpython/"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+
+      (function () {
+        var hash = window.location.hash;
+        if (!hash || hash.indexOf("#/") !== 0) return;
+
+        var path = hash.slice(1);
+        var routes = {
+          "/": "/",
+          "/tools": "/tools/",
+          "/tools/": "/tools/",
+          "/about": "/about/",
+          "/about/": "/about/",
+          "/projects": "/projects/",
+          "/projects/": "/projects/",
+        };
+        var target =
+          path.indexOf("/blogs") === 0 ? "/projects/" : routes[path];
+
+        if (target) window.location.replace(target);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Cqg0BJny.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CTY6TuEa.css">
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#main">跳到主要内容</a><header class="site-header"><div class="container site-header__inner"><a class="brand" href="/zh-Hans/" data-discover="true"><span class="brand__mark" aria-hidden="true">J</span><span class="brand__text"><strong>John</strong><span>软件工程师</span></span></a><nav class="site-nav" aria-label="主导航"><a class="nav-link" href="/zh-Hans/" data-discover="true">首页</a><a aria-current="page" class="nav-link active" href="/zh-Hans/projects/" data-discover="true">项目</a><a class="nav-link" href="/zh-Hans/tools/" data-discover="true">工具</a><a class="nav-link" href="/zh-Hans/downloads/" data-discover="true">下载</a><a class="nav-link" href="/zh-Hans/about/" data-discover="true">关于</a></nav><div class="header-actions"><div class="language-menu"><button type="button" class="icon-button" aria-expanded="false" aria-controls="language-menu" aria-label="切换语言" title="切换语言"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path></svg><span class="sr-only">简体中文</span></button></div><a class="icon-button icon-button--github" href="https://github.com/johntheprime" target="_blank" rel="noopener noreferrer" aria-label="GitHub 主页（在新标签页打开）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.18c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg></a><button type="button" class="icon-button" aria-label="切换配色主题"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button><button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div></div></header><main id="main" class="site-main"><div class="container project-detail"><nav class="breadcrumbs" aria-label="面包屑导航"><a href="/zh-Hans/" data-discover="true">首页</a><span aria-hidden="true">/</span><a href="/zh-Hans/projects/" data-discover="true">项目</a><span aria-hidden="true">/</span><span aria-current="page">zpython</span></nav><div class="project-detail__grid"><article><header class="project-detail__header"><p class="eyebrow">系统与基础设施</p><h1>zpython</h1><p class="project-detail__tagline">用 Zig 从零编写的 Python 解释器。</p><div class="pill-row" style="margin-top:1.2rem"><span class="pill">Zig</span><span class="pill">Interpreters</span><span class="pill">Compilers</span></div></header><div class="project-detail__body prose"><p>zpython 是用 Zig 从零实现的 Python 解释器。处理流程刻意保持清晰：源码先变成词法单元，再生成由 arena 管理的 AST，最后由树遍历虚拟机执行。</p><p>目前支持整数运算、变量、赋值和 print，既能运行文件，也提供 REPL。路线图分阶段加入控制流、函数与闭包、字符串与集合、类、异常、生成器和导入。</p><h2>项目亮点</h2><ul class="highlight-list"><li>词法分析、递归下降解析、AST 与树遍历虚拟机</li><li>文件运行与交互式 REPL</li><li>arena 管理的 AST</li><li>分阶段语言特性路线图</li><li>仓库内附架构说明</li></ul><h2>技术栈</h2><div class="pill-row"><span class="pill">Zig</span><span class="pill">Interpreters</span><span class="pill">Compilers</span></div></div></article><aside class="project-sidebar"><section class="card sidebar-card"><h2>详情</h2><dl class="detail-meta"><div><dt>语言</dt><dd>Zig</dd></div><div><dt>状态</dt><dd>开发中</dd></div><div><dt>许可证</dt><dd>未注明</dd></div><div><dt>更新于</dt><dd><time dateTime="2026-05-10">2026年5月10日</time></dd></div></dl></section><section class="card sidebar-card"><h2>链接</h2><div class="sidebar-actions"><a class="button button--primary" href="https://github.com/johntheprime/zpython" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 ↗</a></div></section><section class="card sidebar-card"><h2>相关项目</h2><div class="related-projects"><a href="/zh-Hans/projects/ffmpeg-shared-libs/" data-discover="true">FFmpeg Shared Libs<span>通过 GitHub Actions 构建的 Android FFmpeg 共享库。</span></a></div></section></aside></div></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a class="brand" href="/zh-Hans/" data-discover="true"><span class="brand__mark" aria-hidden="true">J</span><span class="brand__text"><strong>John</strong><span>软件工程师</span></span></a><p>本地优先的应用、浏览器工具与语言实验。所有项目公开构建，并随手记录设计过程。</p></div><div><h2>导航</h2><ul><li><a href="/zh-Hans/" data-discover="true">首页</a></li><li><a href="/zh-Hans/projects/" data-discover="true">项目</a></li><li><a href="/zh-Hans/tools/" data-discover="true">工具</a></li><li><a href="/zh-Hans/downloads/" data-discover="true">下载</a></li><li><a href="/zh-Hans/about/" data-discover="true">关于</a></li></ul></div><div><h2>其他</h2><ul><li><a href="https://github.com/johntheprime" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://johntheprime.github.io/sitemap.xml">站点地图</a></li></ul></div></div><div class="site-footer__bottom"><p>© 2026 John 保留所有权利。</p><p>由 React 与 Vite 构建，托管于 GitHub Pages。</p></div></div></footer></div>
+  </body>
+</html>

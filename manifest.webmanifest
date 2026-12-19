@@ -1,0 +1,16 @@
+{
+  "name": "John — Software Engineer",
+  "short_name": "John",
+  "description": "Local-first apps, browser tools, and developer projects by John.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
