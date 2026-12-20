@@ -6,7 +6,7 @@
     "url": "https://github.com/thunderbird/thunderbird-android",
     "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
     "language": "Kotlin",
-    "stars": 14420,
+    "stars": 14425,
     "topics": [
       "android",
       "communication",
@@ -37,7 +37,7 @@
     "url": "https://github.com/tiann/iDroid",
     "description": "Open an app. You're in iOS.",
     "language": "C++",
-    "stars": 16617,
+    "stars": 17352,
     "topics": [
       "android",
       "ios",
@@ -54,7 +54,7 @@
     "url": "https://github.com/RT-Thread/rt-thread",
     "description": "RT-Thread is an open source IoT Real-Time Operating System (RTOS).                                                                                                https://rt-thread.github.io/rt-thread/",
     "language": "C",
-    "stars": 12401,
+    "stars": 12402,
     "topics": [
       "aiot",
       "arm",
@@ -129,7 +129,7 @@
     "url": "https://github.com/deepseek-ai/deepseek-harness",
     "description": "DeepSeek Harness: Everything is a Plugin.",
     "language": "TypeScript",
-    "stars": 297412,
+    "stars": 297777,
     "topics": [
       "ai-agents",
       "cordis",
