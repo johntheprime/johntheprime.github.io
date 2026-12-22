@@ -6,7 +6,7 @@
     "url": "https://github.com/thunderbird/thunderbird-android",
     "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
     "language": "Kotlin",
-    "stars": 14431,
+    "stars": 14441,
     "topics": [
       "android",
       "communication",
@@ -35,11 +35,12 @@
     "name": "iDroid",
     "fullName": "tiann/iDroid",
     "url": "https://github.com/tiann/iDroid",
-    "description": "Open an app. You're in iOS.",
+    "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
     "language": "C++",
-    "stars": 18055,
+    "stars": 18524,
     "topics": [
       "android",
+      "homeview",
       "ios",
       "ios-on-android"
     ],
@@ -54,7 +55,7 @@
     "url": "https://github.com/RT-Thread/rt-thread",
     "description": "RT-Thread is an open source IoT Real-Time Operating System (RTOS).                                                                                                https://rt-thread.github.io/rt-thread/",
     "language": "C",
-    "stars": 12405,
+    "stars": 12404,
     "topics": [
       "aiot",
       "arm",
@@ -129,7 +130,7 @@
     "url": "https://github.com/deepseek-ai/deepseek-harness",
     "description": "DeepSeek Harness: Everything is a Plugin.",
     "language": "TypeScript",
-    "stars": 298198,
+    "stars": 298646,
     "topics": [
       "ai-agents",
       "cordis",
