@@ -6,7 +6,7 @@
     "url": "https://github.com/thunderbird/thunderbird-android",
     "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
     "language": "Kotlin",
-    "stars": 14443,
+    "stars": 14451,
     "topics": [
       "android",
       "communication",
@@ -37,7 +37,7 @@
     "url": "https://github.com/tiann/iDroid",
     "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
     "language": "C++",
-    "stars": 19530,
+    "stars": 20367,
     "topics": [
       "android",
       "homeview",
@@ -130,7 +130,7 @@
     "url": "https://github.com/deepseek-ai/deepseek-harness",
     "description": "DeepSeek Harness: Everything is a Plugin.",
     "language": "TypeScript",
-    "stars": 299088,
+    "stars": 299667,
     "topics": [
       "ai-agents",
       "cordis",
