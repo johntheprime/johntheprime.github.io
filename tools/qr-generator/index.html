@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="color-scheme" content="light dark" />
+    <title>QR Code Generator — Free, Private, No Upload | John</title>
+    <meta name="description" content="Create a QR code locally in your browser, choose the size and error-correction level, and download it as SVG or PNG." />
+    <link rel="canonical" href="https://johntheprime.github.io/tools/qr-generator/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="John" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:title" content="QR Code Generator — Free, Private, No Upload | John" />
+    <meta property="og:description" content="Create a QR code locally in your browser, choose the size and error-correction level, and download it as SVG or PNG." />
+    <meta property="og:url" content="https://johntheprime.github.io/tools/qr-generator/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="QR Code Generator — Free, Private, No Upload | John" />
+    <meta name="twitter:description" content="Create a QR code locally in your browser, choose the size and error-correction level, and download it as SVG or PNG." />
+    <link rel="alternate" hreflang="en" href="https://johntheprime.github.io/tools/qr-generator/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://johntheprime.github.io/zh-Hans/tools/qr-generator/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://johntheprime.github.io/zh-Hant/tools/qr-generator/" />
+    <link rel="alternate" hreflang="fr" href="https://johntheprime.github.io/fr/tools/qr-generator/" />
+    <link rel="alternate" hreflang="it" href="https://johntheprime.github.io/it/tools/qr-generator/" />
+    <link rel="alternate" hreflang="de" href="https://johntheprime.github.io/de/tools/qr-generator/" />
+    <link rel="alternate" hreflang="es" href="https://johntheprime.github.io/es/tools/qr-generator/" />
+    <link rel="alternate" hreflang="x-default" href="https://johntheprime.github.io/tools/qr-generator/" />
+    <script type="application/ld+json" id="page-jsonld">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://johntheprime.github.io/#person","name":"John","url":"https://johntheprime.github.io/about/","jobTitle":"Software Engineer","description":"Software engineer building local-first apps, browser extensions, and developer tools. Explore original open-source projects, downloads, and free browser-based utilities.","sameAs":["https://github.com/johntheprime"]},{"@type":"WebSite","@id":"https://johntheprime.github.io/#website","url":"https://johntheprime.github.io/","name":"John — Software Engineer","description":"Software engineer building local-first apps, browser extensions, and developer tools. Explore original open-source projects, downloads, and free browser-based utilities.","inLanguage":"en","publisher":{"@id":"https://johntheprime.github.io/#person"}},{"@type":"WebApplication","@id":"https://johntheprime.github.io/tools/qr-generator/#app","name":"QR Code Generator","description":"Create a QR code locally in your browser, choose the size and error-correction level, and download it as SVG or PNG.","url":"https://johntheprime.github.io/tools/qr-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Encode URLs, text, email addresses, or short messages","Adjustable size and error-correction level","Download a crisp SVG or a high-resolution PNG","Generated entirely in the browser"],"publisher":{"@id":"https://johntheprime.github.io/#person"}},{"@type":"FAQPage","@id":"https://johntheprime.github.io/tools/qr-generator/#faq","url":"https://johntheprime.github.io/tools/qr-generator/","mainEntity":[{"@type":"Question","name":"Do QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"No. This tool creates a static QR code that contains your text directly. It does not point to a redirect service, so it keeps working as long as the encoded content is valid."}},{"@type":"Question","name":"Are my QR codes uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The QR code is generated in your browser with JavaScript. The text you enter is never sent to this site or to a third-party API."}},{"@type":"Question","name":"Can I print or use the QR code commercially?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can download the SVG or PNG and use it in personal or commercial projects. The code encodes your content, so you are responsible for the content and any trademark or licensing requirements."}},{"@type":"Question","name":"Why does a long message fail?","acceptedAnswer":{"@type":"Answer","text":"QR codes have a finite data capacity that depends on the error-correction level. Higher correction levels survive more damage but hold less text. Shorten the message or choose a lower correction level."}}]},{"@type":"BreadcrumbList","@id":"https://johntheprime.github.io/tools/qr-generator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://johntheprime.github.io/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://johntheprime.github.io/tools/"},{"@type":"ListItem","position":3,"name":"QR Code Generator","item":"https://johntheprime.github.io/tools/qr-generator/"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light");
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+
+      (function () {
+        var hash = window.location.hash;
+        if (!hash || hash.indexOf("#/") !== 0) return;
+
+        var path = hash.slice(1);
+        var routes = {
+          "/": "/",
+          "/tools": "/tools/",
+          "/tools/": "/tools/",
+          "/about": "/about/",
+          "/about/": "/about/",
+          "/projects": "/projects/",
+          "/projects/": "/projects/",
+        };
+        var target =
+          path.indexOf("/blogs") === 0 ? "/projects/" : routes[path];
+
+        if (target) window.location.replace(target);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bd8Yvije.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CTY6TuEa.css">
+  </head>
+  <body>
+    <div id="root"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="container site-header__inner"><a class="brand" href="/" data-discover="true"><span class="brand__mark" aria-hidden="true">J</span><span class="brand__text"><strong>John</strong><span>Software Engineer</span></span></a><nav class="site-nav" aria-label="Primary"><a class="nav-link" href="/" data-discover="true">Home</a><a class="nav-link" href="/projects/" data-discover="true">Projects</a><a aria-current="page" class="nav-link active" href="/tools/" data-discover="true">Tools</a><a class="nav-link" href="/downloads/" data-discover="true">Downloads</a><a class="nav-link" href="/about/" data-discover="true">About</a></nav><div class="header-actions"><div class="language-menu"><button type="button" class="icon-button" aria-expanded="false" aria-controls="language-menu" aria-label="Change language" title="Change language"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg><span class="sr-only">English</span></button></div><a class="icon-button icon-button--github" href="https://github.com/johntheprime" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.18c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg></a><button type="button" class="icon-button" aria-label="Toggle color theme"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button><button type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div></div></header><main id="main" class="site-main"><div class="container tool-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/" data-discover="true">Home</a><span aria-hidden="true">/</span><a href="/tools/" data-discover="true">Tools</a><span aria-hidden="true">/</span><span aria-current="page">QR Code Generator</span></nav><header class="page-intro"><p class="eyebrow">Web tool</p><h1>QR Code Generator</h1><p>Encode a URL or short message into a static QR code. Everything is generated in this browser tab, and you can download the result as an SVG or PNG.</p></header><div class="tool-layout"><section class="card tool-widget" aria-labelledby="qr-widget-title"><h2 id="qr-widget-title">Create a QR code</h2><form class="form-grid" noValidate=""><div class="field"><label for="_R_5_">Text or URL</label><textarea id="_R_5_" class="textarea" rows="4" placeholder="https://example.com or any text" spellCheck="false" aria-describedby="_R_5_-hint"></textarea><span class="field__hint" id="_R_5_-hint">0 bytes used. A static QR code keeps working without a redirect service.</span></div><div class="options-grid"><div class="field"><label for="_R_5H1_">Error correction</label><select id="_R_5H1_" class="select"><option value="L">Low (7%)</option><option value="M" selected="">Medium (15%)</option><option value="Q">Quartile (25%)</option><option value="H">High (30%)</option></select></div><div class="field"><label for="_R_5H2_">Size: 240px</label><input id="_R_5H2_" type="range" min="160" max="480" step="20" value="240"/><span class="field__hint">Larger sizes are easier to print and scan.</span></div></div></form><div class="qr-preview"><p class="empty-state" style="margin:0">Enter text that fits the selected error-correction level to see a preview.</p></div><div class="qr-actions"><button type="button" class="button button--primary" disabled="">Download SVG</button><button type="button" class="button button--ghost" disabled="">Download PNG</button></div><p class="sr-only" role="status" aria-live="polite"></p></section><div class="tool-copy"><h2>How this works</h2><p>This page uses a local JavaScript QR encoder. Your text is never uploaded, logged, or sent to a third-party service. The generated code is static: the data is stored directly in the pattern, so it does not depend on this site staying online.</p><h2>Choosing an error-correction level</h2><p>Higher levels keep the code readable when it is partially covered, dirty, or printed small, but they reduce how much text fits. Medium is a good default; high suits codes printed on packaging or used in less controlled conditions.</p><h2>Tips for printing</h2><ul><li>Keep a clear quiet zone around the code.</li><li>Prefer dark modules on a light background.</li><li>Download the SVG when you need scalable print quality.</li><li>Test the printed code with the phone you expect to use.</li></ul><h2>Questions</h2><div class="faq"><details><summary>Do QR codes expire?</summary><p>No. This tool creates a static QR code that contains your text directly. It does not point to a redirect service, so it keeps working as long as the encoded content is valid.</p></details><details><summary>Are my QR codes uploaded anywhere?</summary><p>No. The QR code is generated in your browser with JavaScript. The text you enter is never sent to this site or to a third-party API.</p></details><details><summary>Can I print or use the QR code commercially?</summary><p>Yes. You can download the SVG or PNG and use it in personal or commercial projects. The code encodes your content, so you are responsible for the content and any trademark or licensing requirements.</p></details><details><summary>Why does a long message fail?</summary><p>QR codes have a finite data capacity that depends on the error-correction level. Higher correction levels survive more damage but hold less text. Shorten the message or choose a lower correction level.</p></details></div></div></div></div></main><footer class="site-footer"><div class="container"><div class="site-footer__grid"><div class="site-footer__brand"><a class="brand" href="/" data-discover="true"><span class="brand__mark" aria-hidden="true">J</span><span class="brand__text"><strong>John</strong><span>Software Engineer</span></span></a><p>Local-first apps, browser tools, and language experiments. Built in the open and documented as it goes.</p></div><div><h2>Navigate</h2><ul><li><a href="/" data-discover="true">Home</a></li><li><a href="/projects/" data-discover="true">Projects</a></li><li><a href="/tools/" data-discover="true">Tools</a></li><li><a href="/downloads/" data-discover="true">Downloads</a></li><li><a href="/about/" data-discover="true">About</a></li></ul></div><div><h2>Elsewhere</h2><ul><li><a href="https://github.com/johntheprime" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li><li><a href="https://johntheprime.github.io/sitemap.xml">Sitemap</a></li></ul></div></div><div class="site-footer__bottom"><p>© 2026 John. All rights reserved.</p><p>Built with React and Vite. Hosted on GitHub Pages.</p></div></div></footer></div>
+  </body>
+</html>
