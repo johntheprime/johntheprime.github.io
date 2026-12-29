@@ -21,6 +21,40 @@
       }
     ]
   },
+  "johntheprime/pocket-gallery": {
+    "repo": "johntheprime/pocket-gallery",
+    "tag": "v1.35.0",
+    "name": "PocketGallery 1.35.0",
+    "url": "https://github.com/johntheprime/pocket-gallery/releases/tag/v1.35.0",
+    "publishedAt": "2026-12-29T08:08:07Z",
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "pocket-gallery-1.35.0-arm64-v8a.apk",
+        "url": "https://github.com/johntheprime/pocket-gallery/releases/download/v1.35.0/pocket-gallery-1.35.0-arm64-v8a.apk",
+        "size": 134215868,
+        "kind": "apk"
+      },
+      {
+        "name": "pocket-gallery-1.35.0-armeabi-v7a.apk",
+        "url": "https://github.com/johntheprime/pocket-gallery/releases/download/v1.35.0/pocket-gallery-1.35.0-armeabi-v7a.apk",
+        "size": 119372134,
+        "kind": "apk"
+      },
+      {
+        "name": "pocket-gallery-1.35.0-x86.apk",
+        "url": "https://github.com/johntheprime/pocket-gallery/releases/download/v1.35.0/pocket-gallery-1.35.0-x86.apk",
+        "size": 141700214,
+        "kind": "apk"
+      },
+      {
+        "name": "pocket-gallery-1.35.0-x86_64.apk",
+        "url": "https://github.com/johntheprime/pocket-gallery/releases/download/v1.35.0/pocket-gallery-1.35.0-x86_64.apk",
+        "size": 143410907,
+        "kind": "apk"
+      }
+    ]
+  },
   "johntheprime/youtube-comments": {
     "repo": "johntheprime/youtube-comments",
     "tag": "v1.6.0-build.1",
