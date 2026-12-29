@@ -1,12 +1,30 @@
 [
   {
+    "id": 1209268581,
+    "name": "darwin-skill",
+    "fullName": "alchaincyf/darwin-skill",
+    "url": "https://github.com/alchaincyf/darwin-skill",
+    "description": "达尔文.skill —— 一个让你的Skill无限进化的系统：评估→改进→测试→保留或回滚 | Autoresearch-inspired autonomous skill optimization for Claude Code. Evaluate, improve, test, keep or revert.",
+    "language": "HTML",
+    "stars": 7510,
+    "topics": [
+      "agent-skills",
+      "ai-agents",
+      "autoresearch",
+      "claude-code"
+    ],
+    "fork": false,
+    "archived": false,
+    "starredAt": "2026-12-29T05:49:35Z"
+  },
+  {
     "id": 1326671,
     "name": "thunderbird-android",
     "fullName": "thunderbird/thunderbird-android",
     "url": "https://github.com/thunderbird/thunderbird-android",
     "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
     "language": "Kotlin",
-    "stars": 14469,
+    "stars": 14473,
     "topics": [
       "android",
       "communication",
@@ -37,7 +55,7 @@
     "url": "https://github.com/tiann/iDroid",
     "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
     "language": "C++",
-    "stars": 22468,
+    "stars": 22925,
     "topics": [
       "android",
       "homeview",
@@ -122,23 +140,5 @@
     "fork": false,
     "archived": false,
     "starredAt": "2026-11-28T06:52:32Z"
-  },
-  {
-    "id": 1333065091,
-    "name": "deepseek-harness",
-    "fullName": "deepseek-ai/deepseek-harness",
-    "url": "https://github.com/deepseek-ai/deepseek-harness",
-    "description": "DeepSeek Harness: Everything is a Plugin.",
-    "language": "TypeScript",
-    "stars": 301566,
-    "topics": [
-      "ai-agents",
-      "cordis",
-      "dsh",
-      "dsh-plugin"
-    ],
-    "fork": false,
-    "archived": false,
-    "starredAt": "2026-11-28T05:21:53Z"
   }
 ]

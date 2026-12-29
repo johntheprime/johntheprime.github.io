@@ -30,11 +30,12 @@ describe("release lookup", () => {
   });
 
   it("handles a download without a packaged release", () => {
-    expect(getReleaseDetails(juejin)).toEqual({
-      release: null,
-      primary: null,
-      secondary: [],
-    });
+    const {release, primary, secondary} = getReleaseDetails(juejin);
+    expect(release?.tag).toBe("v2.3");
+    expect(release?.prerelease).toBe(false);
+    expect(primary?.kind).toBe("zip");
+    expect(secondary).toHaveLength(1);
+    expect(secondary[0]?.kind).toBe("crx");
   });
 
   it("does not depend on the project catalogue", () => {

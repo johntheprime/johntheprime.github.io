@@ -24,7 +24,7 @@ export const projects = [
     featured: true,
     status: "active",
     created: "2026-04-12",
-    updated: "2026-12-13",
+    updated: "2026-12-28",
   },
   {
     slug: "youtube-comments",
@@ -38,7 +38,7 @@ export const projects = [
     featured: true,
     status: "active",
     created: "2026-11-29",
-    updated: "2026-11-29",
+    updated: "2026-12-19",
   },
   {
     slug: "juejin-comments",
@@ -50,9 +50,9 @@ export const projects = [
     stack: ["JavaScript", "Chrome Extensions", "Manifest V3", "Juejin API"],
     license: null,
     featured: false,
-    status: "sourceAvailable",
+    status: "active",
     created: "2026-11-25",
-    updated: "2026-11-25",
+    updated: "2026-12-17",
   },
   {
     slug: "fastapi-notes",
@@ -66,7 +66,7 @@ export const projects = [
     featured: true,
     status: "maintained",
     created: "2021-05-31",
-    updated: "2026-04-11",
+    updated: "2026-12-16",
   },
   {
     slug: "tender-crawler",
@@ -108,7 +108,7 @@ export const projects = [
     featured: false,
     status: "maintained",
     created: "2024-08-18",
-    updated: "2024-08-18",
+    updated: "2026-12-16",
   },
 ];
 

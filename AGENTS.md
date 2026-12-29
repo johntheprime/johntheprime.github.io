@@ -433,10 +433,11 @@ docs: add architecture and agent guide
 i18n: add Simplified Chinese, Traditional Chinese, French, Italian, German, and Spanish
 ```
 
-### 7.2 Pull before committing
+### 7.2 Pull before starting work and before committing
 
 - GitHub Actions pushes scheduled `starred: refresh recent GitHub stars` commits to `main` (see `.github/workflows/sync-stars.yml`), so local `main` can diverge while work is in progress.
-- Before every commit (and before starting feature work), run `git pull` from `main`. This repository sets `pull.rebase false` locally so diverged branches are merged, not rebased.
+- **Always** run `git pull` from `main` before starting any code changes. Never begin editing files on a stale checkout.
+- Before every commit, run `git pull` from `main` again. This repository sets `pull.rebase false` locally so diverged branches are merged, not rebased.
 - Resolve any conflicts and rerun the required checks before committing.
 - Keep remote generated commits intact and never force-push `main`.
 

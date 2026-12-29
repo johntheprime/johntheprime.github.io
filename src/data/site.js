@@ -8,7 +8,7 @@ export const site = {
   url: "https://johntheprime.github.io",
   github: "https://github.com/johntheprime",
   copyrightYear: 2026,
-  lastUpdated: "2026-12-14",
+  lastUpdated: "2026-12-29",
   nav: [
     { key: "home", path: "/" },
     { key: "projects", path: "/projects/" },
