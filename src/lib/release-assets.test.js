@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getAssetArch,
   getAssetKind,
   getSecondaryAssets,
   pickPrimaryAsset,
@@ -20,6 +21,41 @@ describe("asset classification", () => {
     expect(getAssetKind("libs.tar.gz")).toBe("tarball");
     expect(getAssetKind("SHA256SUMS.txt")).toBe("checksum");
     expect(getAssetKind("notes.txt")).toBe("other");
+  });
+});
+
+describe("APK architecture extraction", () => {
+  it("extracts arm64-v8a from full pocket-gallery asset name", () => {
+    expect(getAssetArch("pocket-gallery-1.35.0-arm64-v8a.apk")).toBe(
+      "arm64-v8a",
+    );
+  });
+
+  it("extracts x86_64 from full pocket-gallery asset name", () => {
+    expect(getAssetArch("pocket-gallery-1.35.0-x86_64.apk")).toBe(
+      "x86_64",
+    );
+  });
+
+  it("extracts armeabi-v7a from full pocket-gallery asset name", () => {
+    expect(getAssetArch("pocket-gallery-1.35.0-armeabi-v7a.apk")).toBe(
+      "armeabi-v7a",
+    );
+  });
+
+  it("extracts x86 from full pocket-gallery asset name", () => {
+    expect(getAssetArch("pocket-gallery-1.35.0-x86.apk")).toBe("x86");
+  });
+
+  it("returns null for non-APK names", () => {
+    expect(getAssetArch("tool.zip")).toBeNull();
+    expect(getAssetArch("tool.crx")).toBeNull();
+    expect(getAssetArch("SHA256SUMS.txt")).toBeNull();
+  });
+
+  it("returns null when no known arch is present", () => {
+    expect(getAssetArch("app.apk")).toBeNull();
+    expect(getAssetArch("pocket-gallery-1.35.0-unknown.apk")).toBeNull();
   });
 });
 

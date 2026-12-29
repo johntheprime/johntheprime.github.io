@@ -10,6 +10,18 @@ export function getAssetKind(name) {
   return "other";
 }
 
+const APK_ARCHS = new Set(["arm64-v8a", "armeabi-v7a", "x86", "x86_64"]);
+
+export function getAssetArch(name) {
+  if (!name || !name.toLowerCase().endsWith(".apk")) return null;
+
+  const base = name.slice(0, -4);
+  for (const arch of APK_ARCHS) {
+    if (base.endsWith(`-${arch}`)) return arch;
+  }
+  return null;
+}
+
 export function pickPrimaryAsset(assets, kind) {
   const preferredKinds = {
     app: ["apk"],

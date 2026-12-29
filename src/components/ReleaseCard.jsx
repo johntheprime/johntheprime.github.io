@@ -1,5 +1,6 @@
 import { formatBytes, formatDate } from "../lib/format";
 import { getReleaseDetails } from "../lib/releases";
+import { getAssetArch } from "../lib/release-assets";
 import { interpolate } from "../i18n";
 import { useLocale } from "../i18n/locale-context";
 
@@ -14,6 +15,12 @@ export default function ReleaseCard({ download, compact = false }) {
   const { release, primary, secondary } = getReleaseDetails(download);
   const repoUrl = `https://github.com/${download.repo}`;
   const platform = content.ui[PLATFORM_KEYS[download.kind]];
+
+  const assetLabel = (asset) => {
+    const label = content.ui.assetLabels[asset.kind] ?? content.ui.assetLabels.other;
+    const arch = getAssetArch(asset.name);
+    return arch ? `${label} (${arch})` : label;
+  };
 
   return (
     <article
@@ -49,7 +56,7 @@ export default function ReleaseCard({ download, compact = false }) {
                 rel="noopener noreferrer"
               >
                 {interpolate(content.ui.downloadAsset, {
-                  asset: content.ui.assetLabels[primary.kind],
+                  asset: assetLabel(primary),
                 })}{" "}
                 · {formatBytes(primary.size)}
               </a>
@@ -64,7 +71,7 @@ export default function ReleaseCard({ download, compact = false }) {
                 rel="noopener noreferrer"
                 key={asset.name}
               >
-                {content.ui.assetLabels[asset.kind]} ·{" "}
+                {assetLabel(asset)} ·{" "}
                 {formatBytes(asset.size)}
               </a>
             ))}
