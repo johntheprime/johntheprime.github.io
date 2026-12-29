@@ -461,6 +461,40 @@ const zhHant = {
         "Apache-2.0 授權",
       ],
     },
+    "ai-vision-inspector": {
+      tagline:
+        "邊緣 AI 缺陷檢測：PP-LCNetV2 視覺模型運行於 Paddle Inference，剔除閘門由 PLC 把關。",
+      summary:
+        "面向食品與醫藥產線的工業級檢測：工業相機擷取影像，PaddlePaddle 推理在邊緣本地運行，剔除決策由 PLC 獨立掌控。",
+      description: [
+        "ai-vision-inspector 是一套用於食品、醫藥生產線的邊緣 AI 缺陷檢測系統。工業相機擷取影像，邊緣服務在本地運行 Paddle Inference，剔除決策由 PLC 掌管。Vue3 儀表板經 nginx 在區域網路提供服務。",
+        "判定結果持久化到 PostgreSQL，中央控制面提供模型註冊、設定邊界、稽核鏈、內容定址封存、設備監控與 IQ/OQ/PQ 驗證生命週期。",
+      ],
+      highlights: [
+        "PP-LCNetV2 視覺模型配合 Paddle Inference",
+        "工業相機輸入，PLC 掌控剔除閘門",
+        "帶 REST API 的邊緣推理服務",
+        "Vue3 區域網路儀表板，由 nginx 托管",
+        "MIT 授權",
+      ],
+    },
+    "pocket-gallery": {
+      tagline:
+        "私密、本地優先的 Android 相簿：搜尋照片裡的文字，找出長得像的照片。",
+      summary:
+        "Pocket Gallery 讓照片留在手機上，並依片中的文字與畫面內容檢索。OCR、影像嵌入與壓縮全部在裝置端完成——無帳號、無雲端、無 INTERNET 權限。",
+      description: [
+        "Pocket Gallery 是本地優先的 Android 相簿管理應用。離線 OCR 為截圖、票據、筆記和文件建立索引，裝置端影像嵌入找出畫面相似的照片。文字命中與語義相近的結果並排呈現。",
+        "壓縮會縮小大體積照片，同時把無損原圖保存在獨立相簿中，可隨時恢復。應用支援英文、簡體中文、繁體中文，並提供淺色與深色主題。",
+      ],
+      highlights: [
+        "離線 OCR，檢索照片中的文字",
+        "裝置端影像相似度搜尋",
+        "無 INTERNET 權限——絕不上傳",
+        "支援英文、簡體中文、繁體中文",
+        "壓縮不丟原圖，可隨時恢復",
+      ],
+    },
   },
   tools: {
     "qr-generator": {

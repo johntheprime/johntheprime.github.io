@@ -52,6 +52,7 @@ describe("download catalogue", () => {
     expect(getDownloadByProject("zpython")).toBeNull();
     expect(getDownloadsBySection("installable").map((item) => item.slug)).toEqual([
       "pocket-weibo",
+      "pocket-gallery",
       "youtube-comments",
       "juejin-comments",
     ]);

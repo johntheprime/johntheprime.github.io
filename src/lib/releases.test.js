@@ -29,7 +29,7 @@ describe("release lookup", () => {
     expect(secondary.map((asset) => asset.kind)).toContain("checksum");
   });
 
-  it("handles a download without a packaged release", () => {
+  it("handles a release with assets", () => {
     const {release, primary, secondary} = getReleaseDetails(juejin);
     expect(release?.tag).toBe("v2.3");
     expect(release?.prerelease).toBe(false);

@@ -6,10 +6,17 @@ import {
   getLocaleFromPath,
   locales,
 } from "../src/i18n/locales.js";
+import { projects } from "../src/data/projects.js";
+import { tools } from "../src/data/tools.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = join(root, "dist");
-const expectedPages = 15 * locales.length;
+
+// One route per locale: home, projects index, each project detail, tools index,
+// each tool detail, downloads index, about.
+const routesPerLocale =
+  5 + projects.length + tools.length;
+const expectedPages = routesPerLocale * locales.length;
 const expectedAlternates = locales.length + 1;
 
 function fail(message) {

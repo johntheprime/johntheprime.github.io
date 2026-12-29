@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "../i18n/locales";
+import { projects } from "../data/projects";
+import { tools } from "../data/tools";
 import {
   getNotFoundMetadata,
   getPageMetadata,
@@ -7,7 +9,7 @@ import {
   getStaticPaths,
 } from "./seo";
 
-const routeCount = 15 * locales.length;
+const routeCount = (5 + projects.length + tools.length) * locales.length;
 
 describe("prerender routes", () => {
   const routes = getPrerenderRoutes();

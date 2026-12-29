@@ -474,6 +474,40 @@ const it = {
         "Licenza Apache-2.0",
       ],
     },
+    "ai-vision-inspector": {
+      tagline:
+        "Ispezione visiva AI sul bordo: modello PP-LCNetV2 su Paddle Inference, gestita dal PLC.",
+      summary:
+        "Ispezione industriale per linee di produzione alimentari e farmaceutiche: telecamere che catturano i fotogrammi, inferenza PaddlePaddle localmente sul bordo e decisione di scarto posseduta dal PLC.",
+      description: [
+        "ai-vision-inspector è un sistema di ispezione visiva AI sul bordo per linee di produzione alimentari e farmaceutiche. Le telecamere industriali catturano i fotogrammi, un servizio di inferenza Paddle gira localmente e il PLC possiede la decisione di scarto. Una dashboard Vue3 è servita sulla LAN tramite nginx.",
+        "Le decisioni sono salvate in PostgreSQL, e il piano di controllo centrale implementa il registro dei modelli, i limiti di configurazione, il registro di audit, un archivio content-addressed, il monitoraggio della flotta e un ciclo di validazione IQ/OQ/PQ.",
+      ],
+      highlights: [
+        "Modello di visione PP-LCNetV2 con Paddle Inference",
+        "Telecamere industriali, decisione di scarto posseduta dal PLC",
+        "Servizio di inferenza sul bordo con API REST",
+        "Dashboard Vue3 sulla LAN servita da nginx",
+        "Licenza MIT",
+      ],
+    },
+    "pocket-gallery": {
+      tagline:
+        "Una galleria Android privata e local-first: cerca il testo dentro le foto e trova immagini simili, tutto sul dispositivo.",
+      summary:
+        "Pocket Gallery tiene le foto sul telefono e le rende ricercabili in base alle parole che contengono e al loro aspetto. OCR, embeddings delle immagini e compressione girano interamente sul dispositivo: nessun account, nessun cloud, nessun permesso INTERNET.",
+      description: [
+        "Pocket Gallery è un gestore foto Android local-first. L'OCR offline indicizza screenshot, ricevute, note e documenti, mentre gli embeddings delle immagini sul dispositivo trovano le immagini visivamente simili. Le corrispondenze testuali e i risultati semantici vengono classificati fianco a fianco.",
+        "La compressione riduce il peso delle foto conservando gli originali a piena qualità in una libreria separata. L'app passa da inglese a cinese semplificato e tradizionale, con temi chiaro e scuro.",
+      ],
+      highlights: [
+        "OCR offline per il testo dentro le foto",
+        "Ricerca di similarità visiva sul dispositivo",
+        "Nessun permesso INTERNET\u00A0— nulla viene caricato",
+        "Libreria multilingue\u00A0: inglese, cinese semplificato, cinese tradizionale",
+        "Compressione con originali recuperabili",
+      ],
+    },
   },
   tools: {
     "qr-generator": {

@@ -188,7 +188,7 @@ locale is served from `/<locale>/...`: `zh-Hans`, `zh-Hant`, `fr`, `it`, `de`,
 | `/about/` | `/<locale>/about/` | About |
 | `/404.html` | — | Not found |
 
-That is 15 base pages × 7 locales = 105 indexable routes. Unknown prefixed paths
+That is 5 fixed routes per locale plus one route per project and one per tool, multiplied by 7 locales (119 indexable routes for the current data). Unknown prefixed paths
 fall through to a localized not-found page. Legacy hash URLs redirect to the
 clean equivalents.
 

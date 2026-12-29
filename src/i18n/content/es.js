@@ -476,6 +476,40 @@ const es = {
         "Licencia Apache-2.0",
       ],
     },
+    "ai-vision-inspector": {
+      tagline:
+        "Inspección de defectos con IA en el borde: modelo de visión PP-LCNetV2 sobre Paddle Inference, con el PLC a cargo del rechazo.",
+      summary:
+        "Inspección industrial para líneas de producción de alimentos y farmacéuticos: las cámaras industriales capturan fotogramas, la inferencia de PaddlePaddle se ejecuta localmente en el borde y un PLC controla la puerta de rechazo física.",
+      description: [
+        "ai-vision-inspector es un sistema de inspección visual con IA en el borde para líneas de producción de alimentos y farmacéuticos. Las cámaras industriales capturan fotogramas, un servicio de inferencia Paddle se ejecuta localmente y el PLC posee la decisión de rechazo. Un panel Vue3 se sirve en la LAN mediante nginx.",
+        "Las decisiones se guardan en PostgreSQL, y el plano de control central implementa un registro de modelos, límites de configuración, cadena de auditoría, archivo direccionado por contenido, monitoreo de flota y un ciclo de validación IQ/OQ/PQ.",
+      ],
+      highlights: [
+        "Modelo de visión PP-LCNetV2 con Paddle Inference",
+        "Entrada de cámaras industriales, rechazo a cargo del PLC",
+        "Servicio de inferencia en el borde con API REST",
+        "Panel Vue3 en LAN servido por nginx",
+        "Licencia MIT",
+      ],
+    },
+    "pocket-gallery": {
+      tagline:
+        "Una galería Android privada y local: busca el texto dentro de tus fotos y encuentra tomas parecidas, todo en el dispositivo.",
+      summary:
+        "Pocket Gallery mantiene las fotos en tu teléfono y las hace consultables por las palabras que contienen y por su aspecto. El OCR, los embeddings de imágenes y la compresión se ejecutan por completo en el dispositivo: sin cuentas, sin nube y sin permiso de INTERNET.",
+      description: [
+        "Pocket Gallery es un gestor de fotos Android local-first. El OCR sin conexión indexa capturas, recibos, notas y documentos, mientras los embeddings de imágenes en el dispositivo encuentran tomas visualmente parecidas. Las coincidencias de texto y los resultados semánticos se muestran y clasifican lado a lado.",
+        "La compresión reduce el peso de las fotos conservando los originales a máxima calidad en una biblioteca separada. La app alterna entre inglés, chino simplificado y chino tradicional, con temas claro y oscuro.",
+      ],
+      highlights: [
+        "OCR sin conexión para el texto dentro de las fotos",
+        "Búsqueda de similitud visual en el dispositivo",
+        "Sin permiso de INTERNET\u00A0— nada se sube",
+        "Biblioteca multilingüe\u00A0: inglés, chino simplificado, chino tradicional",
+        "Compresión con originales recuperables",
+      ],
+    },
   },
   tools: {
     "qr-generator": {

@@ -473,6 +473,40 @@ const en = {
         "Apache-2.0 licensed",
       ],
     },
+    "ai-vision-inspector": {
+      tagline:
+        "Edge AI defect inspection: PP-LCNetV2 vision model on Paddle Inference, owned on PLC.",
+      summary:
+        "Industrial production-line inspection: triggered cameras capture frames, PaddlePaddle inference runs locally on the edge, and a PLC owns the physical reject gate.",
+      description: [
+        "AI Vision Inspector is an edge AI defect inspection system for food and pharma production lines. Industrial cameras capture frames, an edge service runs Paddle Inference locally, and the PLC owns the reject decision. A Vue3 dashboard runs on LAN via nginx.",
+        "Persisted decisions live in PostgreSQL, and the central control plane implements model registry, config bounds, audit trail, content-addressed archive, fleet monitoring, and an IQ/OQ/PQ validation lifecycle.",
+      ],
+      highlights: [
+        "PP-LCNetV2 vision model with Paddle Inference",
+        "Industrial camera input, PLC-owned reject gate",
+        "Edge inference service with REST API",
+        "Vue3 LAN dashboard served by nginx",
+        "MIT licensed",
+      ],
+    },
+    "pocket-gallery": {
+      tagline:
+        "A private, local-first Android gallery. Search text inside photos and find similar shots, all on-device.",
+      summary:
+        "Pocket Gallery keeps photos on your phone and makes them searchable by the words inside them and by how they look. OCR, image embeddings, and compression run entirely on the device, with no account, no cloud, and no INTERNET permission.",
+      description: [
+        "Pocket Gallery is a local-first Android photo manager. Offline OCR indexes screenshots, receipts, notes, and documents, while on-device image embeddings find visually similar shots. Combining text matches with semantic results ranks both side by side.",
+        "Compression shrinks heavy photos while keeping full-quality originals in a separate library. The app switches between English, Simplified Chinese, and Traditional Chinese, and includes light and dark themes.",
+      ],
+      highlights: [
+        "Offline OCR for text inside photos",
+        "On-device image similarity search",
+        "No INTERNET permission — nothing uploads",
+        "Multilingual library: English, Simplified Chinese, Traditional Chinese",
+        "Compression with recoverable originals",
+      ],
+    },
   },
   tools: {
     "qr-generator": {

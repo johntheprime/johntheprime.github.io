@@ -478,6 +478,40 @@ const fr = {
         "Sous licence Apache-2.0",
       ],
     },
+    "ai-vision-inspector": {
+      tagline:
+        "Inspection visuelle par IA en périphérie\u00A0: modèle PP-LCNetV2 sur Paddle Inference, maîtrisé par le PLC.",
+      summary:
+        "Inspection industrielle de lignes de production alimentaires et pharmaceutiques\u00A0: caméras déclenchant la capture, inférence PaddlePaddle en local sur l'edge, décision de rejet possédée par le PLC.",
+      description: [
+        "ai-vision-inspector est un système d'inspection visuelle par IA en périphérie pour les lignes de production alimentaires et pharmaceutiques. Les caméras industrielles déclenchent la capture, un service d'inférence Paddle s'exécute localement, et le PLC possède la décision de rejet. Un tableau de bord Vue3 est servi sur le réseau local via nginx.",
+        "Les décisions sont persistées dans PostgreSQL, et le plan de contrôle central implémente un registre de modèles, des bornes de configuration, une piste d'audit, une archive adressée par contenu, la supervision de flotte et un cycle de validation IQ/OQ/PQ.",
+      ],
+      highlights: [
+        "Modèle de vision PP-LCNetV2 avec Paddle Inference",
+        "Caméras industrielles, décision de rejet possédée par le PLC",
+        "Service d'inférence sur l'edge avec API REST",
+        "Tableau de bord Vue3 sur le réseau local servi par nginx",
+        "Sous licence MIT",
+      ],
+    },
+    "pocket-gallery": {
+      tagline:
+        "Une galerie Android privée et locale\u00A0: recherchez le texte dans vos photos et trouvez des images similaires, tout sur l'appareil.",
+      summary:
+        "Pocket Gallery conserve vos photos sur votre téléphone et les rend interrogeables par les mots qu'elles contiennent et par leur apparence. OCR, embeddings d'images et compression tournent entièrement sur l'appareil. Pas de compte, pas de cloud, pas de permission INTERNET.",
+      description: [
+        "Pocket Gallery est un gestionnaire de photos Android local-first. L'OCR hors ligne indexe captures d'écran, reçus, notes et documents, tandis que des embeddings d'images sur l'appareil trouvent les images visuellement similaires. Les correspondances de texte et les résultats sémantiques sont classés côte à côte.",
+        "La compression réduit le poids des photos tout en conservant les originaux en pleine qualité dans une bibliothèque séparée. L'application bascule entre anglais, chinois simplifié et chinois traditionnel, et propose des thèmes clair et sombre.",
+      ],
+      highlights: [
+        "OCR hors ligne pour le texte dans les photos",
+        "Recherche de similarité visuelle sur l'appareil",
+        "Aucune permission INTERNET\u00A0— rien n'est envoyé",
+        "Bibliothèque multilingue\u00A0: anglais, chinois simplifié, chinois traditionnel",
+        "Compression avec originaux récupérables",
+      ],
+    },
   },
   tools: {
     "qr-generator": {

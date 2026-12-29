@@ -475,6 +475,40 @@ const de = {
         "Apache-2.0-Lizenz",
       ],
     },
+    "ai-vision-inspector": {
+      tagline:
+        "KI-Fehlererkennung am Edge: PP-LCNetV2-Vision-Modell auf Paddle Inference, im Besitz des PLC.",
+      summary:
+        "Industrielle Inspektion für Lebensmittel- und Pharma-Produktionslinien: Industrienkameras lösen die Aufnahme aus, die PaddlePaddle-Inferenz läuft lokal am Edge, und ein PLC besitzt die physische Aussonderklappe.",
+      description: [
+        "ai-vision-inspector ist ein KI-System zur Fehlererkennung am Edge für Lebensmittel- und Pharma-Produktionslinien. Industrienkameras nehmen Bilder auf, ein Edge-Dienst führt die Paddle-Inferenz lokal aus, und der PLC besitzt die Aussonderentscheidung. Ein Vue3-Dashboard läuft im LAN über nginx.",
+        "Entscheidungen werden in PostgreSQL gespeichert; die zentrale Steuerungsebene implementiert Modellregistrierung, Konfigurationsgrenzen, Audit-Kette, inhaltsadressierte Archivierung, Flottenüberwachung und einen IQ/OQ/PQ-Validierungszyklus.",
+      ],
+      highlights: [
+        "PP-LCNetV2-Vision-Modell mit Paddle Inference",
+        "Industrienkameras, Aussonderklappe im Besitz des PLC",
+        "Edge-Inferenzdienst mit REST-API",
+        "Vue3-LAN-Dashboard, ausgeliefert von nginx",
+        "MIT-Lizenz",
+      ],
+    },
+    "pocket-gallery": {
+      tagline:
+        "Eine private, lokale Android-Galerie: durchsuchen Sie den Text in Ihren Fotos und finden Sie ähnliche Aufnahmen, alles auf dem Gerät.",
+      summary:
+        "Pocket Gallery behält Fotos auf dem Telefon und macht sie über die enthaltenen Worte und ihr Aussehen auffindbar. OCR, Bild-Embeddings und Kompression laufen vollständig auf dem Gerät: kein Konto, keine Cloud, keine INTERNET-Berechtigung.",
+      description: [
+        "Pocket Gallery ist ein lokale-first Android-Fotoverwalter. Offline-OCR indiziert Screenshots, Belege, Notizen und Dokumente, während Bild-Embeddings auf dem Gerät visuell ähnliche Aufnahmen finden. Texttreffer und semantische Ergebnisse werden nebeneinander gerankt.",
+        "Die Komprimierung verkleinert schwere Fotos und bewahrt die Originale in voller Qualität in einer separaten Bibliothek. Die App wechselt zwischen Englisch, vereinfachtem und traditionellem Chinesisch und bietet helle und dunkle Designs.",
+      ],
+      highlights: [
+        "Offline-OCR für Text in Fotos",
+        "Bildsuche nach Ähnlichkeit auf dem Gerät",
+        "Keine INTERNET-Berechtigung — nichts wird hochgeladen",
+        "Mehrsprachige Bibliothek: Englisch, vereinfachtes und traditionelles Chinesisch",
+        "Komprimierung mit wiederherstellbaren Originalen",
+      ],
+    },
   },
   tools: {
     "qr-generator": {

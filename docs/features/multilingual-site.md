@@ -49,7 +49,7 @@ The 15 base pages are generated once per locale:
 | Downloads | `/downloads/` | `/<locale>/downloads/` |
 | About | `/about/` | `/<locale>/about/` |
 
-15 × 7 = **105 indexable routes**. Unknown prefixed paths render a localized
+5 fixed routes per locale plus one per project and one per tool, giving (5 + 9 + 3) × 7 = **119 indexable routes** for the current data. Unknown prefixed paths render a localized
 not-found page with `noindex`.
 
 ## 4. Architecture

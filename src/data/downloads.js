@@ -21,6 +21,14 @@ export const downloads = [
     section: "installable",
   },
   {
+    slug: "pocket-gallery",
+    projectSlug: "pocket-gallery",
+    name: "Pocket Gallery",
+    repo: "johntheprime/pocket-gallery",
+    kind: "app",
+    section: "installable",
+  },
+  {
     slug: "youtube-comments",
     projectSlug: "youtube-comments",
     name: "YouTube Comments Downloader",
