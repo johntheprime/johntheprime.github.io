@@ -6,7 +6,7 @@
     "url": "https://github.com/alchaincyf/darwin-skill",
     "description": "达尔文.skill —— 一个让你的Skill无限进化的系统：评估→改进→测试→保留或回滚 | Autoresearch-inspired autonomous skill optimization for Claude Code. Evaluate, improve, test, keep or revert.",
     "language": "HTML",
-    "stars": 7510,
+    "stars": 7516,
     "topics": [
       "agent-skills",
       "ai-agents",
@@ -24,7 +24,7 @@
     "url": "https://github.com/thunderbird/thunderbird-android",
     "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
     "language": "Kotlin",
-    "stars": 14473,
+    "stars": 14474,
     "topics": [
       "android",
       "communication",
@@ -55,7 +55,7 @@
     "url": "https://github.com/tiann/iDroid",
     "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
     "language": "C++",
-    "stars": 22925,
+    "stars": 23075,
     "topics": [
       "android",
       "homeview",
@@ -73,7 +73,7 @@
     "url": "https://github.com/RT-Thread/rt-thread",
     "description": "RT-Thread is an open source IoT Real-Time Operating System (RTOS).                                                                                                https://rt-thread.github.io/rt-thread/",
     "language": "C",
-    "stars": 12408,
+    "stars": 12409,
     "topics": [
       "aiot",
       "arm",
