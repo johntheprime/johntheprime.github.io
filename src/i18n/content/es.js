@@ -107,6 +107,13 @@ const es = {
     releases: "Versiones ↗",
     links: "Enlaces",
     relatedProjects: "Proyectos relacionados",
+    prototypeEyebrow: "Demostración interactiva",
+    prototypeTitle: "Prueba {name} en tu navegador.",
+    prototypeBody:
+      "Este prototipo UX autocontenido usa datos de ejemplo sintéticos y se ejecuta por completo en tu navegador. No es la aplicación Android y no se sube ni se envía nada a un servidor.",
+    prototypeLaunch: "Iniciar el prototipo interactivo",
+    prototypeOpenStandalone: "Abrir a pantalla completa ↗",
+    prototypeFrameTitle: "Prototipo interactivo de {name}",
     download: "Descarga",
     latestRelease: "Última versión",
     releaseAssetsNote:

@@ -107,6 +107,13 @@ const de = {
     releases: "Releases ↗",
     links: "Links",
     relatedProjects: "Ähnliche Projekte",
+    prototypeEyebrow: "Interaktive Demo",
+    prototypeTitle: "{name} im Browser ausprobieren.",
+    prototypeBody:
+      "Dieser eigenständige UX-Prototyp verwendet synthetische Beispieldaten und läuft vollständig in Ihrem Browser. Es ist nicht die Android-App; nichts wird hochgeladen oder an einen Server gesendet.",
+    prototypeLaunch: "Interaktiven Prototyp starten",
+    prototypeOpenStandalone: "Im Vollbild öffnen ↗",
+    prototypeFrameTitle: "Interaktiver Prototyp von {name}",
     download: "Download",
     latestRelease: "Neueste Version",
     releaseAssetsNote:

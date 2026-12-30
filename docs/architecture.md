@@ -1,7 +1,7 @@
 # Architecture
 
 - **Status:** Implemented, including multilingual routing. Remaining P1 work is tracked in §8.3.
-- **Last updated:** 2026-12-15
+- **Last updated:** 2026-12-31
 - **Audience:** Maintainers and AI agents
 - **Related:** [Feature spec](features/website-redesign-and-seo.md) · [Multilingual site](features/multilingual-site.md) · [AGENTS.md](../AGENTS.md)
 
@@ -231,6 +231,7 @@ src/data/tools.js       Tool catalog and structural metadata
 src/data/downloads.js   Distributable catalogue (repo, kind, section, project link)
 src/data/releases.json  Generated GitHub Release metadata
 src/data/starred.json   Generated snapshot of recently starred repositories
+public/prototypes/      Generated snapshots of project UX prototypes
 ```
 
 Structural data holds slugs, paths, categories, statuses, stacks, languages,
@@ -347,7 +348,23 @@ flowchart LR
 - Keep the committed snapshot if the API fails.
 - A scheduled workflow refreshes the snapshot, commits it, and dispatches the deploy when it changed.
 
-### 4.11 Target directory layout
+### 4.11 Project UX prototype flow
+
+```mermaid
+flowchart LR
+  Repo[Public project repo docs/ux-prototype.html] --> Sync[scripts/sync-prototypes.mjs]
+  Sync --> Snapshot[public/prototypes/slug/index.html noindex]
+  Snapshot --> Build[Vite + prerender]
+  Build --> Demo[ProjectDetail + PrototypeDemo iframe]
+```
+
+- `src/data/projects.js` declares an optional `prototype` path relative to each project's public GitHub repository.
+- `scripts/sync-prototypes.mjs` fetches the file from the public repository, injects `noindex,follow`, and keeps the existing snapshot if the file is missing, removed upstream, or the request fails.
+- The daily snapshot workflow and deploy workflow run `npm run sync:prototypes`; changed snapshots are committed separately from stars.
+- `PrototypeDemo` lazy-loads the synced HTML in a sandboxed iframe when the user launches it and links to the standalone full-screen copy.
+- Synced prototypes are validated in `scripts/check-dist.mjs`.
+
+### 4.12 Target directory layout
 
 ```text
 src/
@@ -383,10 +400,12 @@ src/
     release-assets.js
     releases.js
     starred.js
+    prototypes.js
   components/
     Header.jsx
     Footer.jsx
     ProjectCard.jsx
+    PrototypeDemo.jsx
     StarredCard.jsx
     ToolCard.jsx
     ToolShell.jsx
@@ -419,11 +438,13 @@ scripts/
   check-dist.mjs
   sync-releases.mjs
   sync-stars.mjs
+  sync-prototypes.mjs
 public/
   robots.txt
   favicon.svg
   manifest.webmanifest
   .nojekyll
+  prototypes/
 docs/
   architecture.md
   features/
@@ -435,7 +456,7 @@ docs/
 AGENTS.md
 ```
 
-### 4.12 Implementation status
+### 4.13 Implementation status
 
 Implemented:
 
@@ -449,6 +470,7 @@ Implemented:
 - Tools hub, QR generator, password generator, and image compressor (convert, crop, text overlay).
 - Build-time release sync and download cards.
 - Build-time starred-repository snapshot rendered on the Projects page.
+- Interactive Pocket Gallery UX prototype synced from its public repository and embedded on the project page.
 - Real `404.html` with `noindex`.
 - Hydration of pre-rendered markup and legacy hash redirects.
 - Vitest coverage for password generation, QR validation, image geometry/validation, locale parity, release selection, download catalogue integrity, starred selection, and SEO metadata.
@@ -486,6 +508,7 @@ Still open:
 - No analytics or third-party scripts by default.
 - JSON-LD is escaped before injection.
 - User content is not rendered with `dangerouslySetInnerHTML`.
+- Project prototypes are static, noindexed HTML served from the same origin; the project page embeds them in a sandboxed iframe without `allow-same-origin`.
 - External links use `rel="noopener noreferrer"`.
 - GitHub Pages cannot set custom response headers. If stronger CSP or security headers are required, use a custom domain behind Cloudflare or another proxy.
 

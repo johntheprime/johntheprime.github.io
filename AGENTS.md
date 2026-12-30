@@ -225,6 +225,7 @@ Pages are ordinary React components. Metadata and project/tool content come from
 - `src/i18n/LocaleProvider.jsx` — locale context and localized link helpers.
 - `src/lib/seo.js` — localized per-route titles, descriptions, canonicals, hreflang, and JSON-LD.
 - `src/lib/structured-data.js` — locale-aware schema.org helpers.
+- `src/lib/prototypes.js` — project prototype asset paths, public source URLs, and noindex injection.
 
 ### 5.2 Build-time pre-rendering
 
@@ -323,7 +324,19 @@ The Projects page ends with a “Recently starred” section that shows what Joh
 - A scheduled workflow (`.github/workflows/sync-stars.yml`) refreshes the snapshot, commits it to `main`, and dispatches the deploy when it changed.
 - Keep the star snapshot refresh in its own commit (`starred: refresh recent GitHub stars`); do not mix it with feature work.
 
-### 5.8 Internationalization
+### 5.8 Project UX prototypes
+
+Some original projects keep a self-contained `docs/ux-prototype.html` in their public GitHub repository.
+
+- Declare the repo-relative path with the optional `prototype` field in `src/data/projects.js`.
+- Run `npm run sync:prototypes` manually or during CI. `scripts/sync-prototypes.mjs` fetches the file from the public project repository, never from the local filesystem.
+- The script writes `public/prototypes/<slug>/index.html`, marks it `noindex,follow`, and keeps the previous snapshot if the file is missing, removed upstream, or the fetch fails. Never delete the local snapshot just because it disappeared upstream.
+- The daily snapshot workflow (`.github/workflows/sync-stars.yml`) refreshes both stars and prototypes and commits changed snapshots separately. The deploy workflow also runs the sync before building.
+- Project detail pages render `PrototypeDemo`, which lazy-loads the demo in a sandboxed iframe on user action and links to the full-screen copy. Never add `allow-same-origin` to the iframe sandbox.
+- Prototypes must remain self-contained and local: no network requests, uploads, or third-party scripts.
+- Never call GitHub or fetch prototypes from the browser.
+
+### 5.9 Internationalization
 
 English is the source locale. Every other locale must stay structurally and semantically in sync.
 
@@ -350,7 +363,7 @@ Rules:
 
 1. Push to `main`.
 2. GitHub Actions runs `.github/workflows/deploy.yml`.
-3. The workflow runs `npm ci`, lint, tests, release and star sync, build, and the dist check.
+3. The workflow runs `npm ci`, lint, tests, release, star, and prototype sync, build, and the dist check.
 4. `peaceiris/actions-gh-pages` publishes `dist` to `gh-pages`.
 5. GitHub Pages serves `https://johntheprime.github.io/`.
 6. `force_orphan: true` keeps the deploy branch clean.
@@ -435,7 +448,7 @@ i18n: add Simplified Chinese, Traditional Chinese, French, Italian, German, and 
 
 ### 7.2 Pull before starting work and before committing
 
-- GitHub Actions pushes scheduled `starred: refresh recent GitHub stars` commits to `main` (see `.github/workflows/sync-stars.yml`), so local `main` can diverge while work is in progress.
+- GitHub Actions pushes scheduled `starred: refresh recent GitHub stars` and `prototypes: refresh project UX prototypes` commits to `main` (see `.github/workflows/sync-stars.yml`), so local `main` can diverge while work is in progress.
 - **Always** run `git pull` from `main` before starting any code changes. Never begin editing files on a stale checkout.
 - Before every commit, run `git pull` from `main` again. This repository sets `pull.rebase false` locally so diverged branches are merged, not rebased.
 - Resolve any conflicts and rerun the required checks before committing.
@@ -452,15 +465,16 @@ i18n: add Simplified Chinese, Traditional Chinese, French, Italian, German, and 
 
 ```text
 .github/workflows/deploy.yml   Build and GitHub Pages deployment
-.github/workflows/sync-stars.yml  Scheduled starred-repository refresh
+.github/workflows/sync-stars.yml  Scheduled starred-repository and prototype snapshot refresh
 docs/architecture.md           Current and target architecture
 docs/features/                 Feature documents
 docs/archive/blogs/            Archived blog posts, not linked from the site
-public/                        robots.txt, favicon.svg, manifest, .nojekyll
+public/                        robots.txt, favicon.svg, manifest, .nojekyll, prototypes/
 scripts/prerender.mjs          Static route generation, localized head, sitemap
-scripts/check-dist.mjs         Dist validation (105 pages, hreflang, assets)
+scripts/check-dist.mjs         Dist validation (105 pages, hreflang, assets, prototypes)
 scripts/sync-releases.mjs      GitHub Releases metadata sync
 scripts/sync-stars.mjs         GitHub starred-repository snapshot sync
+scripts/sync-prototypes.mjs    Public-repository project UX prototype sync
 src/data/                      Site, project, tool, download, release, and star data
 src/i18n/                      Locale registry, context, and localized copy
 src/i18n/content/              One dictionary per locale
@@ -486,6 +500,7 @@ npm run build          # Build and pre-render all routes
 npm run preview        # Preview the production build
 npm run sync:releases  # Refresh GitHub Release metadata
 npm run sync:stars     # Refresh the recent GitHub stars snapshot
+npm run sync:prototypes  # Refresh project UX prototype snapshots
 ```
 
 Requirements:
@@ -509,11 +524,12 @@ Then:
 
 1. Add a structural entry to `src/data/projects.js`.
 2. Include slug, name, repo, category key, language, stack, license, status key, and dates.
-3. Add copy under `projects.<slug>` in every `src/i18n/content/<locale>.js` dictionary (tagline, summary, description, highlights). Write natural localized copy, not literal translations.
-4. Add the project to the route list in `src/lib/seo.js` automatically via `src/data/projects.js`.
-5. Link it from `/projects/` and, if featured, from home.
-6. Run `npm run lint`, `npm run test`, and `npm run build`.
-7. Confirm `dist/projects/<slug>/index.html` and the localized equivalents contain the description.
+3. If the repository has `docs/ux-prototype.html`, add `prototype: "docs/ux-prototype.html"` and run `npm run sync:prototypes`.
+4. Add copy under `projects.<slug>` in every `src/i18n/content/<locale>.js` dictionary (tagline, summary, description, highlights). Write natural localized copy, not literal translations.
+5. Add the project to the route list in `src/lib/seo.js` automatically via `src/data/projects.js`.
+6. Link it from `/projects/` and, if featured, from home.
+7. Run `npm run lint`, `npm run test`, and `npm run build`.
+8. Confirm `dist/projects/<slug>/index.html` and the localized equivalents contain the description.
 
 ### 10.2 Add a tool
 
@@ -647,6 +663,7 @@ Verify:
 - `/releases/latest` ignores pre-releases; query the releases list.
 - Release asset names are versioned; refresh `releases.json` after each release.
 - Star snapshots are build-time only; refresh `starred.json` with `npm run sync:stars`, never with a browser fetch.
+- Prototype snapshots are fetched from public project repositories with `npm run sync:prototypes`; keep the existing snapshot if upstream removes or changes the file, and never use a local filesystem path.
 - Avoid reading browser APIs during render to prevent hydration mismatches.
 - Keep canonical and internal links consistent about trailing slashes.
 - Use `path()` from `useLocale()` for internal links; it keeps navigation inside the active locale.

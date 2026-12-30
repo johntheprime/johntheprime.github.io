@@ -106,6 +106,13 @@ const zhHans = {
     releases: "版本发布 ↗",
     links: "链接",
     relatedProjects: "相关项目",
+    prototypeEyebrow: "交互演示",
+    prototypeTitle: "在浏览器中试用 {name}",
+    prototypeBody:
+      "这个自包含的 UX 原型使用合成示例数据，完全在你的浏览器中运行。它不是 Android 应用，也不会上传或发送任何数据。",
+    prototypeLaunch: "启动交互原型",
+    prototypeOpenStandalone: "全屏打开 ↗",
+    prototypeFrameTitle: "{name} 交互原型",
     download: "下载",
     latestRelease: "最新版本",
     releaseAssetsNote:

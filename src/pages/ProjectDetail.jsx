@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import PrototypeDemo from "../components/PrototypeDemo";
 import ReleaseCard from "../components/ReleaseCard";
 import { getDownloadByProject } from "../data/downloads";
 import { getProjectBySlug, getRelatedProjects } from "../data/projects";
@@ -133,6 +134,8 @@ export default function ProjectDetail() {
           )}
         </aside>
       </div>
+
+      {project.prototype && <PrototypeDemo project={project} />}
 
       {download && (
         <section className="section">

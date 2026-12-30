@@ -108,6 +108,13 @@ const it = {
     releases: "Release ↗",
     links: "Link",
     relatedProjects: "Progetti correlati",
+    prototypeEyebrow: "Demo interattiva",
+    prototypeTitle: "Prova {name} nel browser.",
+    prototypeBody:
+      "Questo prototipo UX autonomo usa dati di esempio sintetici e funziona interamente nel browser. Non è l'app Android e nulla viene caricato o inviato a un server.",
+    prototypeLaunch: "Avvia il prototipo interattivo",
+    prototypeOpenStandalone: "Apri a schermo intero ↗",
+    prototypeFrameTitle: "Prototipo interattivo di {name}",
     download: "Download",
     latestRelease: "Ultima versione",
     releaseAssetsNote:

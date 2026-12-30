@@ -108,6 +108,13 @@ const fr = {
     releases: "Versions ↗",
     links: "Liens",
     relatedProjects: "Projets liés",
+    prototypeEyebrow: "Démonstration interactive",
+    prototypeTitle: "Essayer {name} dans votre navigateur.",
+    prototypeBody:
+      "Ce prototype UX autonome utilise des données d'exemple synthétiques et s'exécute entièrement dans votre navigateur. Ce n'est pas l'application Android, et rien n'est envoyé à un serveur.",
+    prototypeLaunch: "Lancer le prototype interactif",
+    prototypeOpenStandalone: "Ouvrir en plein écran ↗",
+    prototypeFrameTitle: "Prototype interactif de {name}",
     download: "Téléchargement",
     latestRelease: "Dernière version",
     releaseAssetsNote:

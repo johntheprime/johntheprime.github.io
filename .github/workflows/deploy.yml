@@ -30,6 +30,7 @@ jobs:
       - run: npm run sync:stars
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run sync:prototypes
       - run: npm run build
       - run: npm run check:dist
       - uses: peaceiris/actions-gh-pages@v3

@@ -7,6 +7,7 @@ import {
   locales,
 } from "../src/i18n/locales.js";
 import { projects } from "../src/data/projects.js";
+import { getPrototypeAssetPath } from "../src/lib/prototypes.js";
 import { tools } from "../src/data/tools.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -150,6 +151,19 @@ for (const required of ["favicon.svg", "manifest.webmanifest", ".nojekyll"]) {
   }
 }
 
+for (const project of projects.filter((item) => item.prototype)) {
+  const relative = getPrototypeAssetPath(project.slug).replace(/^\//, "");
+  let html;
+  try {
+    html = await read(relative);
+  } catch {
+    fail(`missing prototype asset for ${project.slug} at ${relative}`);
+  }
+  if (!/<meta name="robots" content="noindex/.test(html)) {
+    fail(`prototype ${relative} must be noindex`);
+  }
+}
+
 console.log(
-  `checked ${locations.length} prerendered pages across ${locales.length} locales, 404.html, sitemap, robots, and static assets`,
+  `checked ${locations.length} prerendered pages across ${locales.length} locales, 404.html, sitemap, robots, static assets, and prototypes`,
 );

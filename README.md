@@ -12,6 +12,7 @@ Live site: **https://johntheprime.github.io/**
   - Password generator backed by `crypto.getRandomValues`.
   - Image compressor and converter with crop and text overlay.
 - Direct download cards for the latest GitHub Release of each app, extension, and build artifact.
+- Interactive project UX prototypes embedded directly on project detail pages, starting with Pocket Gallery.
 - The full site in seven languages, with pre-rendered HTML, per-locale metadata, hreflang, structured data, and one localized sitemap.
 
 ## Stack
@@ -73,6 +74,7 @@ npm run check:dist     # Verify prerendered HTML, sitemap, 404, and assets
 npm run preview        # Preview the production build
 npm run sync:releases  # Refresh GitHub Release metadata
 npm run sync:stars     # Refresh the recent GitHub stars snapshot
+npm run sync:prototypes  # Refresh project UX prototype snapshots
 ```
 
 Requirements: Node.js 20.19+ (Node 22 recommended) and npm.
@@ -124,6 +126,25 @@ A daily workflow (`.github/workflows/sync-stars.yml`) refreshes the snapshot,
 commits `src/data/starred.json` to `main`, and dispatches the deploy when the
 snapshot changed. The deploy workflow also runs the sync before building.
 
+## Project prototypes
+
+Some projects keep a self-contained UX prototype at `docs/ux-prototype.html` in
+their public GitHub repository. Pocket Gallery is the first such project.
+
+```bash
+npm run sync:prototypes
+```
+
+- `src/data/projects.js` declares the optional `prototype` path for each project.
+- The script fetches the file from the public GitHub repository and writes
+  `public/prototypes/<slug>/index.html`.
+- If the file is missing or removed upstream, or the fetch fails, the existing
+  snapshot is kept.
+- Synced prototypes are marked `noindex,follow`; project detail pages offer a
+  sandboxed inline demo and a full-screen link.
+- The daily snapshot workflow and the deploy workflow refresh prototypes alongside
+  the starred-repositories snapshot and release metadata.
+
 ## Content policy
 
 - Only original repositories owned by `johntheprime` are listed. Forks are excluded.
@@ -140,4 +161,4 @@ snapshot changed. The deploy workflow also runs the sync before building.
 
 ## Deployment
 
-Push to `main`. GitHub Actions runs lint, tests, release and star sync, build, and the dist check, then publishes `dist/` to the `gh-pages` branch. `public/.nojekyll` keeps GitHub Pages from running Jekyll.
+Push to `main`. GitHub Actions runs lint, tests, release, star, and prototype sync, build, and the dist check, then publishes `dist/` to the `gh-pages` branch. `public/.nojekyll` keeps GitHub Pages from running Jekyll.

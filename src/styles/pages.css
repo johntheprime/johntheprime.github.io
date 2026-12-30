@@ -535,6 +535,29 @@
   font-size: 0.76rem;
 }
 
+.project-prototype__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+
+.prototype-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.prototype-frame iframe {
+  display: block;
+  width: 100%;
+  height: clamp(540px, 78vh, 780px);
+  border: 0;
+  background: #ffffff;
+}
+
 .about-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
@@ -1013,5 +1036,13 @@
 
   .detail-meta {
     grid-template-columns: 1fr;
+  }
+
+  .project-prototype__actions {
+    justify-content: flex-start;
+  }
+
+  .prototype-frame iframe {
+    height: clamp(480px, 72vh, 640px);
   }
 }

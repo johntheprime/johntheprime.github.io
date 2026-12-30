@@ -21,7 +21,8 @@
     "check:dist": "node scripts/check-dist.mjs",
     "preview": "vite preview",
     "sync:releases": "node scripts/sync-releases.mjs",
-    "sync:stars": "node scripts/sync-stars.mjs"
+    "sync:stars": "node scripts/sync-stars.mjs",
+    "sync:prototypes": "node scripts/sync-prototypes.mjs"
   },
   "dependencies": {
     "qrcode.react": "^4.2.0",

@@ -106,6 +106,13 @@ const zhHant = {
     releases: "版本發佈 ↗",
     links: "連結",
     relatedProjects: "相關專案",
+    prototypeEyebrow: "互動展示",
+    prototypeTitle: "在瀏覽器中試用 {name}",
+    prototypeBody:
+      "這個自包含的 UX 原型使用合成範例資料，完全在你的瀏覽器中運作。它不是 Android 應用程式，也不會上傳或傳送任何資料。",
+    prototypeLaunch: "啟動互動原型",
+    prototypeOpenStandalone: "全螢幕開啟 ↗",
+    prototypeFrameTitle: "{name} 互動原型",
     download: "下載",
     latestRelease: "最新版本",
     releaseAssetsNote:

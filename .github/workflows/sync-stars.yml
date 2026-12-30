@@ -1,4 +1,4 @@
-name: Sync Starred Repositories
+name: Sync GitHub Snapshots
 
 on:
   schedule:
@@ -11,7 +11,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: sync-stars
+  group: sync-snapshots
   cancel-in-progress: true
 
 jobs:
@@ -27,18 +27,33 @@ jobs:
       - run: npm run sync:stars
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Commit refreshed snapshot
+      - run: npm run sync:prototypes
+      - name: Commit refreshed snapshots
         id: commit
+        shell: bash
         run: |
-          if git diff --quiet -- src/data/starred.json; then
-            echo "No starred repository changes."
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=false
+
+          if [ -n "$(git status --porcelain -- src/data/starred.json)" ]; then
+            git add src/data/starred.json
+            git commit -m "starred: refresh recent GitHub stars"
+            changed=true
+          fi
+
+          if [ -n "$(git status --porcelain -- public/prototypes)" ]; then
+            git add public/prototypes
+            git commit -m "prototypes: refresh project UX prototypes"
+            changed=true
+          fi
+
+          if [ "$changed" = false ]; then
+            echo "No snapshot changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/starred.json
-          git commit -m "starred: refresh recent GitHub stars"
+
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Trigger deploy

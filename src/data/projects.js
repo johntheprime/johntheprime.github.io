@@ -39,6 +39,7 @@ export const projects = [
     status: "active",
     created: "2026-11-14",
     updated: "2026-12-29",
+    prototype: "docs/ux-prototype.html",
   },
   {
     slug: "youtube-comments",
