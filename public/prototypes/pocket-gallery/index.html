@@ -5321,7 +5321,7 @@ function similarCompareOuterHtml(v, originalPhoto, shown) {
   const resPane = comparePaneHtml(shown, t('compare_result_label'), '#FFFFFF', 'result', v);
   const prevOrb = v.index > 0 ? `<button type="button" class="cmp-orb" style="left:8px" data-action="compare-step" data-arg="-1" data-testid="compare-prev" aria-label="${esc(t('viewer_previous_result'))}">${ic('chevL', 24)}</button>` : '';
   const nextOrb = v.index < v.ids.length - 1 ? `<button type="button" class="cmp-orb" style="right:8px" data-action="compare-step" data-arg="1" data-testid="compare-next" aria-label="${esc(t('viewer_next_result'))}">${ic('chevR', 24)}</button>` : '';
-  return `<div style="position:relative;flex:1;min-height:0;display:flex" data-testid="similar-compare-container" data-landscape="${sideBySide}">
+  return `<div style="position:absolute;inset:0;display:flex" data-testid="similar-compare-container" data-landscape="${sideBySide}">
     <div class="compare-wrap ${sideBySide ? 'landscape' : ''}" style="position:relative;flex:1;padding:6px 10px">
       ${origPane}
       <div style="position:relative;flex:1;min-height:0;min-width:0;display:flex" class="result-pager-box">
