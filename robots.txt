@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johntheprime.github.io/sitemap.xml
